@@ -13,3 +13,5 @@ date	experiment	spec	headline	verdict
 2026-08-07	e6_carriers	RB/WR/TE touch-level extension	leverage DiD null; violent touch->exit +5.8pp pop, +66pp diagnosed-close (n=11)	KEEP descriptive; DiD does NOT extend (rotation noise)
 2026-08-07	e7_attribution	W-1 strict vs W-only vs pooled	STRICT: E1 -0.333 p=0.0016 (n=35), E2b DiD +0.155 p=0.054; W-only null (post-clearance games)	KEY RESULT: freeze spec at W-1 for prereg
 2026-08-07	descriptive-strict	strict-attribution headline counts	19/80 diagnosed QBs finished game; 59/80 (74%) invisible in pbp; 0/19 finished had mention	KEEP: abstract headline numbers
+2026-08-07	SEALED-RUN	prereg/final_run.py, one official run	S1 2/10 finished (20%); S2 10/10 invisible; S3 -0.290 (dev -0.333); S4 +0.177 (dev +0.155); ALL CONSISTENT	CONFIRMED per prereg map; pooled 2009-2025 are paper numbers
+2026-08-07	POOLED-FINAL	frozen specs, 2009-2025	21/90 finished (23.3%); 69/90 (76.7%) invisible; E1 -0.327 p=0.0008; DiD +0.156 p=0.036; null p=0.83	FINAL headline numbers

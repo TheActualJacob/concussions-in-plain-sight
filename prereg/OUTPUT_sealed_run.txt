@@ -1,0 +1,18 @@
+=== OFFICIAL SEALED RUN ===
+sealed seasons: [2024, 2025] | table seasons: 2009-2025
+
+--- SEALED-ONLY (2024-2025) ---
+S1 diagnosed QB-games: 10 | finished: 2 (20.0% )
+S2 no in-game mention: 10/10 (100.0%)
+S3 E1 DIAG-STAY delta: -0.2903 (n_diag=5)  z=-1.03  p~0.3028
+S4 diagnosed DiD: +0.1771  z=0.95  p~0.3433  cells={('CLOSE', 0): 101, ('CLOSE', 1): 7, ('DECIDED', 0): 19, ('DECIDED', 1): 5}
+S4-null all-games Q1-3 DiD: -0.0066  z=-1.20  p~0.2318
+
+--- POOLED (2009-2025) ---
+S1 diagnosed QB-games: 90 | finished: 21 (23.3% )
+S2 no in-game mention: 69/90 (76.7%)
+S3 E1 DIAG-STAY delta: -0.3273 (n_diag=40)  z=-3.35  p~0.0008
+S4 diagnosed DiD: +0.1557  z=2.09  p~0.0363  cells={('CLOSE', 0): 1017, ('CLOSE', 1): 88, ('DECIDED', 0): 330, ('DECIDED', 1): 36}
+S4-null all-games Q1-3 DiD: -0.0005  z=-0.22  p~0.8250
+
+run complete.
