@@ -35,7 +35,7 @@ def sec(name, text):
 story = [
     Paragraph("Concussions in Plain Sight: Impaired Play and Scoreboard-Dependent "
               "Removal After Head Hits in the NFL", title),
-    Paragraph("Jacob Ruan &nbsp;&middot;&nbsp; Research Paper Competition — American Football Track", meta),
+    Paragraph("Jacob Ruan &nbsp;&middot;&nbsp; Research Paper Competition, American Football Track", meta),
 
     sec("Introduction",
         "Survey research estimates that 12&ndash;78% of sport concussions go unreported, but no "
@@ -48,7 +48,7 @@ story = [
 
     sec("Methods",
         "Public data only: nflverse play-by-play (339,347 QB dropbacks, 2009&ndash;2025, including "
-        "22,207 violent events &mdash; sacks or defensive roughing/unnecessary-roughness/"
+        "22,207 violent events: sacks or defensive roughing/unnecessary-roughness/"
         "lowering-the-helmet penalty hits), weekly injury reports (2,307 concussion episodes; 90 "
         "QB-games followed by a new concussion listing the subsequent week), and OverTheCap "
         "contract data. We estimate within-game event studies around each QB&rsquo;s first violent "
@@ -63,7 +63,7 @@ story = [
 
     sec("Results",
         "Twenty-one of 90 QBs (23%) finished the game that placed them on the concussion report; "
-        "77% of these 90 games &mdash; including all 21 finished ones &mdash; contain no in-game "
+        "77% of these 90 games, including all 21 finished ones, contain no in-game "
         "injury annotation in the official play-by-play record. Later-diagnosed QBs who continued "
         "playing declined by 0.33 EPA per dropback relative to hit-but-undiagnosed QBs "
         "(z&nbsp;=&nbsp;&minus;3.35, p&nbsp;&lt;&nbsp;0.001) &mdash; approximately the gap between "
@@ -80,8 +80,8 @@ story = [
         "record, and removal timing follows the scoreboard, not just symptoms. The findings "
         "support performance-anomaly triggers as a sideline screening complement, strengthen the "
         "case for removal authority independent of competitive context, and quantify the "
-        "undercount in the surveillance data leagues cite. The method &mdash; detection of "
-        "unreported injury from performance and participation records &mdash; extends to any "
+        "undercount in the surveillance data leagues cite. The method, detection of "
+        "unreported injury from performance and participation records, extends to any "
         "league with public event data."),
 
     Spacer(1, 10),
