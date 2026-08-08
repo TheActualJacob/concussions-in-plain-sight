@@ -1,6 +1,6 @@
 # Concussions in Plain Sight: Impaired Play and Scoreboard-Dependent Removal After Head Hits in the NFL
 
-*(SSAC 2027 abstract draft v2 — 2026-08-07. All statistics are pooled 2009–2025 estimates under specifications frozen on the 2009–2023 development window and confirmed by the pre-registered sealed run on 2024–2025 — prereg commit f53db78, output commit fe0b96f.)*
+*(SSAC 2027 abstract draft v2 — 2026-08-07. All statistics are pooled 2009–2025 estimates under specifications frozen on the 2009–2023 development window and confirmed by the pre-registered sealed run on 2024–2025 — prereg commit 10e6d66, output commit de3fbe2.)*
 
 ---
 

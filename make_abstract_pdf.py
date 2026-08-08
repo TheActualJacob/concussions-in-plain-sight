@@ -13,7 +13,7 @@ doc = SimpleDocTemplate(OUT, pagesize=letter,
                         leftMargin=1 * inch, rightMargin=1 * inch,
                         topMargin=0.75 * inch, bottomMargin=0.75 * inch,
                         title="Concussions in Plain Sight",
-                        author="Jacob Ruan")
+                        author="Robert Jacob Ryan")
 
 ss = getSampleStyleSheet()
 title = ParagraphStyle("T", parent=ss["Title"], fontName="Times-Bold",
@@ -35,7 +35,7 @@ def sec(name, text):
 story = [
     Paragraph("Concussions in Plain Sight: Impaired Play and Scoreboard-Dependent "
               "Removal After Head Hits in the NFL", title),
-    Paragraph("Jacob Ruan &nbsp;&middot;&nbsp; Research Paper Competition, American Football Track", meta),
+    Paragraph("Robert Jacob Ryan &nbsp;&middot;&nbsp; Research Paper Competition, American Football Track", meta),
 
     sec("Introduction",
         "Survey research estimates that 12&ndash;78% of sport concussions go unreported, but no "
