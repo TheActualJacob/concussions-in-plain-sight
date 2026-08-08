@@ -1,0 +1,15 @@
+date	experiment	spec	headline	verdict
+2026-08-07	e1_event_study	first violent event, MIN_SIDE=3, game-level deltas	DIAG-STAY delta -0.188 EPA/db, p~0.079	KEEP (marginal; power-up in leg 2)
+2026-08-07	e2_incentives	raw removal rates by leverage band	DECIDED-CLOSE +0.8pp all events p=0.0002; diagnosed +11.3pp p=0.034	SUPERSEDED by e2b (Q4 confound)
+2026-08-07	e2b_did	DiD vs quiet-snap baseline	ALL Q1-3 DiD +0.01pp p=0.96 (null); DIAGNOSED DiD +10.8pp p=0.045, Q1-3 +11.0pp p=0.15	KEEP (population null = honesty control PASS; diagnosed effect stable)
+2026-08-07	descriptive	qb_games diagnosed x exited	41/109 diagnosed QBs finished the game	KEEP (headline count)
+2026-08-07	e3_power A	last-violent-event anchor	DIAG-STAY -0.105 p=0.33 (was -0.19 first-anchor)	REFUTED: post-last-hit selection inflates STAY; keep FIRST anchor
+2026-08-07	e3_power A-prime	first anchor + lower-body negative control	LOWER-STAY -0.034 p=0.47 (null)	CONTROL PASS: decline is head-specific
+2026-08-07	e3_power B	play-level FE regression, cluster bootstrap	post x DIAG -0.157 p=0.083	KEEP: consistent w/ game-level
+2026-08-07	e3_power C	CPOE outcome	null, huge SEs	DISCARD outcome (noise)
+2026-08-07	e3_power D	pre-trend check	DIAG +0.002, STAY +0.000 per idx	CONTROL PASS: no pre-decline
+2026-08-07	e4_mentions	injury-mention parse of diagnosed games	22/109 mentioned, 20/22 on hit plays; ALL 41 finished-game QBs unmentioned	KEEP: 80% invisible-in-record headline
+2026-08-07	e5_contract_year	CY vs non-CY excess removal DiD	DECIDED +0.97pp p=0.058; CLOSE +0.40pp p=0.23; diagnosed finished-share CY 44% vs 37%	EXPLORATORY: asset-protection story, underpowered
+2026-08-07	e6_carriers	RB/WR/TE touch-level extension	leverage DiD null; violent touch->exit +5.8pp pop, +66pp diagnosed-close (n=11)	KEEP descriptive; DiD does NOT extend (rotation noise)
+2026-08-07	e7_attribution	W-1 strict vs W-only vs pooled	STRICT: E1 -0.333 p=0.0016 (n=35), E2b DiD +0.155 p=0.054; W-only null (post-clearance games)	KEY RESULT: freeze spec at W-1 for prereg
+2026-08-07	descriptive-strict	strict-attribution headline counts	19/80 diagnosed QBs finished game; 59/80 (74%) invisible in pbp; 0/19 finished had mention	KEEP: abstract headline numbers
