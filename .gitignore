@@ -3,3 +3,5 @@ tables/*.parquet
 *.zip
 __pycache__
 .DS_Store
+.env
+cfb_extension/cache/
