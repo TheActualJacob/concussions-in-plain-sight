@@ -1,0 +1,23 @@
+prereg commit: 4842f5c | run at: 2026-11-01 08:54:26
+=== OFFICIAL CFB RUN ===
+seasons 2014-2025 | dropbacks 629,456 | QB-games 30,143
+
+--- PRIMARY (broad) ---
+C1 labeled QB-games: 119 | finished: 20 (16.8%)
+C2 no in-game injury text in the QB's play-by-play: 118/119 (99.2%)
+C3 E1 DIAG-STAY delta: +0.0833 (n_diag=61)  z=0.67  p~0.5000
+C3-FE E1 with season fixed effects: +0.0786 (n_diag=61)  z=0.64  p~0.5206
+C4 diagnosed DiD: +0.0490  z=0.96  p~0.3366  cells={('CLOSE', 0): 711, ('CLOSE', 1): 64, ('DECIDED', 0): 978, ('DECIDED', 1): 86}
+C4-DDD diagnosed minus undiagnosed DiD: +0.0384  z=0.75  p~0.4516  (undiagnosed DiD +0.0106)
+
+--- SENSITIVITY (strict) ---
+C1 labeled QB-games: 50 | finished: 9 (18.0%)
+C2 no in-game injury text in the QB's play-by-play: 50/50 (100.0%)
+C3 E1 DIAG-STAY delta: +0.0430 (n_diag=28)  z=0.24  p~0.8137
+C4 diagnosed DiD: +0.1010  z=1.96  p~0.0503  cells={('CLOSE', 0): 246, ('CLOSE', 1): 21, ('DECIDED', 0): 443, ('DECIDED', 1): 42}
+
+--- NEGATIVE CONTROL ---
+C3-NEG E1 LOWER-STAY delta (lower-body injury games vs hit-but-unlabeled): -0.1034 (n_diag=148)  z=-1.63  p~0.1024
+C4-NULL all-games Q1-3 DiD: +0.0068  z=2.65  p~0.0081  cells={('CLOSE', 0): 124046, ('CLOSE', 1): 7848, ('DECIDED', 0): 216873, ('DECIDED', 1): 13835}
+
+run complete.
