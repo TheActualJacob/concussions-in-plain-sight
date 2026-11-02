@@ -1,0 +1,4 @@
+data_raw/
+out/_part_long.parquet
+__pycache__/
+build/__pycache__/
