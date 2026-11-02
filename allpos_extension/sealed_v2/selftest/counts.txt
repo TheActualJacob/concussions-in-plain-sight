@@ -1,0 +1,54 @@
+run_v2.py --counts   2026-11-02T18:18:49   sha256 421bfbca2bc6d0393578e88f3b466bb348c863e07d82a1f8841f36b79abbd3b8
+Outcome-blind: player-game labels via exposure_v2/ecommon.load_pg (asserts no outcome column), plays via player_plays role flags and pbp tackle ids. No miss, band, wp or removal quantity is read or built.
+
+evaluation-designation HEAD episodes 2016-23 (all positions): 5 (positions ['DE', 'QB', 'RB', 'WR', 'WR']); excluded strict keys 5; BYE-attributed keys 0
+
+=== DEV (counts only) ===
+                              SKILL       OL   FRONT      DB  POOLED-3  POOLED-4
+diag_reg                       30.0     80.0    28.0   101.0     159.0     239.0
+diag_reg_evalx                  1.0      0.0     0.0     0.0       1.0       1.0
+diag_all                      232.0    107.0   117.0   195.0     544.0     651.0
+diag_all_evalx                  3.0      0.0     1.0     0.0       4.0       4.0
+diag_reg_offside                0.0      0.0     0.0     0.0       0.0       0.0
+diag_reg_bye_extra              1.0      7.0     1.0     8.0      10.0      17.0
+evalx_bye                       0.0      0.0     0.0     0.0       0.0       0.0
+undiag_reg                   3767.0  11068.0  5052.0  8308.0   17127.0   28195.0
+dreg_plays                   1197.0   3595.0  1257.0  4094.0    6548.0       NaN
+dreg_v2                       166.0      0.0   155.0   460.0     781.0       NaN
+dreg_v2n                       97.0      0.0   150.0   417.0     664.0       NaN
+dreg_v2_after_label_rule      158.0      0.0   155.0   460.0     773.0       NaN
+dreg_plays_after_label_rule  1159.0   3595.0  1257.0  4094.0    6510.0       NaN
+
+=== SEALED (counts only) ===
+                              SKILL      OL   FRONT      DB  POOLED-3  POOLED-4
+diag_reg                       13.0    32.0     9.0    34.0      56.0      88.0
+diag_reg_evalx                  0.0     0.0     0.0     0.0       0.0       0.0
+diag_all                       93.0    45.0    54.0    82.0     229.0     274.0
+diag_all_evalx                  0.0     0.0     0.0     0.0       0.0       0.0
+diag_reg_offside                0.0     0.0     0.0     0.0       0.0       0.0
+diag_reg_bye_extra              0.0     3.0     0.0     2.0       2.0       5.0
+evalx_bye                       0.0     0.0     0.0     0.0       0.0       0.0
+undiag_reg                   1723.0  4950.0  2333.0  3770.0    7826.0   12776.0
+dreg_plays                    540.0  1238.0   320.0  1283.0    2143.0       NaN
+dreg_v2                        79.0     0.0    38.0   152.0     269.0       NaN
+dreg_v2n                       50.0     0.0    36.0   144.0     230.0       NaN
+dreg_v2_after_label_rule       79.0     0.0    38.0   152.0     269.0       NaN
+dreg_plays_after_label_rule   540.0  1238.0   320.0  1283.0    2143.0       NaN
+
+[c] DEV diagnosed regulars and flagged plays vs exposure_v2 PROPOSAL §4 / e3_projection.csv (V2 166/155/460 = 781; V2N 97/150/417 = 664; diag regulars 30/80/28/101): V2 166/155/460 = 781; V2N 97/150/417 = 664 -> MATCH
+[d] SEALED diagnosed regulars 13/32/9/34 vs e4_label_counts.csv 13/32/9/34 -> MATCH; SEALED V2-flagged plays 79/38/152 = 269 (PROPOSAL §5 projected ≈ 72/50/155 = 277)
+
+[c'] DEV diagnosed regulars, rows of the analysis frames (sequence-matched player-plays; no miss / band used):
+                                DB  FRONT  SKILL  POOLED-3
+frame_rows                    4094   1257   1197      6548
+frame_rows_after_label_rule   4094   1257   1159      6510
+frame_v2                       460    155    166       781
+frame_v2_after_label_rule      460    155    158       773
+frame_v2n                      417    150     97       664
+frame_v2n_after_label_rule     417    150     93       660
+frame_vp_v1                     15     22      4        41
+frame_vp_v1_after_label_rule    15     22      4        41
+
+embedded EXPECTED_COUNTS (official-run gate) equal to these counts: True
+
+counts runtime 4s

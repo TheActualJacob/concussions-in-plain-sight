@@ -1,0 +1,6 @@
+# caches (frames, per-player rows, permutation state) and crash dumps — never commit
+cache/
+selftest/cache/
+selftest/private/
+__pycache__/
+*.tmp
