@@ -1,0 +1,1402 @@
+======================================================================================================================
+PRESPEC_v2 ONE-SHOT SEALED RUN — OFFICIAL RECORD (allpos_extension/sealed_v2/OUTPUT_v2_run.txt)
+======================================================================================================================
+started (UTC): 2026-11-02T16:27:57+00:00
+finished (UTC): 2026-11-02T16:28:56+00:00
+git HEAD (code frozen at): 52f751de248128c6002bb630c8c292a18d36e521
+run_v2.py sha256: ff4a7dc114d4ac0fbc713f5994a81396c7b90c6a087d1ffeb2ff727dddaccb34
+command: python3 -I allpos_extension/sealed_v2/run_v2.py --execute-sealed-once
+pins verified: 39 files (v1 code + v1 reference outputs + PRESPEC_v2/PRESPEC + tables + raw 2016-2023)
+pinned v1 code sha256: {'acommon.py': 'a1a797b2d83de4a7', 'a2_frames.py': '0976eb86420ab5a8', 'a4_stats.py': '6c94a2b7eebf0a33', 'a5_descriptives.py': '78eeec634ee41c20', 'ecommon.py': '4a4fb61043401dc5'}
+python / numpy / pandas: 3.14.7 / 2.4.4 / 3.0.2
+seed / permutation draws: 20261102 / 5000 (one RNG per sample, v1 permutation order)
+run attempts (run_attempts.log): 2026-11-02T16:19:55+00:00  start  HEAD c45ea528f5767436d487b6604a0889eabfc395ac  run_v2.py sha256 421bfbca2bc6d0393578e88f3b466bb348c863e07d82a1f8841f36b79abbd3b8 | 2026-11-02T16:20:08+00:00  CRASH  stage 'build split SEALED' AssertionError | 2026-11-02T16:27:57+00:00  start  HEAD 52f751de248128c6002bb630c8c292a18d36e521  run_v2.py sha256 ff4a7dc114d4ac0fbc713f5994a81396c7b90c6a087d1ffeb2ff727dddaccb34
+stage timings (s): {'build_DEV': 9, 'build_SEALED': 7, 'v1_gate': 8, 'v2_SEALED': 5, 'v2_POOLED': 11, 'v2_DEV': 9}
+samples: {'DEV': '2068 games (2013-2023 split.csv; play-level 2016-2023)', 'SEALED': '924 games (2013-2023 split.csv; play-level 2016-2023)'}
+
+-- DEVIATIONS FROM THE FROZEN RUNNER (commit c45ea52), decided before any statistic was computed --
+  Deviation 1: SEALED duplicate rows (pipeline fix, decided 2026-11-02 after crash #1). Crash #1 (official attempt
+  at commit c45ea52, run_v2.py sha256 421bfbca..., 16:20 UTC) stopped in stage 'build split SEALED', season 2019, at
+  the verbatim v1 a2_frames.py assertion 'duplicate player-play rows 2'. No statistic, rate, p-value or outcome
+  summary had been computed or read; the partially built SEALED frame caches were deleted unread. CAUSE (diagnosed
+  from keys and participation columns only): in SEALED game 2019_12_CAR_NO one gsis_id has non-special-teams
+  participation rows for two teams (1 defensive play listed for CAR, 63 for NO) and player_games holds one row per
+  team. v1 joins player_plays to player_games on (game_id, gsis_id) without the team, so each of his plays reaches
+  both player-games, and the single CAR play takes the same sequence position (11) in CAR's defensive sequence as
+  one of his NO plays in NO's -> 2 duplicate (player-game, position) rows. The same id appears as a CAR roster RB
+  (special teams) and an opposing defender in other 2018-19 CAR games (DEV and SEALED), but there the CAR row is
+  special-teams-only, so v1's side filter already keeps the join clean; no DEV game has the two-team pattern. RULE
+  (outcome-blind, participation counts only): when a player has non-special-teams offence/defence player_plays rows
+  for more than one team in a game, his rows for the minority team(s) are removed from player_plays, and his
+  player_games row for that team (which then has no offence/defence participation) is removed, before the verbatim
+  a2 build; ties would abort. Applied through the runner's stand-in (a de-duplicated copy of player_plays and a
+  filtered load_pg seen only by a2_frames.py); pinned v1 code unchanged. ROWS AFFECTED: see the per-split counts
+  below (SEALED: 1 player-play row, 1 player-game; DEV: 0, asserted). The affected player-games are never regular
+  and never diagnosed (prior-4 games 0; no new injury episode), so only the 'all players' undiagnosed reference can
+  contain them. Rows removed in this run: DEV: 0 player_plays row(s), 0 player_games row(s) removed; SEALED: 1
+  player_plays row(s), 1 player_games row(s) removed.
+
+-- gates passed before any v2 statistic was computed --
+  outcome-blind counts (labels, diagnosed regulars, V2/V2N flagged plays; DEV and SEALED) == PHASE-1 values: PASS (DEV V2 781, V2N 664; SEALED diagnosed regulars 56 pooled-3 / 88 with OL)
+  evaluation-designation HEAD episodes 2016-23: 5 (['DE', 'QB', 'RB', 'WR', 'WR']); strict keys excluded 5; BYE keys 0
+  input pre-checks DEV (outcome-blind replica of the v1 input-level assertions, after Deviation 1): PASS {'pg_two_scrimmage_rows_same_player_game': 0, 'pp_key_dups': 0, 'seq_key_dups': 0, 'pgid_pos_dups': 0, 'missing_band_path': 0, 'frame_rows': 4525956}
+  input pre-checks SEALED (outcome-blind replica of the v1 input-level assertions, after Deviation 1): PASS {'pg_two_scrimmage_rows_same_player_game': 0, 'pp_key_dups': 0, 'seq_key_dups': 0, 'pgid_pos_dups': 0, 'missing_band_path': 0, 'frame_rows': 2049364}
+  v1 reproduction: the same code path with exposure = v1 V_P and v1 labels on DEV reproduces analysis/out/a4_stats.csv, a5_A1_A2.csv and a5_gamelevel_snapshare.csv BYTE-FOR-BYTE: PASS
+
+======================================================================================================================
+HEADLINE — SEALED games only (confirmatory; PRESPEC_v2 §4). Headline number: SEALED clustered p (CR1 by game) for A4-DDD.
+Directional verdict (v1 §1): CONSISTENT if est > 0; INCONSISTENT if est < -0.05; otherwise INDETERMINATE. A6 reported without threshold.
+======================================================================================================================
+  >>> SEALED A4-DDD (pooled SKILL+FRONT+DB, all quarters): est +0.0637, 95% CI(game) [-0.0535, +0.1808], CLUSTERED p (game) = 0.2869; verdict CONSISTENT
+  >>> SEALED A4 (co-primary): est +0.0656, CLUSTERED p (game) = 0.2769; verdict CONSISTENT
+
+  quarters = all
+    A4-DDD  POOLED       est +0.0637  95% CI(game) [-0.0535, +0.1808]  p_ind 0.2685  p_cl_game 0.2869  p_cl_player 0.2853  p_perm 0.0002  label: suggestive; UNINFORMATIVE  n_pg 56/7826  -> CONSISTENT
+    A4      POOLED       est +0.0656  95% CI(game) [-0.0526, +0.1839]  p_ind 0.2541  p_cl_game 0.2769  p_cl_player 0.2748  p_perm 0.3194  label: not detected  n_pg 56/0  -> CONSISTENT
+    A5      POOLED+OL    est +0.0259  95% CI(game) [+0.0081, +0.0437]  p_ind 0.0083  p_cl_game 0.0043  p_cl_player 0.0044  p_perm 0.0000  label: supported  n_pg 88/12776  -> CONSISTENT
+    A5      POOLED-noOL  est +0.0348  95% CI(game) [+0.0085, +0.0610]  p_ind 0.0093  p_cl_game 0.0094  p_cl_player 0.0097  p_perm 0.0000  label: supported  n_pg 56/7826  -> CONSISTENT
+    A6a     POOLED       est +0.0672  95% CI(game) [-0.0504, +0.1848]  p_ind 0.2449  p_cl_game 0.2628  p_cl_player 0.2592  p_perm 0.0114  label: suggestive; UNINFORMATIVE  n_pg 56/793  -> reported (no threshold)
+    A6b     POOLED+OL    est +0.0234  95% CI(game) [+0.0056, +0.0413]  p_ind 0.0175  p_cl_game 0.0101  p_cl_player 0.0108  p_perm 0.0000  label: supported  n_pg 88/1272  -> reported (no threshold)
+  quarters = Q1-3
+    A4-DDD  POOLED       est +0.0526  95% CI(game) [-0.0616, +0.1668]  p_ind 0.3667  p_cl_game 0.3664  p_cl_player 0.3655  p_perm 0.0040  label: suggestive; UNINFORMATIVE  n_pg 56/7826  -> CONSISTENT
+    A4      POOLED       est +0.0542  95% CI(game) [-0.0611, +0.1695]  p_ind 0.3523  p_cl_game 0.3567  p_cl_player 0.3552  p_perm 0.3276  label: not detected  n_pg 56/0  -> CONSISTENT
+    A5      POOLED+OL    est +0.0320  95% CI(game) [+0.0120, +0.0520]  p_ind 0.0025  p_cl_game 0.0017  p_cl_player 0.0016  p_perm 0.0000  label: supported  n_pg 88/12775  -> CONSISTENT
+    A5      POOLED-noOL  est +0.0456  95% CI(game) [+0.0166, +0.0747]  p_ind 0.0030  p_cl_game 0.0021  p_cl_player 0.0019  p_perm 0.0000  label: supported  n_pg 56/7826  -> CONSISTENT
+    A6a     POOLED       est +0.0580  95% CI(game) [-0.0568, +0.1729]  p_ind 0.3216  p_cl_game 0.3220  p_cl_player 0.3198  p_perm 0.0396  label: suggestive; UNINFORMATIVE  n_pg 56/793  -> reported (no threshold)
+    A6b     POOLED+OL    est +0.0292  95% CI(game) [+0.0090, +0.0493]  p_ind 0.0061  p_cl_game 0.0045  p_cl_player 0.0044  p_perm 0.0000  label: supported  n_pg 88/1272  -> reported (no threshold)
+
+-- POOLED (DEV + SEALED) — precision --
+  quarters = all
+    A4-DDD  POOLED       est +0.0518  95% CI(game) [-0.0051, +0.1087]  p_ind 0.0616  p_cl_game 0.0743  p_cl_player 0.0783  p_perm 0.0000  label: suggestive; UNINFORMATIVE  n_pg 214/24952
+    A4      POOLED       est +0.0540  95% CI(game) [-0.0031, +0.1110]  p_ind 0.0514  p_cl_game 0.0636  p_cl_player 0.0669  p_perm 0.3826  label: suggestive  n_pg 214/0
+    A5      POOLED+OL    est +0.0105  95% CI(game) [+0.0034, +0.0176]  p_ind 0.0060  p_cl_game 0.0038  p_cl_player 0.0025  p_perm 0.0000  label: supported  n_pg 326/40969
+    A5      POOLED-noOL  est +0.0139  95% CI(game) [+0.0036, +0.0241]  p_ind 0.0075  p_cl_game 0.0080  p_cl_player 0.0063  p_perm 0.0000  label: supported  n_pg 214/24952
+    A6a     POOLED       est +0.0507  95% CI(game) [-0.0066, +0.1079]  p_ind 0.0694  p_cl_game 0.0831  p_cl_player 0.0873  p_perm 0.0006  label: suggestive; UNINFORMATIVE  n_pg 214/2569
+    A6b     POOLED+OL    est +0.0082  95% CI(game) [+0.0009, +0.0154]  p_ind 0.0345  p_cl_game 0.0267  p_cl_player 0.0212  p_perm 0.0002  label: supported  n_pg 326/4111
+  quarters = Q1-3
+    A4-DDD  POOLED       est +0.0257  95% CI(game) [-0.0301, +0.0815]  p_ind 0.3532  p_cl_game 0.3662  p_cl_player 0.3693  p_perm 0.0018  label: suggestive; UNINFORMATIVE  n_pg 214/24952
+    A4      POOLED       est +0.0269  95% CI(game) [-0.0290, +0.0828]  p_ind 0.3316  p_cl_game 0.3457  p_cl_player 0.3490  p_perm 0.5118  label: not detected  n_pg 214/0
+    A5      POOLED+OL    est +0.0127  95% CI(game) [+0.0049, +0.0206]  p_ind 0.0022  p_cl_game 0.0014  p_cl_player 0.0008  p_perm 0.0000  label: supported  n_pg 326/40968
+    A5      POOLED-noOL  est +0.0162  95% CI(game) [+0.0053, +0.0270]  p_ind 0.0037  p_cl_game 0.0035  p_cl_player 0.0028  p_perm 0.0000  label: supported  n_pg 214/24952
+    A6a     POOLED       est +0.0254  95% CI(game) [-0.0307, +0.0815]  p_ind 0.3633  p_cl_game 0.3754  p_cl_player 0.3816  p_perm 0.0912  label: not detected; UNINFORMATIVE  n_pg 214/2569
+    A6b     POOLED+OL    est +0.0107  95% CI(game) [+0.0028, +0.0186]  p_ind 0.0107  p_cl_game 0.0081  p_cl_player 0.0057  p_perm 0.0000  label: supported  n_pg 326/4111
+
+-- DEV only under v2 — completeness --
+  quarters = all
+    A4-DDD  POOLED       est +0.0468  95% CI(game) [-0.0185, +0.1121]  p_ind 0.1389  p_cl_game 0.1599  p_cl_player 0.1681  p_perm 0.0002  label: suggestive; UNINFORMATIVE  n_pg 158/17126
+    A4      POOLED       est +0.0491  95% CI(game) [-0.0164, +0.1146]  p_ind 0.1205  p_cl_game 0.1420  p_cl_player 0.1493  p_perm 0.4958  label: not detected  n_pg 158/0
+    A5      POOLED+OL    est +0.0066  95% CI(game) [-0.0010, +0.0141]  p_ind 0.1061  p_cl_game 0.0873  p_cl_player 0.0719  p_perm 0.0000  label: suggestive  n_pg 238/28193
+    A5      POOLED-noOL  est +0.0082  95% CI(game) [-0.0024, +0.0188]  p_ind 0.1346  p_cl_game 0.1291  p_cl_player 0.1175  p_perm 0.0000  label: suggestive  n_pg 158/17126
+    A6a     POOLED       est +0.0435  95% CI(game) [-0.0223, +0.1093]  p_ind 0.1722  p_cl_game 0.1953  p_cl_player 0.2049  p_perm 0.0086  label: suggestive; UNINFORMATIVE  n_pg 158/1776
+    A6b     POOLED+OL    est +0.0043  95% CI(game) [-0.0034, +0.0120]  p_ind 0.2976  p_cl_game 0.2745  p_cl_player 0.2490  p_perm 0.0816  label: not detected; UNINFORMATIVE  n_pg 238/2839
+  quarters = Q1-3
+    A4-DDD  POOLED       est +0.0140  95% CI(game) [-0.0503, +0.0784]  p_ind 0.6521  p_cl_game 0.6687  p_cl_player 0.6732  p_perm 0.0680  label: not detected; UNINFORMATIVE  n_pg 158/17126
+    A4      POOLED       est +0.0150  95% CI(game) [-0.0495, +0.0795]  p_ind 0.6295  p_cl_game 0.6479  p_cl_player 0.6530  p_perm 0.7120  label: not detected  n_pg 158/0
+    A5      POOLED+OL    est +0.0069  95% CI(game) [-0.0011, +0.0149]  p_ind 0.1132  p_cl_game 0.0915  p_cl_player 0.0742  p_perm 0.0000  label: suggestive  n_pg 238/28193
+    A5      POOLED-noOL  est +0.0079  95% CI(game) [-0.0026, +0.0184]  p_ind 0.1633  p_cl_game 0.1410  p_cl_player 0.1357  p_perm 0.0002  label: suggestive  n_pg 158/17126
+    A6a     POOLED       est +0.0110  95% CI(game) [-0.0537, +0.0757]  p_ind 0.7263  p_cl_game 0.7388  p_cl_player 0.7451  p_perm 0.5508  label: not detected; UNINFORMATIVE  n_pg 158/1776
+    A6b     POOLED+OL    est +0.0052  95% CI(game) [-0.0029, +0.0133]  p_ind 0.2370  p_cl_game 0.2104  p_cl_player 0.1881  p_perm 0.0504  label: not detected; UNINFORMATIVE  n_pg 238/2839
+
+======================================================================================================================
+SAMPLE SEALED: splits ['SEALED'], config v2, B_perm 5000, fits 120 (every interaction coefficient asserted == cell DiD); CR1 cells vs row-level cluster_ols on 56,634 rows / 40 games, game and player clusters: max abs diff 7.29e-17
+======================================================================================================================
+primary samples (regular player-games, after the v2 label rule): {'D': {'SKILL': 13, 'OL': 32, 'FRONT': 9, 'DB': 34}, 'U': {'SKILL': 1723, 'OL': 4950, 'FRONT': 2333, 'DB': 3770}, 'NH': {'SKILL': 210, 'OL': 479, 'FRONT': 222, 'DB': 361}}; evaluation-designation player-games removed: 1
+
+PRIMARY + per-group + Q1-3 (independent, CR1 game/player/team-season, permutation):
+  stat variant       group quarters     est   ci_lo   ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  p_perm  perm_null_mean                       label  n_pg_1  n_pg_0
+    A4 primary      POOLED      all  0.0656 -0.0526  0.1839 0.2541     0.2769       0.2748           0.2540  0.3194          0.0457                not detected    56.0     0.0
+A4-DDD primary      POOLED      all  0.0637 -0.0535  0.1808 0.2685     0.2869       0.2853           0.2646  0.0002          0.0008   suggestive; UNINFORMATIVE    56.0  7826.0
+    A5 primary   POOLED+OL      all  0.0259  0.0081  0.0437 0.0083     0.0043       0.0044           0.0065  0.0000         -0.0000                   supported    88.0 12776.0
+    A5 primary POOLED-noOL      all  0.0348  0.0085  0.0610 0.0093     0.0094       0.0097           0.0120  0.0000         -0.0003                   supported    56.0  7826.0
+   A6a primary      POOLED      all  0.0672 -0.0504  0.1848 0.2449     0.2628       0.2592           0.2364  0.0114          0.0013   suggestive; UNINFORMATIVE    56.0   793.0
+   A6b primary   POOLED+OL      all  0.0234  0.0056  0.0413 0.0175     0.0101       0.0108           0.0132  0.0000         -0.0008                   supported    88.0  1272.0
+    A4 primary       SKILL      all  0.1214 -0.0880  0.3308 0.1851     0.2557       0.2557           0.2557  0.3114          0.0830                not detected    13.0     0.0
+A4-DDD primary       SKILL      all  0.1149 -0.0860  0.3158 0.2102     0.2625       0.2628           0.2619  0.0112          0.0004   suggestive; UNINFORMATIVE    13.0  1723.0
+    A5 primary       SKILL      all  0.0443 -0.0118  0.1003 0.0570     0.1216       0.1215           0.1213  0.0004          0.0006                  suggestive    13.0  1723.0
+    A5 primary          OL      all  0.0115 -0.0080  0.0311 0.4109     0.2485       0.2520           0.2524  0.0014         -0.0000                  suggestive    32.0  4950.0
+    A4 primary       FRONT      all -0.0847 -0.1323 -0.0372 0.0194     0.0005       0.0005           0.0005  0.2062         -0.0085                  suggestive     9.0     0.0
+A4-DDD primary       FRONT      all -0.0806 -0.1253 -0.0359 0.0263     0.0004       0.0004           0.0004  0.0366          0.0004                   supported     9.0  2333.0
+    A5 primary       FRONT      all  0.0654  0.0223  0.1086 0.0387     0.0029       0.0029           0.0030  0.0006          0.0003                   supported     9.0  2333.0
+    A4 primary          DB      all  0.1045 -0.1236  0.3326 0.3341     0.3692       0.3669           0.3707  0.2626          0.0582                not detected    34.0     0.0
+A4-DDD primary          DB      all  0.1038 -0.1207  0.3283 0.3376     0.3649       0.3635           0.3672  0.0002         -0.0001   suggestive; UNINFORMATIVE    34.0  3770.0
+    A5 primary          DB      all  0.0218 -0.0120  0.0557 0.2331     0.2065       0.2072           0.2075  0.0000          0.0001                  suggestive    34.0  3770.0
+    A4 primary      POOLED     Q1-3  0.0542 -0.0611  0.1695 0.3523     0.3567       0.3552           0.3392  0.3276          0.0305                not detected    56.0     0.0
+A4-DDD primary      POOLED     Q1-3  0.0526 -0.0616  0.1668 0.3667     0.3664       0.3655           0.3485  0.0040          0.0006   suggestive; UNINFORMATIVE    56.0  7826.0
+    A5 primary   POOLED+OL     Q1-3  0.0320  0.0120  0.0520 0.0025     0.0017       0.0016           0.0027  0.0000          0.0000                   supported    88.0 12775.0
+    A5 primary POOLED-noOL     Q1-3  0.0456  0.0166  0.0747 0.0030     0.0021       0.0019           0.0028  0.0000         -0.0000                   supported    56.0  7826.0
+   A6a primary      POOLED     Q1-3  0.0580 -0.0568  0.1729 0.3216     0.3220       0.3198           0.3069  0.0396          0.0034   suggestive; UNINFORMATIVE    56.0   793.0
+   A6b primary   POOLED+OL     Q1-3  0.0292  0.0090  0.0493 0.0061     0.0045       0.0044           0.0062  0.0000         -0.0002                   supported    88.0  1272.0
+    A4 primary       SKILL     Q1-3  0.0544 -0.1205  0.2293 0.5616     0.5419       0.5419           0.5419  0.5960          0.0500                not detected    13.0     0.0
+A4-DDD primary       SKILL     Q1-3  0.0503 -0.1171  0.2177 0.5916     0.5557       0.5578           0.5559  0.1276          0.0002 not detected; UNINFORMATIVE    13.0  1723.0
+    A5 primary       SKILL     Q1-3  0.0646  0.0041  0.1250 0.0378     0.0363       0.0358           0.0360  0.0000          0.0000                   supported    13.0  1723.0
+    A5 primary          OL     Q1-3  0.0135 -0.0101  0.0372 0.3405     0.2626       0.2645           0.2619  0.0014         -0.0000                  suggestive    32.0  4949.0
+    A4 primary       FRONT     Q1-3 -0.0408 -0.1183  0.0366 0.1487     0.3016       0.3016           0.3016  0.5240          0.0232                not detected     9.0     0.0
+A4-DDD primary       FRONT     Q1-3 -0.0398 -0.1124  0.0328 0.1597     0.2827       0.2831           0.2834  0.0656          0.0002 not detected; UNINFORMATIVE     9.0  2333.0
+    A5 primary       FRONT     Q1-3  0.0329 -0.0303  0.0961 0.1696     0.3074       0.3077           0.3082  0.0168          0.0003                  suggestive     9.0  2333.0
+    A4 primary          DB     Q1-3  0.1385 -0.1239  0.4009 0.2537     0.3008       0.2997           0.3000  0.0958          0.0367                not detected    34.0     0.0
+A4-DDD primary          DB     Q1-3  0.1373 -0.1208  0.3954 0.2580     0.2972       0.2968           0.2968  0.0000          0.0001   suggestive; UNINFORMATIVE    34.0  3770.0
+    A5 primary          DB     Q1-3  0.0464  0.0112  0.0815 0.0433     0.0098       0.0100           0.0079  0.0000          0.0001                   supported    34.0  3770.0
+
+directional verdicts (SEALED, every S4-type primary row; pooled all-quarters rows are the pre-stated checks, the rest are heterogeneity descriptives):
+  stat       group quarters     est       verdict
+    A4      POOLED      all  0.0656    CONSISTENT
+A4-DDD      POOLED      all  0.0637    CONSISTENT
+    A5   POOLED+OL      all  0.0259    CONSISTENT
+    A5 POOLED-noOL      all  0.0348    CONSISTENT
+    A4       SKILL      all  0.1214    CONSISTENT
+A4-DDD       SKILL      all  0.1149    CONSISTENT
+    A5       SKILL      all  0.0443    CONSISTENT
+    A5          OL      all  0.0115    CONSISTENT
+    A4       FRONT      all -0.0847  INCONSISTENT
+A4-DDD       FRONT      all -0.0806  INCONSISTENT
+    A5       FRONT      all  0.0654    CONSISTENT
+    A4          DB      all  0.1045    CONSISTENT
+A4-DDD          DB      all  0.1038    CONSISTENT
+    A5          DB      all  0.0218    CONSISTENT
+    A4      POOLED     Q1-3  0.0542    CONSISTENT
+A4-DDD      POOLED     Q1-3  0.0526    CONSISTENT
+    A5   POOLED+OL     Q1-3  0.0320    CONSISTENT
+    A5 POOLED-noOL     Q1-3  0.0456    CONSISTENT
+    A4       SKILL     Q1-3  0.0544    CONSISTENT
+A4-DDD       SKILL     Q1-3  0.0503    CONSISTENT
+    A5       SKILL     Q1-3  0.0646    CONSISTENT
+    A5          OL     Q1-3  0.0135    CONSISTENT
+    A4       FRONT     Q1-3 -0.0408 INDETERMINATE
+A4-DDD       FRONT     Q1-3 -0.0398 INDETERMINATE
+    A5       FRONT     Q1-3  0.0329    CONSISTENT
+    A4          DB     Q1-3  0.1385    CONSISTENT
+A4-DDD          DB     Q1-3  0.1373    CONSISTENT
+    A5          DB     Q1-3  0.0464    CONSISTENT
+
+SENSITIVITIES (independent and clustered p only):
+  stat                              variant       group quarters     est   ci_lo   ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  n_pg_1  n_pg_0
+    A4               component:ALL-NON-HEAD      POOLED      all -0.0016 -0.0126  0.0094 0.7741     0.7752       0.7679           0.7773   793.0     0.0
+    A5     component:ALL-NON-HEAD-vs-undiag   POOLED+OL      all  0.0025  0.0006  0.0043 0.0137     0.0099       0.0119           0.0110  1272.0 12776.0
+    A4                component:undiagnosed      POOLED      all  0.0019 -0.0005  0.0043 0.0960     0.1151       0.1305           0.0985  7826.0     0.0
+    A4                component:undiagnosed       SKILL      all  0.0066  0.0006  0.0125 0.0306     0.0310       0.0387           0.0197  1723.0     0.0
+    A4                component:undiagnosed       FRONT      all -0.0041 -0.0074 -0.0008 0.0108     0.0145       0.0424           0.0139  2333.0     0.0
+    A4                component:undiagnosed          DB      all  0.0007 -0.0022  0.0036 0.6113     0.6190       0.6172           0.6220  3770.0     0.0
+    A4               component:ALL-NON-HEAD      POOLED     Q1-3 -0.0038 -0.0144  0.0068 0.4958     0.4786       0.4950           0.4565   793.0     0.0
+    A5     component:ALL-NON-HEAD-vs-undiag   POOLED+OL     Q1-3  0.0028  0.0006  0.0050 0.0087     0.0119       0.0095           0.0078  1272.0 12775.0
+    A4                component:undiagnosed      POOLED     Q1-3  0.0016 -0.0008  0.0040 0.1394     0.1905       0.1526           0.1610  7826.0     0.0
+    A4                component:undiagnosed       SKILL     Q1-3  0.0041 -0.0016  0.0098 0.1246     0.1575       0.1380           0.1407  1723.0     0.0
+    A4                component:undiagnosed       FRONT     Q1-3 -0.0010 -0.0039  0.0019 0.4835     0.4874       0.5073           0.4882  2333.0     0.0
+    A4                component:undiagnosed          DB     Q1-3  0.0012 -0.0017  0.0042 0.3961     0.4073       0.4047           0.4297  3770.0     0.0
+    A4                      BYE attribution      POOLED      all  0.0694 -0.0399  0.1788 0.1981     0.2133       0.2113           0.1921    58.0     0.0
+A4-DDD                      BYE attribution      POOLED      all  0.0676 -0.0408  0.1759 0.2105     0.2217       0.2201           0.2010    58.0  7824.0
+    A5                      BYE attribution   POOLED+OL      all  0.0249  0.0083  0.0415 0.0075     0.0033       0.0034           0.0049    93.0 12771.0
+    A5                      BYE attribution POOLED-noOL      all  0.0314  0.0070  0.0558 0.0122     0.0118       0.0121           0.0148    58.0  7824.0
+   A6a                      BYE attribution      POOLED      all  0.0710 -0.0379  0.1799 0.1903     0.2011       0.1974           0.1769    58.0   793.0
+   A6b                      BYE attribution   POOLED+OL      all  0.0224  0.0057  0.0391 0.0166     0.0085       0.0093           0.0108    93.0  1272.0
+    A4                    regulars cut 0.65      POOLED      all  0.0618 -0.0449  0.1684 0.2319     0.2562       0.2531           0.2394    84.0     0.0
+A4-DDD                    regulars cut 0.65      POOLED      all  0.0599 -0.0459  0.1658 0.2461     0.2672       0.2644           0.2509    84.0 12022.0
+    A5                    regulars cut 0.65   POOLED+OL      all  0.0273  0.0115  0.0432 0.0011     0.0007       0.0009           0.0011   122.0 17410.0
+    A5                    regulars cut 0.65 POOLED-noOL      all  0.0395  0.0179  0.0611 0.0005     0.0003       0.0003           0.0003    84.0 12022.0
+   A6a                    regulars cut 0.65      POOLED      all  0.0639 -0.0433  0.1712 0.2179     0.2427       0.2342           0.2213    84.0  1209.0
+   A6b                    regulars cut 0.65   POOLED+OL      all  0.0248  0.0089  0.0407 0.0033     0.0022       0.0029           0.0033   122.0  1738.0
+    A4                    regulars cut 0.90      POOLED      all -0.0075 -0.1546  0.1396 0.9099     0.9207       0.9201           0.9204    37.0     0.0
+A4-DDD                    regulars cut 0.90      POOLED      all -0.0094 -0.1543  0.1356 0.8875     0.8993       0.8987           0.8993    37.0  4844.0
+    A5                    regulars cut 0.90   POOLED+OL      all  0.0189 -0.0016  0.0394 0.0946     0.0714       0.0712           0.0791    64.0  9291.0
+    A5                    regulars cut 0.90 POOLED-noOL      all  0.0229 -0.0101  0.0560 0.1599     0.1743       0.1739           0.1767    37.0  4844.0
+   A6a                    regulars cut 0.90      POOLED      all -0.0014 -0.1470  0.1443 0.9833     0.9851       0.9849           0.9848    37.0   494.0
+   A6b                    regulars cut 0.90   POOLED+OL      all  0.0173 -0.0033  0.0379 0.1267     0.0994       0.1004           0.1061    64.0   913.0
+    A4                          all players      POOLED      all  0.0381 -0.0197  0.0960 0.2475     0.1962       0.2146           0.1965   224.0     0.0
+A4-DDD                          all players      POOLED      all  0.0350 -0.0228  0.0928 0.2895     0.2357       0.2548           0.2370   224.0 37589.0
+    A5                          all players   POOLED+OL      all  0.0150 -0.0001  0.0301 0.0287     0.0519       0.0464           0.0596   269.0 45080.0
+    A5                          all players POOLED-noOL      all  0.0134 -0.0048  0.0316 0.0967     0.1496       0.1355           0.1527   224.0 37589.0
+   A6a                          all players      POOLED      all  0.0336 -0.0243  0.0915 0.3133     0.2553       0.2759           0.2570   224.0  2833.0
+   A6b                          all players   POOLED+OL      all  0.0129 -0.0022  0.0280 0.0632     0.0951       0.0911           0.1073   269.0  3477.0
+    A4                   postseason dropped      POOLED      all  0.0653 -0.0532  0.1838 0.2568     0.2800       0.2778           0.2570    54.0     0.0
+A4-DDD                   postseason dropped      POOLED      all  0.0630 -0.0543  0.1803 0.2741     0.2927       0.2911           0.2704    54.0  7464.0
+    A5                   postseason dropped   POOLED+OL      all  0.0255  0.0078  0.0433 0.0093     0.0049       0.0050           0.0073    86.0 12168.0
+    A5                   postseason dropped POOLED-noOL      all  0.0343  0.0080  0.0605 0.0105     0.0106       0.0108           0.0133    54.0  7464.0
+   A6a                   postseason dropped      POOLED      all  0.0672 -0.0506  0.1850 0.2456     0.2637       0.2617           0.2381    54.0   776.0
+   A6b                   postseason dropped   POOLED+OL      all  0.0232  0.0054  0.0411 0.0185     0.0108       0.0115           0.0140    86.0  1244.0
+    A4                     next-k plays k=2      POOLED      all  0.0624 -0.0506  0.1755 0.2919     0.2792       0.2749           0.2609    56.0     0.0
+A4-DDD                     next-k plays k=2      POOLED      all  0.0605 -0.0513  0.1723 0.3074     0.2891       0.2856           0.2723    56.0  7826.0
+    A5                     next-k plays k=2   POOLED+OL      all  0.0255  0.0062  0.0448 0.0127     0.0096       0.0093           0.0167    88.0 12776.0
+    A5                     next-k plays k=2 POOLED-noOL      all  0.0353  0.0068  0.0638 0.0128     0.0151       0.0147           0.0219    56.0  7826.0
+   A6a                     next-k plays k=2      POOLED      all  0.0561 -0.0571  0.1693 0.3481     0.3315       0.3245           0.3149    56.0   793.0
+   A6b                     next-k plays k=2   POOLED+OL      all  0.0238  0.0044  0.0431 0.0210     0.0162       0.0170           0.0256    88.0  1272.0
+    A4                     next-k plays k=5      POOLED      all  0.0609 -0.0486  0.1705 0.3004     0.2755       0.2724           0.2663    56.0     0.0
+A4-DDD                     next-k plays k=5      POOLED      all  0.0584 -0.0501  0.1669 0.3209     0.2913       0.2885           0.2829    56.0  7826.0
+    A5                     next-k plays k=5   POOLED+OL      all  0.0276  0.0081  0.0470 0.0050     0.0055       0.0056           0.0078    88.0 12776.0
+    A5                     next-k plays k=5 POOLED-noOL      all  0.0371  0.0076  0.0666 0.0058     0.0136       0.0139           0.0167    56.0  7826.0
+   A6a                     next-k plays k=5      POOLED      all  0.0588 -0.0503  0.1679 0.3200     0.2906       0.2876           0.2827    56.0   793.0
+   A6b                     next-k plays k=5   POOLED+OL      all  0.0252  0.0057  0.0447 0.0107     0.0113       0.0121           0.0148    88.0  1272.0
+    A4                    next-k plays k=10      POOLED      all  0.0455 -0.0638  0.1547 0.4182     0.4147       0.4125           0.3975    56.0     0.0
+A4-DDD                    next-k plays k=10      POOLED      all  0.0449 -0.0632  0.1530 0.4243     0.4159       0.4142           0.3996    56.0  7826.0
+    A5                    next-k plays k=10   POOLED+OL      all  0.0281  0.0107  0.0456 0.0043     0.0015       0.0015           0.0028    88.0 12776.0
+    A5                    next-k plays k=10 POOLED-noOL      all  0.0377  0.0118  0.0636 0.0052     0.0043       0.0040           0.0064    56.0  7826.0
+   A6a                    next-k plays k=10      POOLED      all  0.0457 -0.0631  0.1545 0.4176     0.4103       0.4071           0.3946    56.0   793.0
+   A6b                    next-k plays k=10   POOLED+OL      all  0.0255  0.0081  0.0430 0.0099     0.0042       0.0041           0.0066    88.0  1272.0
+    A4                  V2N narrow exposure      POOLED      all  0.0441 -0.0752  0.1634 0.4633     0.4691       0.4666           0.4261    56.0     0.0
+A4-DDD                  V2N narrow exposure      POOLED      all  0.0473 -0.0708  0.1654 0.4312     0.4323       0.4305           0.3899    56.0  7826.0
+   A6a                  V2N narrow exposure      POOLED      all  0.0493 -0.0695  0.1680 0.4144     0.4163       0.4096           0.3659    56.0   793.0
+    A4                  V2N narrow exposure       SKILL      all  0.1827 -0.0290  0.3944 0.0555     0.0908       0.0908           0.0908    13.0     0.0
+A4-DDD                  V2N narrow exposure       SKILL      all  0.1878 -0.0154  0.3911 0.0491     0.0701       0.0695           0.0706    13.0  1723.0
+    A4                  V2N narrow exposure       FRONT      all -0.0847 -0.1323 -0.0372 0.0194     0.0005       0.0005           0.0005     9.0     0.0
+A4-DDD                  V2N narrow exposure       FRONT      all -0.0804 -0.1251 -0.0357 0.0267     0.0004       0.0005           0.0004     9.0  2333.0
+    A4                  V2N narrow exposure          DB      all  0.0351 -0.1677  0.2379 0.7249     0.7345       0.7325           0.7350    34.0     0.0
+A4-DDD                  V2N narrow exposure          DB      all  0.0373 -0.1623  0.2368 0.7085     0.7144       0.7127           0.7151    34.0  3770.0
+    A4                    OL proxy exposure          OL      all -0.0351 -0.0774  0.0072 0.1304     0.1034       0.1042           0.0784    32.0     0.0
+A4-DDD                    OL proxy exposure          OL      all -0.0351 -0.0767  0.0066 0.1315     0.0991       0.1022           0.0745    32.0  4950.0
+    A4                    OL proxy exposure   POOLED+OL      all  0.0360 -0.0448  0.1168 0.3852     0.3828       0.3818           0.3504    88.0     0.0
+A4-DDD                    OL proxy exposure   POOLED+OL      all  0.0345 -0.0458  0.1149 0.4050     0.3997       0.3992           0.3675    88.0 12776.0
+   A6a                primary-spec controls      POOLED      all  0.0670 -0.0515  0.1855 0.2497     0.2680       0.2672           0.2405    56.0   471.0
+   A6b                primary-spec controls   POOLED+OL      all  0.0210  0.0029  0.0390 0.0346     0.0229       0.0243           0.0269    88.0   728.0
+   A6a                primary-spec controls      POOLED     Q1-3  0.0577 -0.0582  0.1735 0.3290     0.3294       0.3289           0.3161    56.0   471.0
+   A6b                primary-spec controls   POOLED+OL     Q1-3  0.0264  0.0063  0.0466 0.0137     0.0102       0.0111           0.0136    88.0   728.0
+    A4                      v1 V_P exposure      POOLED      all  0.2933 -0.2513  0.8379 0.2817     0.2912       0.2909           0.2920    56.0     0.0
+A4-DDD                      v1 V_P exposure      POOLED      all  0.2891 -0.2502  0.8284 0.2887     0.2934       0.2934           0.2951    56.0  7826.0
+   A6a                      v1 V_P exposure      POOLED      all  0.2705 -0.2721  0.8131 0.3230     0.3285       0.3284           0.3289    56.0   793.0
+    A4                      v1 V_P exposure       SKILL      all     NaN     NaN     NaN    NaN        NaN          NaN              NaN     NaN     NaN
+A4-DDD                      v1 V_P exposure       SKILL      all     NaN     NaN     NaN    NaN        NaN          NaN              NaN     NaN     NaN
+    A4                      v1 V_P exposure       FRONT      all     NaN     NaN     NaN    NaN        NaN          NaN              NaN     NaN     NaN
+A4-DDD                      v1 V_P exposure       FRONT      all     NaN     NaN     NaN    NaN        NaN          NaN              NaN     NaN     NaN
+    A4                      v1 V_P exposure          DB      all -0.0272 -0.0616  0.0073 0.1397     0.1221       0.1222           0.1223    34.0     0.0
+A4-DDD                      v1 V_P exposure          DB      all -0.0310 -0.0673  0.0053 0.1141     0.0944       0.0963           0.0948    34.0  3770.0
+    A4 evaluation-designation episodes kept      POOLED      all  0.0656 -0.0526  0.1839 0.2541     0.2769       0.2748           0.2540    56.0     0.0
+A4-DDD evaluation-designation episodes kept      POOLED      all  0.0637 -0.0535  0.1808 0.2685     0.2869       0.2853           0.2646    56.0  7826.0
+    A5 evaluation-designation episodes kept   POOLED+OL      all  0.0259  0.0081  0.0437 0.0083     0.0043       0.0044           0.0065    88.0 12776.0
+    A5 evaluation-designation episodes kept POOLED-noOL      all  0.0348  0.0085  0.0610 0.0093     0.0094       0.0097           0.0120    56.0  7826.0
+   A6a evaluation-designation episodes kept      POOLED      all  0.0672 -0.0504  0.1848 0.2449     0.2628       0.2592           0.2364    56.0   793.0
+   A6b evaluation-designation episodes kept   POOLED+OL      all  0.0234  0.0056  0.0413 0.0175     0.0101       0.0108           0.0132    88.0  1272.0
+
+cell detail (rates, plays) for primary rows:
+  A4      POOLED       all   {'CLOSE_Q': (np.float64(0.0108), 1022), 'CLOSE_V': (np.float64(0.0635), 126), 'DEC_Q': (np.float64(0.0417), 288), 'DEC_V': (np.float64(0.16), 50)}
+  A4-DDD  POOLED       all   DiD_1 +0.0656 (se 0.0575); DiD_0 +0.0019 (se 0.0012)
+  A5      POOLED+OL    all   {'CLOSE_0': (np.float64(0.0021), 340438), 'CLOSE_1': (np.float64(0.0188), 1808), 'DEC_0': (np.float64(0.0078), 207074), 'DEC_1': (np.float64(0.0504), 556)}
+  A5      POOLED-noOL  all   {'CLOSE_0': (np.float64(0.0029), 203230), 'CLOSE_1': (np.float64(0.0166), 1148), 'DEC_0': (np.float64(0.0107), 123256), 'DEC_1': (np.float64(0.0592), 338)}
+  A6a     POOLED       all   DiD_1 +0.0656 (se 0.0575); DiD_0 -0.0016 (se 0.0056)
+  A6b     POOLED+OL    all   {'CLOSE_0': (np.float64(0.0059), 31417), 'CLOSE_1': (np.float64(0.0188), 1808), 'DEC_0': (np.float64(0.014), 18056), 'DEC_1': (np.float64(0.0504), 556)}
+  A4      SKILL        all   {'CLOSE_Q': (np.float64(0.0), 220), 'CLOSE_V': (np.float64(0.0476), 21), 'DEC_Q': (np.float64(0.0233), 86), 'DEC_V': (np.float64(0.1923), 26)}
+  A4-DDD  SKILL        all   DiD_1 +0.1214 (se 0.0916); DiD_0 +0.0066 (se 0.0030)
+  A5      SKILL        all   {'CLOSE_0': (np.float64(0.0048), 42125), 'CLOSE_1': (np.float64(0.0041), 241), 'DEC_0': (np.float64(0.0189), 25380), 'DEC_1': (np.float64(0.0625), 112)}
+  A5      OL           all   {'CLOSE_0': (np.float64(0.001), 137208), 'CLOSE_1': (np.float64(0.0227), 660), 'DEC_0': (np.float64(0.0034), 83818), 'DEC_1': (np.float64(0.0367), 218)}
+  A4      FRONT        all   {'CLOSE_Q': (np.float64(0.0), 131), 'CLOSE_V': (np.float64(0.0), 14), 'DEC_Q': (np.float64(0.0847), 59), 'DEC_V': (np.float64(0.0), 9)}
+  A4-DDD  FRONT        all   DiD_1 -0.0847 (se 0.0363); DiD_0 -0.0041 (se 0.0016)
+  A5      FRONT        all   {'CLOSE_0': (np.float64(0.0033), 60105), 'CLOSE_1': (np.float64(0.0), 145), 'DEC_0': (np.float64(0.0114), 35649), 'DEC_1': (np.float64(0.0735), 68)}
+  A4      DB           all   {'CLOSE_Q': (np.float64(0.0164), 671), 'CLOSE_V': (np.float64(0.0769), 91), 'DEC_Q': (np.float64(0.035), 143), 'DEC_V': (np.float64(0.2), 15)}
+  A4-DDD  DB           all   DiD_1 +0.1045 (se 0.1082); DiD_0 +0.0007 (se 0.0014)
+  A5      DB           all   {'CLOSE_0': (np.float64(0.0018), 101000), 'CLOSE_1': (np.float64(0.0236), 762), 'DEC_0': (np.float64(0.007), 62227), 'DEC_1': (np.float64(0.0506), 158)}
+  A4      POOLED       Q1-3  {'CLOSE_Q': (np.float64(0.0082), 981), 'CLOSE_V': (np.float64(0.05), 120), 'DEC_Q': (np.float64(0.0435), 207), 'DEC_V': (np.float64(0.1395), 43)}
+  A4-DDD  POOLED       Q1-3  DiD_1 +0.0542 (se 0.0583); DiD_0 +0.0016 (se 0.0011)
+  A5      POOLED+OL    Q1-3  {'CLOSE_0': (np.float64(0.0019), 306835), 'CLOSE_1': (np.float64(0.0156), 1728), 'DEC_0': (np.float64(0.0032), 117682), 'DEC_1': (np.float64(0.0489), 450)}
+  A5      POOLED-noOL  Q1-3  {'CLOSE_0': (np.float64(0.0026), 183303), 'CLOSE_1': (np.float64(0.0127), 1101), 'DEC_0': (np.float64(0.0042), 70102), 'DEC_1': (np.float64(0.06), 250)}
+  A6a     POOLED       Q1-3  DiD_1 +0.0542 (se 0.0583); DiD_0 -0.0038 (se 0.0056)
+  A6b     POOLED+OL    Q1-3  {'CLOSE_0': (np.float64(0.0055), 28768), 'CLOSE_1': (np.float64(0.0156), 1728), 'DEC_0': (np.float64(0.0096), 10455), 'DEC_1': (np.float64(0.0489), 450)}
+  A4      SKILL        Q1-3  {'CLOSE_Q': (np.float64(0.0), 211), 'CLOSE_V': (np.float64(0.0476), 21), 'DEC_Q': (np.float64(0.0408), 49), 'DEC_V': (np.float64(0.1429), 21)}
+  A4-DDD  SKILL        Q1-3  DiD_1 +0.0544 (se 0.0938); DiD_0 +0.0041 (se 0.0027)
+  A5      SKILL        Q1-3  {'CLOSE_0': (np.float64(0.0038), 38084), 'CLOSE_1': (np.float64(0.0043), 232), 'DEC_0': (np.float64(0.0063), 14768), 'DEC_1': (np.float64(0.0714), 70)}
+  A5      OL           Q1-3  {'CLOSE_0': (np.float64(0.001), 123532), 'CLOSE_1': (np.float64(0.0207), 627), 'DEC_0': (np.float64(0.0017), 47580), 'DEC_1': (np.float64(0.035), 200)}
+  A4      FRONT        Q1-3  {'CLOSE_Q': (np.float64(0.0), 127), 'CLOSE_V': (np.float64(0.0), 14), 'DEC_Q': (np.float64(0.0408), 49), 'DEC_V': (np.float64(0.0), 9)}
+  A4-DDD  FRONT        Q1-3  DiD_1 -0.0408 (se 0.0283); DiD_0 -0.0010 (se 0.0015)
+  A5      FRONT        Q1-3  {'CLOSE_0': (np.float64(0.0032), 54104), 'CLOSE_1': (np.float64(0.0), 141), 'DEC_0': (np.float64(0.0048), 20162), 'DEC_1': (np.float64(0.0345), 58)}
+  A4      DB           Q1-3  {'CLOSE_Q': (np.float64(0.0124), 643), 'CLOSE_V': (np.float64(0.0588), 85), 'DEC_Q': (np.float64(0.0459), 109), 'DEC_V': (np.float64(0.2308), 13)}
+  A4-DDD  DB           Q1-3  DiD_1 +0.1385 (se 0.1214); DiD_0 +0.0012 (se 0.0015)
+  A5      DB           Q1-3  {'CLOSE_0': (np.float64(0.0017), 91115), 'CLOSE_1': (np.float64(0.0179), 728), 'DEC_0': (np.float64(0.003), 35172), 'DEC_1': (np.float64(0.0656), 122)}
+
+======================================================================================================================
+SAMPLE POOLED: splits ['DEV', 'SEALED'], config v2, B_perm 5000, fits 124 (every interaction coefficient asserted == cell DiD); CR1 cells vs row-level cluster_ols on 56,477 rows / 40 games, game and player clusters: max abs diff 4.34e-17
+======================================================================================================================
+primary samples (regular player-games, after the v2 label rule): {'D': {'SKILL': 42, 'OL': 112, 'FRONT': 37, 'DB': 135}, 'U': {'SKILL': 5490, 'OL': 16018, 'FRONT': 7385, 'DB': 12078}, 'NH': {'SKILL': 622, 'OL': 1542, 'FRONT': 708, 'DB': 1240}}; evaluation-designation player-games removed: 5
+
+PRIMARY + per-group + Q1-3 (independent, CR1 game/player/team-season, permutation):
+  stat variant       group quarters     est   ci_lo  ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  p_perm  perm_null_mean                       label  n_pg_1  n_pg_0
+    A4 primary      POOLED      all  0.0540 -0.0031 0.1110 0.0514     0.0636       0.0669           0.0700  0.3826          0.0473                  suggestive     214       0
+A4-DDD primary      POOLED      all  0.0518 -0.0051 0.1087 0.0616     0.0743       0.0783           0.0815  0.0000          0.0003   suggestive; UNINFORMATIVE     214   24952
+    A5 primary   POOLED+OL      all  0.0105  0.0034 0.0176 0.0060     0.0038       0.0025           0.0052  0.0000         -0.0001                   supported     326   40969
+    A5 primary POOLED-noOL      all  0.0139  0.0036 0.0241 0.0075     0.0080       0.0063           0.0111  0.0000         -0.0005                   supported     214   24952
+   A6a primary      POOLED      all  0.0507 -0.0066 0.1079 0.0694     0.0831       0.0873           0.0894  0.0006          0.0001   suggestive; UNINFORMATIVE     214    2569
+   A6b primary   POOLED+OL      all  0.0082  0.0009 0.0154 0.0345     0.0267       0.0212           0.0320  0.0002         -0.0002                   supported     326    4111
+    A4 primary       SKILL      all  0.0854 -0.0204 0.1912 0.1063     0.1136       0.0914           0.0915  0.3872          0.0732                not detected      42       0
+A4-DDD primary       SKILL      all  0.0804 -0.0242 0.1849 0.1290     0.1318       0.1091           0.1079  0.0008          0.0001   suggestive; UNINFORMATIVE      42    5489
+    A5 primary       SKILL      all  0.0124 -0.0130 0.0378 0.2649     0.3374       0.3386           0.3828  0.0292          0.0001                  suggestive      42    5489
+    A5 primary          OL      all  0.0051 -0.0041 0.0143 0.3581     0.2749       0.2449           0.2727  0.0006         -0.0000                  suggestive     112   16017
+    A4 primary       FRONT      all -0.0268 -0.1209 0.0673 0.5483     0.5764       0.5828           0.5768  0.4096         -0.0086                not detected      37       0
+A4-DDD primary       FRONT      all -0.0246 -0.1172 0.0681 0.5826     0.6034       0.6103           0.6046  0.0830         -0.0001 not detected; UNINFORMATIVE      37    7385
+    A5 primary       FRONT      all  0.0329  0.0117 0.0541 0.0075     0.0023       0.0026           0.0023  0.0000          0.0001                   supported      37    7385
+    A4 primary          DB      all  0.0715 -0.0135 0.1565 0.0735     0.0991       0.1255           0.1307  0.4496          0.0683                  suggestive     135       0
+A4-DDD primary          DB      all  0.0704 -0.0143 0.1550 0.0781     0.1033       0.1300           0.1356  0.0000         -0.0000   suggestive; UNINFORMATIVE     135   12078
+    A5 primary          DB      all  0.0092 -0.0029 0.0214 0.1603     0.1356       0.1257           0.1207  0.0000          0.0000                  suggestive     135   12078
+    A4 primary      POOLED     Q1-3  0.0269 -0.0290 0.0828 0.3316     0.3457       0.3490           0.3666  0.5118          0.0270                not detected     214       0
+A4-DDD primary      POOLED     Q1-3  0.0257 -0.0301 0.0815 0.3532     0.3662       0.3693           0.3869  0.0018          0.0005   suggestive; UNINFORMATIVE     214   24952
+    A5 primary   POOLED+OL     Q1-3  0.0127  0.0049 0.0206 0.0022     0.0014       0.0008           0.0020  0.0000          0.0000                   supported     326   40968
+    A5 primary POOLED-noOL     Q1-3  0.0162  0.0053 0.0270 0.0037     0.0035       0.0028           0.0051  0.0000         -0.0001                   supported     214   24952
+   A6a primary      POOLED     Q1-3  0.0254 -0.0307 0.0815 0.3633     0.3754       0.3816           0.3961  0.0912          0.0018 not detected; UNINFORMATIVE     214    2569
+   A6b primary   POOLED+OL     Q1-3  0.0107  0.0028 0.0186 0.0107     0.0081       0.0057           0.0103  0.0000          0.0000                   supported     326    4111
+    A4 primary       SKILL     Q1-3  0.0406 -0.0459 0.1270 0.4392     0.3575       0.3458           0.3762  0.4698          0.0282                not detected      42       0
+A4-DDD primary       SKILL     Q1-3  0.0390 -0.0464 0.1244 0.4570     0.3702       0.3606           0.3879  0.0312          0.0001   suggestive; UNINFORMATIVE      42    5489
+    A5 primary       SKILL     Q1-3  0.0213 -0.0063 0.0489 0.0974     0.1309       0.1418           0.1694  0.0004          0.0000                  suggestive      42    5489
+    A5 primary          OL     Q1-3  0.0073 -0.0035 0.0180 0.2423     0.1839       0.1484           0.1751  0.0000         -0.0000                  suggestive     112   16016
+    A4 primary       FRONT     Q1-3 -0.0356 -0.1229 0.0517 0.4011     0.4246       0.4222           0.4253  0.3142         -0.0052                not detected      37       0
+A4-DDD primary       FRONT     Q1-3 -0.0347 -0.1207 0.0513 0.4131     0.4292       0.4272           0.4310  0.0298         -0.0000   suggestive; UNINFORMATIVE      37    7385
+    A5 primary       FRONT     Q1-3  0.0260  0.0007 0.0513 0.0375     0.0440       0.0491           0.0446  0.0000          0.0001                   supported      37    7385
+    A4 primary          DB     Q1-3  0.0448 -0.0424 0.1320 0.2661     0.3138       0.3310           0.3542  0.5172          0.0470                not detected     135       0
+A4-DDD primary          DB     Q1-3  0.0428 -0.0440 0.1297 0.2878     0.3338       0.3502           0.3738  0.0004          0.0001   suggestive; UNINFORMATIVE     135   12078
+    A5 primary          DB     Q1-3  0.0121 -0.0010 0.0251 0.0868     0.0692       0.0544           0.0659  0.0000          0.0001                  suggestive     135   12078
+
+SENSITIVITIES (independent and clustered p only):
+  stat                              variant       group quarters     est   ci_lo   ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  n_pg_1  n_pg_0
+    A4               component:ALL-NON-HEAD      POOLED      all  0.0033 -0.0032  0.0098 0.2978     0.3160       0.3355           0.3194    2569       0
+    A5     component:ALL-NON-HEAD-vs-undiag   POOLED+OL      all  0.0023  0.0013  0.0034 0.0000     0.0000       0.0000           0.0001    4111   40969
+    A4                component:undiagnosed      POOLED      all  0.0022  0.0009  0.0034 0.0006     0.0007       0.0017           0.0007   24952       0
+    A4                component:undiagnosed       SKILL      all  0.0051  0.0019  0.0083 0.0019     0.0018       0.0024           0.0018    5489       0
+    A4                component:undiagnosed       FRONT      all -0.0023 -0.0042 -0.0003 0.0192     0.0221       0.0342           0.0199    7385       0
+    A4                component:undiagnosed          DB      all  0.0011 -0.0004  0.0026 0.1519     0.1442       0.1467           0.1550   12078       0
+    A4               component:ALL-NON-HEAD      POOLED     Q1-3  0.0015 -0.0054  0.0084 0.6600     0.6669       0.6866           0.6699    2569       0
+    A5     component:ALL-NON-HEAD-vs-undiag   POOLED+OL     Q1-3  0.0020  0.0008  0.0032 0.0006     0.0009       0.0007           0.0005    4111   40968
+    A4                component:undiagnosed      POOLED     Q1-3  0.0012 -0.0000  0.0024 0.0453     0.0593       0.0519           0.0515   24952       0
+    A4                component:undiagnosed       SKILL     Q1-3  0.0016 -0.0013  0.0044 0.2763     0.2921       0.3030           0.2470    5489       0
+    A4                component:undiagnosed       FRONT     Q1-3 -0.0009 -0.0026  0.0008 0.3045     0.3040       0.3141           0.2939    7385       0
+    A4                component:undiagnosed          DB     Q1-3  0.0020  0.0004  0.0035 0.0132     0.0129       0.0126           0.0127   12078       0
+    A4                      BYE attribution      POOLED      all  0.0511 -0.0044  0.1065 0.0580     0.0709       0.0730           0.0754     226       0
+A4-DDD                      BYE attribution      POOLED      all  0.0489 -0.0064  0.1042 0.0697     0.0830       0.0859           0.0881     226   24940
+    A5                      BYE attribution   POOLED+OL      all  0.0102  0.0034  0.0170 0.0062     0.0034       0.0027           0.0052     348   40947
+    A5                      BYE attribution POOLED-noOL      all  0.0135  0.0037  0.0233 0.0074     0.0072       0.0066           0.0104     226   24940
+   A6a                      BYE attribution      POOLED      all  0.0478 -0.0080  0.1035 0.0785     0.0930       0.0956           0.0966     226    2569
+   A6b                      BYE attribution   POOLED+OL      all  0.0079  0.0009  0.0148 0.0368     0.0261       0.0232           0.0333     348    4111
+    A4                    regulars cut 0.65      POOLED      all  0.0662  0.0178  0.1147 0.0059     0.0074       0.0110           0.0118     312       0
+A4-DDD                    regulars cut 0.65      POOLED      all  0.0641  0.0157  0.1124 0.0077     0.0094       0.0139           0.0150     312   38285
+    A5                    regulars cut 0.65   POOLED+OL      all  0.0127  0.0062  0.0192 0.0003     0.0001       0.0001           0.0001     436   55683
+    A5                    regulars cut 0.65 POOLED-noOL      all  0.0176  0.0088  0.0263 0.0002     0.0001       0.0001           0.0001     312   38285
+   A6a                    regulars cut 0.65      POOLED      all  0.0614  0.0126  0.1103 0.0111     0.0137       0.0192           0.0208     312    4002
+   A6b                    regulars cut 0.65   POOLED+OL      all  0.0101  0.0035  0.0167 0.0047     0.0026       0.0024           0.0025     436    5692
+    A4                    regulars cut 0.90      POOLED      all  0.0519 -0.0151  0.1190 0.1079     0.1290       0.1394           0.1311     152       0
+A4-DDD                    regulars cut 0.90      POOLED      all  0.0501 -0.0167  0.1168 0.1212     0.1415       0.1528           0.1442     152   15420
+    A5                    regulars cut 0.90   POOLED+OL      all  0.0107  0.0029  0.0186 0.0116     0.0075       0.0043           0.0055     251   29711
+    A5                    regulars cut 0.90 POOLED-noOL      all  0.0148  0.0034  0.0263 0.0148     0.0113       0.0071           0.0078     152   15420
+   A6a                    regulars cut 0.90      POOLED      all  0.0545 -0.0127  0.1217 0.0937     0.1121       0.1204           0.1106     152    1580
+   A6b                    regulars cut 0.90   POOLED+OL      all  0.0083  0.0004  0.0163 0.0523     0.0400       0.0295           0.0314     251    2938
+    A4                          all players      POOLED      all  0.0375  0.0040  0.0709 0.0321     0.0281       0.0381           0.0286     753       0
+A4-DDD                          all players      POOLED      all  0.0343  0.0009  0.0678 0.0497     0.0443       0.0575           0.0456     753  120789
+    A5                          all players   POOLED+OL      all  0.0106  0.0041  0.0172 0.0012     0.0015       0.0025           0.0035     904  144864
+    A5                          all players POOLED-noOL      all  0.0118  0.0038  0.0199 0.0030     0.0040       0.0070           0.0091     753  120789
+   A6a                          all players      POOLED      all  0.0304 -0.0032  0.0641 0.0851     0.0762       0.0958           0.0834     753    9524
+   A6b                          all players   POOLED+OL      all  0.0076  0.0010  0.0143 0.0224     0.0251       0.0329           0.0394     904   11603
+    A4                   postseason dropped      POOLED      all  0.0605  0.0017  0.1194 0.0348     0.0439       0.0451           0.0536     209       0
+A4-DDD                   postseason dropped      POOLED      all  0.0583 -0.0004  0.1170 0.0420     0.0515       0.0532           0.0623     209   23705
+    A5                   postseason dropped   POOLED+OL      all  0.0105  0.0033  0.0178 0.0064     0.0045       0.0030           0.0061     321   38895
+    A5                   postseason dropped POOLED-noOL      all  0.0142  0.0035  0.0248 0.0075     0.0091       0.0070           0.0128     209   23705
+   A6a                   postseason dropped      POOLED      all  0.0573 -0.0018  0.1164 0.0470     0.0574       0.0590           0.0680     209    2511
+   A6b                   postseason dropped   POOLED+OL      all  0.0083  0.0009  0.0157 0.0339     0.0277       0.0220           0.0334     321    4029
+    A4                     next-k plays k=2      POOLED      all  0.0707  0.0056  0.1357 0.0187     0.0332       0.0304           0.0279     214       0
+A4-DDD                     next-k plays k=2      POOLED      all  0.0681  0.0032  0.1329 0.0236     0.0397       0.0368           0.0345     214   24952
+    A5                     next-k plays k=2   POOLED+OL      all  0.0083 -0.0002  0.0168 0.0449     0.0557       0.0447           0.0497     326   40969
+    A5                     next-k plays k=2 POOLED-noOL      all  0.0115 -0.0013  0.0242 0.0489     0.0772       0.0612           0.0727     214   24952
+   A6a                     next-k plays k=2      POOLED      all  0.0664  0.0010  0.1319 0.0288     0.0466       0.0432           0.0390     214    2569
+   A6b                     next-k plays k=2   POOLED+OL      all  0.0054 -0.0032  0.0141 0.1947     0.2185       0.1958           0.2106     326    4111
+    A4                     next-k plays k=5      POOLED      all  0.0525 -0.0043  0.1092 0.0625     0.0700       0.0784           0.0835     214       0
+A4-DDD                     next-k plays k=5      POOLED      all  0.0506 -0.0060  0.1072 0.0726     0.0799       0.0891           0.0951     214   24952
+    A5                     next-k plays k=5   POOLED+OL      all  0.0127  0.0053  0.0201 0.0009     0.0008       0.0006           0.0008     326   40969
+    A5                     next-k plays k=5 POOLED-noOL      all  0.0172  0.0064  0.0279 0.0011     0.0017       0.0019           0.0021     214   24952
+   A6a                     next-k plays k=5      POOLED      all  0.0474 -0.0096  0.1045 0.0942     0.1030       0.1125           0.1162     214    2569
+   A6b                     next-k plays k=5   POOLED+OL      all  0.0101  0.0026  0.0175 0.0090     0.0081       0.0069           0.0084     326    4111
+    A4                    next-k plays k=10      POOLED      all  0.0400 -0.0142  0.0941 0.1359     0.1482       0.1564           0.1725     214       0
+A4-DDD                    next-k plays k=10      POOLED      all  0.0392 -0.0148  0.0933 0.1434     0.1548       0.1631           0.1797     214   24952
+    A5                    next-k plays k=10   POOLED+OL      all  0.0124  0.0055  0.0193 0.0010     0.0004       0.0003           0.0004     326   40969
+    A5                    next-k plays k=10 POOLED-noOL      all  0.0154  0.0058  0.0251 0.0020     0.0018       0.0016           0.0021     214   24952
+   A6a                    next-k plays k=10      POOLED      all  0.0387 -0.0157  0.0932 0.1508     0.1635       0.1702           0.1866     214    2569
+   A6b                    next-k plays k=10   POOLED+OL      all  0.0101  0.0031  0.0170 0.0077     0.0045       0.0034           0.0048     326    4111
+    A4                  V2N narrow exposure      POOLED      all  0.0421 -0.0175  0.1016 0.1521     0.1661       0.1849           0.1884     214       0
+A4-DDD                  V2N narrow exposure      POOLED      all  0.0441 -0.0153  0.1035 0.1333     0.1454       0.1637           0.1671     214   24952
+   A6a                  V2N narrow exposure      POOLED      all  0.0412 -0.0185  0.1009 0.1633     0.1765       0.1948           0.1952     214    2569
+    A4                  V2N narrow exposure       SKILL      all  0.1013 -0.0236  0.2262 0.1162     0.1118       0.1162           0.1173      42       0
+A4-DDD                  V2N narrow exposure       SKILL      all  0.1052 -0.0182  0.2285 0.1031     0.0946       0.0993           0.0994      42    5489
+    A4                  V2N narrow exposure       FRONT      all -0.0293 -0.1252  0.0665 0.5177     0.5484       0.5553           0.5489      37       0
+A4-DDD                  V2N narrow exposure       FRONT      all -0.0262 -0.1206  0.0681 0.5633     0.5861       0.5933           0.5874      37    7385
+    A4                  V2N narrow exposure          DB      all  0.0545 -0.0316  0.1405 0.1829     0.2151       0.2510           0.2641     135       0
+A4-DDD                  V2N narrow exposure          DB      all  0.0554 -0.0304  0.1412 0.1753     0.2055       0.2407           0.2538     135   12078
+    A4                    OL proxy exposure          OL      all -0.0052 -0.0492  0.0387 0.8131     0.8153       0.8171           0.8161     112       0
+A4-DDD                    OL proxy exposure          OL      all -0.0049 -0.0487  0.0388 0.8237     0.8250       0.8265           0.8256     112   16017
+    A4                    OL proxy exposure   POOLED+OL      all  0.0313 -0.0091  0.0717 0.1271     0.1288       0.1460           0.1139     326       0
+A4-DDD                    OL proxy exposure   POOLED+OL      all  0.0298 -0.0105  0.0701 0.1464     0.1474       0.1659           0.1317     326   40969
+   A6a                primary-spec controls      POOLED      all  0.0474 -0.0105  0.1054 0.0923     0.1089       0.1128           0.1164     214    1558
+   A6b                primary-spec controls   POOLED+OL      all  0.0068 -0.0006  0.0142 0.0829     0.0713       0.0586           0.0783     326    2459
+   A6a                primary-spec controls      POOLED     Q1-3  0.0248 -0.0318  0.0815 0.3792     0.3901       0.3985           0.4121     214    1558
+   A6b                primary-spec controls   POOLED+OL     Q1-3  0.0092  0.0012  0.0173 0.0296     0.0245       0.0182           0.0301     326    2459
+    A4                      v1 V_P exposure      POOLED      all  0.1973 -0.1228  0.5175 0.2071     0.2270       0.2255           0.2269     214       0
+A4-DDD                      v1 V_P exposure      POOLED      all  0.1874 -0.1320  0.5068 0.2311     0.2503       0.2487           0.2502     214   24952
+   A6a                      v1 V_P exposure      POOLED      all  0.1760 -0.1448  0.4969 0.2624     0.2822       0.2800           0.2824     214    2569
+    A4                      v1 V_P exposure       SKILL      all  0.4766 -0.2342  1.1874 0.1779     0.1888       0.1893           0.1893      42       0
+A4-DDD                      v1 V_P exposure       SKILL      all  0.4653 -0.2365  1.1670 0.1886     0.1938       0.1936           0.1943      42    5489
+    A4                      v1 V_P exposure       FRONT      all  0.4625 -0.2428  1.1678 0.1910     0.1987       0.1991           0.1990      37       0
+A4-DDD                      v1 V_P exposure       FRONT      all  0.4518 -0.2429  1.1465 0.2015     0.2024       0.2030           0.2030      37    7385
+    A4                      v1 V_P exposure          DB      all -0.0979 -0.2617  0.0660 0.2216     0.2418       0.2287           0.2396     135       0
+A4-DDD                      v1 V_P exposure          DB      all -0.1060 -0.2694  0.0574 0.1860     0.2035       0.1899           0.2016     135   12078
+    A4 evaluation-designation episodes kept      POOLED      all  0.0531 -0.0033  0.1096 0.0531     0.0651       0.0681           0.0713     215       0
+A4-DDD evaluation-designation episodes kept      POOLED      all  0.0510 -0.0053  0.1073 0.0637     0.0761       0.0798           0.0831     215   24952
+    A5 evaluation-designation episodes kept   POOLED+OL      all  0.0104  0.0033  0.0175 0.0064     0.0041       0.0027           0.0054     327   40969
+    A5 evaluation-designation episodes kept POOLED-noOL      all  0.0137  0.0035  0.0238 0.0080     0.0085       0.0068           0.0116     215   24952
+   A6a evaluation-designation episodes kept      POOLED      all  0.0498 -0.0069  0.1065 0.0718     0.0852       0.0889           0.0912     215    2569
+   A6b evaluation-designation episodes kept   POOLED+OL      all  0.0081  0.0009  0.0152 0.0362     0.0281       0.0224           0.0333     327    4111
+
+cell detail (rates, plays) for primary rows:
+  A4      POOLED       all   {'CLOSE_Q': (np.float64(0.0087), 4027), 'CLOSE_V': (np.float64(0.0792), 518), 'DEC_Q': (np.float64(0.0219), 1370), 'DEC_V': (np.float64(0.1463), 205)}
+  A4-DDD  POOLED       all   DiD_1 +0.0540 (se 0.0277); DiD_0 +0.0022 (se 0.0006)
+  A5      POOLED+OL    all   {'CLOSE_0': (np.float64(0.0022), 1093565), 'CLOSE_1': (np.float64(0.0172), 6903), 'DEC_0': (np.float64(0.0075), 678659), 'DEC_1': (np.float64(0.0331), 2632)}
+  A5      POOLED-noOL  all   {'CLOSE_0': (np.float64(0.0029), 649840), 'CLOSE_1': (np.float64(0.0167), 4545), 'DEC_0': (np.float64(0.0104), 401514), 'DEC_1': (np.float64(0.0381), 1575)}
+  A6a     POOLED       all   DiD_1 +0.0540 (se 0.0277); DiD_0 +0.0033 (se 0.0032)
+  A6b     POOLED+OL    all   {'CLOSE_0': (np.float64(0.0062), 103114), 'CLOSE_1': (np.float64(0.0172), 6903), 'DEC_0': (np.float64(0.0139), 56292), 'DEC_1': (np.float64(0.0331), 2632)}
+  A4      SKILL        all   {'CLOSE_Q': (np.float64(0.0066), 759), 'CLOSE_V': (np.float64(0.0593), 118), 'DEC_Q': (np.float64(0.017), 294), 'DEC_V': (np.float64(0.1552), 58)}
+  A4-DDD  SKILL        all   DiD_1 +0.0854 (se 0.0529); DiD_0 +0.0051 (se 0.0016)
+  A5      SKILL        all   {'CLOSE_0': (np.float64(0.0047), 135180), 'CLOSE_1': (np.float64(0.0137), 877), 'DEC_0': (np.float64(0.0183), 83461), 'DEC_1': (np.float64(0.0398), 352)}
+  A5      OL           all   {'CLOSE_0': (np.float64(0.0011), 443725), 'CLOSE_1': (np.float64(0.0182), 2358), 'DEC_0': (np.float64(0.0032), 277145), 'DEC_1': (np.float64(0.0255), 1057)}
+  A4      FRONT        all   {'CLOSE_Q': (np.float64(0.0031), 654), 'CLOSE_V': (np.float64(0.0375), 80), 'DEC_Q': (np.float64(0.0464), 280), 'DEC_V': (np.float64(0.0541), 37)}
+  A4-DDD  FRONT        all   DiD_1 -0.0268 (se 0.0447); DiD_0 -0.0023 (se 0.0010)
+  A5      FRONT        all   {'CLOSE_0': (np.float64(0.0035), 188991), 'CLOSE_1': (np.float64(0.0068), 734), 'DEC_0': (np.float64(0.0111), 116321), 'DEC_1': (np.float64(0.0473), 317)}
+  A4      DB           all   {'CLOSE_Q': (np.float64(0.0107), 2614), 'CLOSE_V': (np.float64(0.0969), 320), 'DEC_Q': (np.float64(0.0151), 796), 'DEC_V': (np.float64(0.1727), 110)}
+  A4-DDD  DB           all   DiD_1 +0.0715 (se 0.0399); DiD_0 +0.0011 (se 0.0008)
+  A5      DB           all   {'CLOSE_0': (np.float64(0.0019), 325669), 'CLOSE_1': (np.float64(0.0201), 2934), 'DEC_0': (np.float64(0.0067), 201732), 'DEC_1': (np.float64(0.0342), 906)}
+  A4      POOLED       Q1-3  {'CLOSE_Q': (np.float64(0.0083), 3859), 'CLOSE_V': (np.float64(0.0687), 495), 'DEC_Q': (np.float64(0.021), 1000), 'DEC_V': (np.float64(0.1083), 157)}
+  A4-DDD  POOLED       Q1-3  DiD_1 +0.0269 (se 0.0277); DiD_0 +0.0012 (se 0.0006)
+  A5      POOLED+OL    Q1-3  {'CLOSE_0': (np.float64(0.002), 986863), 'CLOSE_1': (np.float64(0.0158), 6593), 'DEC_0': (np.float64(0.0031), 387282), 'DEC_1': (np.float64(0.0296), 1927)}
+  A5      POOLED-noOL  Q1-3  {'CLOSE_0': (np.float64(0.0027), 586765), 'CLOSE_1': (np.float64(0.0152), 4354), 'DEC_0': (np.float64(0.0042), 229618), 'DEC_1': (np.float64(0.0328), 1157)}
+  A6a     POOLED       Q1-3  DiD_1 +0.0269 (se 0.0277); DiD_0 +0.0015 (se 0.0034)
+  A6b     POOLED+OL    Q1-3  {'CLOSE_0': (np.float64(0.0061), 94046), 'CLOSE_1': (np.float64(0.0158), 6593), 'DEC_0': (np.float64(0.0092), 33319), 'DEC_1': (np.float64(0.0296), 1927)}
+  A4      SKILL        Q1-3  {'CLOSE_Q': (np.float64(0.0067), 742), 'CLOSE_V': (np.float64(0.0446), 112), 'DEC_Q': (np.float64(0.0215), 186), 'DEC_V': (np.float64(0.1), 40)}
+  A4-DDD  SKILL        Q1-3  DiD_1 +0.0406 (se 0.0525); DiD_0 +0.0016 (se 0.0014)
+  A5      SKILL        Q1-3  {'CLOSE_0': (np.float64(0.0041), 121993), 'CLOSE_1': (np.float64(0.0117), 854), 'DEC_0': (np.float64(0.0065), 48211), 'DEC_1': (np.float64(0.0354), 226)}
+  A5      OL           Q1-3  {'CLOSE_0': (np.float64(0.0011), 400098), 'CLOSE_1': (np.float64(0.017), 2239), 'DEC_0': (np.float64(0.0015), 157664), 'DEC_1': (np.float64(0.0247), 770)}
+  A4      FRONT        Q1-3  {'CLOSE_Q': (np.float64(0.0032), 619), 'CLOSE_V': (np.float64(0.0385), 78), 'DEC_Q': (np.float64(0.0348), 201), 'DEC_V': (np.float64(0.0345), 29)}
+  A4-DDD  FRONT        Q1-3  DiD_1 -0.0356 (se 0.0424); DiD_0 -0.0009 (se 0.0009)
+  A5      FRONT        Q1-3  {'CLOSE_0': (np.float64(0.0034), 170492), 'CLOSE_1': (np.float64(0.0072), 697), 'DEC_0': (np.float64(0.005), 66539), 'DEC_1': (np.float64(0.0348), 230)}
+  A4      DB           Q1-3  {'CLOSE_Q': (np.float64(0.01), 2498), 'CLOSE_V': (np.float64(0.0852), 305), 'DEC_Q': (np.float64(0.0163), 613), 'DEC_V': (np.float64(0.1364), 88)}
+  A4-DDD  DB           Q1-3  DiD_1 +0.0448 (se 0.0403); DiD_0 +0.0020 (se 0.0008)
+  A5      DB           Q1-3  {'CLOSE_0': (np.float64(0.0018), 294280), 'CLOSE_1': (np.float64(0.0182), 2803), 'DEC_0': (np.float64(0.0029), 114868), 'DEC_1': (np.float64(0.0314), 701)}
+
+======================================================================================================================
+SAMPLE DEV: splits ['DEV'], config v2, B_perm 5000, fits 122 (every interaction coefficient asserted == cell DiD); CR1 cells vs row-level cluster_ols on 59,236 rows / 40 games, game and player clusters: max abs diff 5.55e-17
+======================================================================================================================
+primary samples (regular player-games, after the v2 label rule): {'D': {'SKILL': 29, 'OL': 80, 'FRONT': 28, 'DB': 101}, 'U': {'SKILL': 3767, 'OL': 11068, 'FRONT': 5052, 'DB': 8308}, 'NH': {'SKILL': 412, 'OL': 1063, 'FRONT': 486, 'DB': 879}}; evaluation-designation player-games removed: 4
+
+PRIMARY + per-group + Q1-3 (independent, CR1 game/player/team-season, permutation):
+  stat variant       group quarters     est   ci_lo  ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  p_perm  perm_null_mean                       label  n_pg_1  n_pg_0
+    A4 primary      POOLED      all  0.0491 -0.0164 0.1146 0.1205     0.1420       0.1493           0.1543  0.4958          0.0494                not detected   158.0     0.0
+A4-DDD primary      POOLED      all  0.0468 -0.0185 0.1121 0.1389     0.1599       0.1681           0.1729  0.0002          0.0001   suggestive; UNINFORMATIVE   158.0 17126.0
+    A5 primary   POOLED+OL      all  0.0066 -0.0010 0.0141 0.1061     0.0873       0.0719           0.0837  0.0000         -0.0001                  suggestive   238.0 28193.0
+    A5 primary POOLED-noOL      all  0.0082 -0.0024 0.0188 0.1346     0.1291       0.1175           0.1309  0.0000         -0.0006                  suggestive   158.0 17126.0
+   A6a primary      POOLED      all  0.0435 -0.0223 0.1093 0.1722     0.1953       0.2049           0.2112  0.0086         -0.0002   suggestive; UNINFORMATIVE   158.0  1776.0
+   A6b primary   POOLED+OL      all  0.0043 -0.0034 0.0120 0.2976     0.2745       0.2490           0.2760  0.0816          0.0001 not detected; UNINFORMATIVE   238.0  2839.0
+    A4 primary       SKILL      all  0.0580 -0.0757 0.1917 0.3652     0.3953       0.3344           0.3481  0.5682          0.0692                not detected    29.0     0.0
+A4-DDD primary       SKILL      all  0.0536 -0.0776 0.1847 0.4030     0.4232       0.3661           0.3772  0.0218         -0.0002   suggestive; UNINFORMATIVE    29.0  3766.0
+    A5 primary       SKILL      all -0.0016 -0.0265 0.0232 0.8930     0.8982       0.8955           0.8971  0.8014          0.0004                not detected    29.0  3766.0
+    A5 primary          OL      all  0.0041 -0.0061 0.0143 0.4939     0.4324       0.3974           0.4240  0.0180         -0.0000                  suggestive    80.0 11067.0
+    A4 primary       FRONT      all -0.0064 -0.1212 0.1084 0.9098     0.9130       0.9140           0.9130  0.8524         -0.0078                not detected    28.0     0.0
+A4-DDD primary       FRONT      all -0.0050 -0.1174 0.1075 0.9300     0.9310       0.9319           0.9313  0.7544         -0.0000 not detected; UNINFORMATIVE    28.0  5052.0
+    A5 primary       FRONT      all  0.0243  0.0019 0.0467 0.0620     0.0339       0.0335           0.0342  0.0004          0.0001                  suggestive    28.0  5052.0
+    A4 primary          DB      all  0.0616 -0.0317 0.1549 0.1578     0.1953       0.2325           0.2292  0.5880          0.0718                not detected   101.0     0.0
+A4-DDD primary          DB      all  0.0604 -0.0325 0.1532 0.1667     0.2025       0.2396           0.2368  0.0000          0.0001   suggestive; UNINFORMATIVE   101.0  8308.0
+    A5 primary          DB      all  0.0071 -0.0056 0.0199 0.3049     0.2721       0.2766           0.2636  0.0012          0.0000                  suggestive   101.0  8308.0
+    A4 primary      POOLED     Q1-3  0.0150 -0.0495 0.0795 0.6295     0.6479       0.6530           0.6648  0.7120          0.0268                not detected   158.0     0.0
+A4-DDD primary      POOLED     Q1-3  0.0140 -0.0503 0.0784 0.6521     0.6687       0.6732           0.6845  0.0680          0.0004 not detected; UNINFORMATIVE   158.0 17126.0
+    A5 primary   POOLED+OL     Q1-3  0.0069 -0.0011 0.0149 0.1132     0.0915       0.0742           0.1037  0.0000         -0.0000                  suggestive   238.0 28193.0
+    A5 primary POOLED-noOL     Q1-3  0.0079 -0.0026 0.0184 0.1633     0.1410       0.1357           0.1530  0.0002         -0.0001                  suggestive   158.0 17126.0
+   A6a primary      POOLED     Q1-3  0.0110 -0.0537 0.0757 0.7263     0.7388       0.7451           0.7541  0.5508          0.0014 not detected; UNINFORMATIVE   158.0  1776.0
+   A6b primary   POOLED+OL     Q1-3  0.0052 -0.0029 0.0133 0.2370     0.2104       0.1881           0.2290  0.0504          0.0002 not detected; UNINFORMATIVE   238.0  2839.0
+    A4 primary       SKILL     Q1-3  0.0035 -0.1064 0.1134 0.9508     0.9503       0.9483           0.9501  0.9458          0.0120                not detected    29.0     0.0
+A4-DDD primary       SKILL     Q1-3  0.0031 -0.1048 0.1110 0.9565     0.9552       0.9536           0.9548  0.8282         -0.0002 not detected; UNINFORMATIVE    29.0  3766.0
+    A5 primary       SKILL     Q1-3  0.0024 -0.0215 0.0264 0.8406     0.8433       0.8448           0.8511  0.6706          0.0002                not detected    29.0  3766.0
+    A5 primary          OL     Q1-3  0.0053 -0.0066 0.0172 0.4367     0.3868       0.3422           0.3769  0.0060         -0.0000                  suggestive    80.0 11067.0
+    A4 primary       FRONT     Q1-3 -0.0257 -0.1424 0.0910 0.6541     0.6659       0.6632           0.6659  0.5260         -0.0127                not detected    28.0     0.0
+A4-DDD primary       FRONT     Q1-3 -0.0249 -0.1392 0.0894 0.6648     0.6699       0.6675           0.6708  0.0950         -0.0000 not detected; UNINFORMATIVE    28.0  5052.0
+    A5 primary       FRONT     Q1-3  0.0243 -0.0020 0.0505 0.0954     0.0698       0.0763           0.0709  0.0006          0.0000                  suggestive    28.0  5052.0
+    A4 primary          DB     Q1-3  0.0238 -0.0681 0.1157 0.5776     0.6119       0.6274           0.6395  0.7666          0.0512                not detected   101.0     0.0
+A4-DDD primary          DB     Q1-3  0.0215 -0.0700 0.1130 0.6149     0.6450       0.6588           0.6702  0.0330         -0.0001   suggestive; UNINFORMATIVE   101.0  8308.0
+    A5 primary          DB     Q1-3  0.0049 -0.0080 0.0177 0.4895     0.4590       0.4414           0.4712  0.0206          0.0000                  suggestive   101.0  8308.0
+
+SENSITIVITIES (independent and clustered p only):
+  stat                              variant       group quarters     est   ci_lo  ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  n_pg_1  n_pg_0
+    A4               component:ALL-NON-HEAD      POOLED      all  0.0056 -0.0025 0.0136 0.1519     0.1729       0.1986           0.1625  1776.0     0.0
+    A5     component:ALL-NON-HEAD-vs-undiag   POOLED+OL      all  0.0023  0.0009 0.0036 0.0008     0.0008       0.0008           0.0018  2839.0 28193.0
+    A4                component:undiagnosed      POOLED      all  0.0023  0.0008 0.0038 0.0027     0.0023       0.0040           0.0023 17126.0     0.0
+    A4                component:undiagnosed       SKILL      all  0.0044  0.0006 0.0082 0.0225     0.0220       0.0299           0.0240  3766.0     0.0
+    A4                component:undiagnosed       FRONT      all -0.0014 -0.0038 0.0009 0.2292     0.2361       0.2283           0.2175  5052.0     0.0
+    A4                component:undiagnosed          DB      all  0.0013 -0.0005 0.0030 0.1637     0.1470       0.1328           0.1323  8308.0     0.0
+    A4               component:ALL-NON-HEAD      POOLED     Q1-3  0.0040 -0.0048 0.0129 0.3523     0.3720       0.3918           0.3756  1776.0     0.0
+    A5     component:ALL-NON-HEAD-vs-undiag   POOLED+OL     Q1-3  0.0017  0.0003 0.0031 0.0176     0.0205       0.0185           0.0211  2839.0 28193.0
+    A4                component:undiagnosed      POOLED     Q1-3  0.0010 -0.0004 0.0024 0.1574     0.1690       0.1556           0.1521 17126.0     0.0
+    A4                component:undiagnosed       SKILL     Q1-3  0.0004 -0.0029 0.0037 0.8108     0.8119       0.8136           0.7860  3766.0     0.0
+    A4                component:undiagnosed       FRONT     Q1-3 -0.0008 -0.0029 0.0012 0.4308     0.4285       0.4161           0.4196  5052.0     0.0
+    A4                component:undiagnosed          DB     Q1-3  0.0023  0.0005 0.0041 0.0153     0.0136       0.0122           0.0091  8308.0     0.0
+    A4                      BYE attribution      POOLED      all  0.0442 -0.0205 0.1088 0.1552     0.1804       0.1859           0.1928   168.0     0.0
+A4-DDD                      BYE attribution      POOLED      all  0.0419 -0.0225 0.1063 0.1782     0.2027       0.2093           0.2158   168.0 17116.0
+    A5                      BYE attribution   POOLED+OL      all  0.0062 -0.0010 0.0135 0.1183     0.0927       0.0820           0.0961   255.0 28176.0
+    A5                      BYE attribution POOLED-noOL      all  0.0085 -0.0019 0.0188 0.1176     0.1084       0.1032           0.1100   168.0 17116.0
+   A6a                      BYE attribution      POOLED      all  0.0386 -0.0264 0.1036 0.2181     0.2444       0.2518           0.2602   168.0  1776.0
+   A6b                      BYE attribution   POOLED+OL      all  0.0040 -0.0035 0.0114 0.3276     0.2959       0.2781           0.3078   255.0  2839.0
+    A4                    regulars cut 0.65      POOLED      all  0.0671  0.0124 0.1218 0.0137     0.0162       0.0255           0.0251   228.0     0.0
+A4-DDD                    regulars cut 0.65      POOLED      all  0.0648  0.0102 0.1194 0.0174     0.0200       0.0308           0.0305   228.0 26263.0
+    A5                    regulars cut 0.65   POOLED+OL      all  0.0084  0.0015 0.0153 0.0291     0.0166       0.0162           0.0131   314.0 38273.0
+    A5                    regulars cut 0.65 POOLED-noOL      all  0.0112  0.0021 0.0204 0.0251     0.0158       0.0176           0.0136   228.0 26263.0
+   A6a                    regulars cut 0.65      POOLED      all  0.0593  0.0042 0.1144 0.0308     0.0350       0.0507           0.0508   228.0  2793.0
+   A6b                    regulars cut 0.65   POOLED+OL      all  0.0058 -0.0013 0.0129 0.1383     0.1079       0.1038           0.0977   314.0  3954.0
+    A4                    regulars cut 0.90      POOLED      all  0.0626 -0.0116 0.1368 0.0865     0.0983       0.1158           0.1103   115.0     0.0
+A4-DDD                    regulars cut 0.90      POOLED      all  0.0608 -0.0131 0.1346 0.0962     0.1067       0.1252           0.1189   115.0 10576.0
+    A5                    regulars cut 0.90   POOLED+OL      all  0.0094  0.0011 0.0177 0.0375     0.0271       0.0163           0.0190   187.0 20420.0
+    A5                    regulars cut 0.90 POOLED-noOL      all  0.0136  0.0018 0.0255 0.0357     0.0246       0.0162           0.0162   115.0 10576.0
+   A6a                    regulars cut 0.90      POOLED      all  0.0635 -0.0109 0.1380 0.0842     0.0945       0.1100           0.1069   115.0  1086.0
+   A6b                    regulars cut 0.90   POOLED+OL      all  0.0066 -0.0019 0.0151 0.1489     0.1263       0.0973           0.1039   187.0  2025.0
+    A4                          all players      POOLED      all  0.0367 -0.0039 0.0774 0.0749     0.0763       0.0936           0.0773   529.0     0.0
+A4-DDD                          all players      POOLED      all  0.0336 -0.0070 0.0743 0.1034     0.1050       0.1249           0.1074   529.0 83200.0
+    A5                          all players   POOLED+OL      all  0.0093  0.0022 0.0164 0.0123     0.0102       0.0161           0.0156   635.0 99784.0
+    A5                          all players POOLED-noOL      all  0.0115  0.0026 0.0203 0.0125     0.0109       0.0213           0.0218   529.0 83200.0
+   A6a                          all players      POOLED      all  0.0287 -0.0123 0.0697 0.1695     0.1698       0.1980           0.1813   529.0  6691.0
+   A6b                          all players   POOLED+OL      all  0.0059 -0.0014 0.0132 0.1204     0.1153       0.1362           0.1356   635.0  8126.0
+    A4                   postseason dropped      POOLED      all  0.0580 -0.0102 0.1261 0.0797     0.0954       0.0986           0.1138   155.0     0.0
+A4-DDD                   postseason dropped      POOLED      all  0.0558 -0.0120 0.1237 0.0915     0.1069       0.1108           0.1263   155.0 16241.0
+    A5                   postseason dropped   POOLED+OL      all  0.0066 -0.0011 0.0143 0.1089     0.0940       0.0788           0.0894   235.0 26727.0
+    A5                   postseason dropped POOLED-noOL      all  0.0085 -0.0026 0.0196 0.1317     0.1347       0.1230           0.1369   155.0 16241.0
+   A6a                   postseason dropped      POOLED      all  0.0524 -0.0160 0.1208 0.1157     0.1333       0.1384           0.1565   155.0  1735.0
+   A6b                   postseason dropped   POOLED+OL      all  0.0044 -0.0035 0.0122 0.2954     0.2782       0.2538           0.2781   235.0  2785.0
+    A4                     next-k plays k=2      POOLED      all  0.0721 -0.0059 0.1500 0.0388     0.0699       0.0678           0.0629   158.0     0.0
+A4-DDD                     next-k plays k=2      POOLED      all  0.0692 -0.0085 0.1468 0.0474     0.0808       0.0789           0.0741   158.0 17126.0
+    A5                     next-k plays k=2   POOLED+OL      all  0.0037 -0.0057 0.0131 0.4055     0.4372       0.4136           0.4126   238.0 28193.0
+    A5                     next-k plays k=2 POOLED-noOL      all  0.0047 -0.0093 0.0188 0.4560     0.5099       0.4827           0.4827   158.0 17126.0
+   A6a                     next-k plays k=2      POOLED      all  0.0688 -0.0095 0.1471 0.0512     0.0849       0.0826           0.0779   158.0  1776.0
+   A6b                     next-k plays k=2   POOLED+OL      all  0.0004 -0.0093 0.0100 0.9377     0.9424       0.9385           0.9403   238.0  2839.0
+    A4                     next-k plays k=5      POOLED      all  0.0487 -0.0175 0.1149 0.1291     0.1495       0.1654           0.1630   158.0     0.0
+A4-DDD                     next-k plays k=5      POOLED      all  0.0471 -0.0189 0.1130 0.1423     0.1617       0.1779           0.1765   158.0 17126.0
+    A5                     next-k plays k=5   POOLED+OL      all  0.0090  0.0013 0.0166 0.0280     0.0222       0.0199           0.0179   238.0 28193.0
+    A5                     next-k plays k=5 POOLED-noOL      all  0.0118  0.0010 0.0227 0.0343     0.0330       0.0367           0.0300   158.0 17126.0
+   A6a                     next-k plays k=5      POOLED      all  0.0424 -0.0242 0.1089 0.1898     0.2120       0.2296           0.2255   158.0  1776.0
+   A6b                     next-k plays k=5   POOLED+OL      all  0.0062 -0.0016 0.0140 0.1306     0.1172       0.1099           0.1079   238.0  2839.0
+    A4                    next-k plays k=10      POOLED      all  0.0369 -0.0257 0.0996 0.2264     0.2481       0.2623           0.2771   158.0     0.0
+A4-DDD                    next-k plays k=10      POOLED      all  0.0361 -0.0264 0.0986 0.2368     0.2571       0.2711           0.2863   158.0 17126.0
+    A5                    next-k plays k=10   POOLED+OL      all  0.0083  0.0012 0.0155 0.0346     0.0224       0.0169           0.0186   238.0 28193.0
+    A5                    next-k plays k=10 POOLED-noOL      all  0.0095 -0.0002 0.0192 0.0677     0.0537       0.0497           0.0501   158.0 17126.0
+   A6a                    next-k plays k=10      POOLED      all  0.0350 -0.0280 0.0980 0.2545     0.2760       0.2899           0.3059   158.0  1776.0
+   A6b                    next-k plays k=10   POOLED+OL      all  0.0061 -0.0011 0.0134 0.1227     0.0964       0.0833           0.0897   238.0  2839.0
+    A4                  V2N narrow exposure      POOLED      all  0.0400 -0.0291 0.1091 0.2351     0.2566       0.2768           0.2854   158.0     0.0
+A4-DDD                  V2N narrow exposure      POOLED      all  0.0415 -0.0274 0.1104 0.2181     0.2376       0.2576           0.2662   158.0 17126.0
+   A6a                  V2N narrow exposure      POOLED      all  0.0364 -0.0329 0.1057 0.2837     0.3036       0.3256           0.3318   158.0  1776.0
+    A4                  V2N narrow exposure       SKILL      all  0.0438 -0.1141 0.2018 0.5701     0.5866       0.5925           0.5913    29.0     0.0
+A4-DDD                  V2N narrow exposure       SKILL      all  0.0471 -0.1078 0.2020 0.5417     0.5512       0.5584           0.5556    29.0  3766.0
+    A4                  V2N narrow exposure       FRONT      all -0.0086 -0.1248 0.1077 0.8803     0.8849       0.8863           0.8849    28.0     0.0
+A4-DDD                  V2N narrow exposure       FRONT      all -0.0060 -0.1199 0.1079 0.9162     0.9177       0.9188           0.9180    28.0  5052.0
+    A4                  V2N narrow exposure          DB      all  0.0541 -0.0427 0.1509 0.2327     0.2730       0.3071           0.3132   101.0     0.0
+A4-DDD                  V2N narrow exposure          DB      all  0.0545 -0.0418 0.1509 0.2292     0.2671       0.3002           0.3070   101.0  8308.0
+    A4                    OL proxy exposure          OL      all  0.0004 -0.0559 0.0567 0.9893     0.9895       0.9894           0.9896    80.0     0.0
+A4-DDD                    OL proxy exposure          OL      all  0.0008 -0.0552 0.0568 0.9781     0.9783       0.9781           0.9786    80.0 11067.0
+    A4                    OL proxy exposure   POOLED+OL      all  0.0280 -0.0187 0.0747 0.2370     0.2403       0.2613           0.2311   238.0     0.0
+A4-DDD                    OL proxy exposure   POOLED+OL      all  0.0265 -0.0201 0.0731 0.2634     0.2654       0.2872           0.2565   238.0 28193.0
+   A6a                primary-spec controls      POOLED      all  0.0390 -0.0278 0.1058 0.2262     0.2523       0.2624           0.2677   158.0  1087.0
+   A6b                primary-spec controls   POOLED+OL      all  0.0034 -0.0045 0.0113 0.4206     0.4032       0.3727           0.3998   238.0  1731.0
+   A6a                primary-spec controls      POOLED     Q1-3  0.0105 -0.0548 0.0759 0.7412     0.7521       0.7590           0.7690   158.0  1087.0
+   A6b                primary-spec controls   POOLED+OL     Q1-3  0.0043 -0.0041 0.0127 0.3382     0.3161       0.2829           0.3407   238.0  1731.0
+    A4                      v1 V_P exposure      POOLED      all  0.1373 -0.2430 0.5177 0.4577     0.4792       0.4766           0.4790   158.0     0.0
+A4-DDD                      v1 V_P exposure      POOLED      all  0.1249 -0.2543 0.5041 0.4995     0.5187       0.5162           0.5180   158.0 17126.0
+   A6a                      v1 V_P exposure      POOLED      all  0.1175 -0.2633 0.4983 0.5269     0.5454       0.5423           0.5449   158.0  1776.0
+    A4                      v1 V_P exposure       SKILL      all     NaN     NaN    NaN    NaN        NaN          NaN              NaN     NaN     NaN
+A4-DDD                      v1 V_P exposure       SKILL      all     NaN     NaN    NaN    NaN        NaN          NaN              NaN     NaN     NaN
+    A4                      v1 V_P exposure       FRONT      all  0.4722 -0.2370 1.1815 0.1819     0.1919       0.1922           0.1919    28.0     0.0
+A4-DDD                      v1 V_P exposure       FRONT      all  0.4592 -0.2359 1.1543 0.1943     0.1954       0.1960           0.1962    28.0  5052.0
+    A4                      v1 V_P exposure          DB      all -0.1553 -0.4154 0.1049 0.2411     0.2422       0.2429           0.2422   101.0     0.0
+A4-DDD                      v1 V_P exposure          DB      all -0.1653 -0.4243 0.0937 0.2123     0.2109       0.2109           0.2114   101.0  8308.0
+    A4 evaluation-designation episodes kept      POOLED      all  0.0480 -0.0167 0.1127 0.1246     0.1455       0.1522           0.1575   159.0     0.0
+A4-DDD evaluation-designation episodes kept      POOLED      all  0.0458 -0.0187 0.1102 0.1437     0.1640       0.1716           0.1767   159.0 17126.0
+    A5 evaluation-designation episodes kept   POOLED+OL      all  0.0065 -0.0010 0.0140 0.1102     0.0909       0.0753           0.0868   239.0 28193.0
+    A5 evaluation-designation episodes kept POOLED-noOL      all  0.0080 -0.0025 0.0185 0.1422     0.1360       0.1245           0.1371   159.0 17126.0
+   A6a evaluation-designation episodes kept      POOLED      all  0.0424 -0.0226 0.1075 0.1782     0.2006       0.2094           0.2161   159.0  1776.0
+   A6b evaluation-designation episodes kept   POOLED+OL      all  0.0042 -0.0035 0.0118 0.3077     0.2843       0.2589           0.2850   239.0  2839.0
+
+cell detail (rates, plays) for primary rows:
+  A4      POOLED       all   {'CLOSE_Q': (np.float64(0.008), 3005), 'CLOSE_V': (np.float64(0.0842), 392), 'DEC_Q': (np.float64(0.0166), 1082), 'DEC_V': (np.float64(0.1419), 155)}
+  A4-DDD  POOLED       all   DiD_1 +0.0491 (se 0.0316); DiD_0 +0.0023 (se 0.0008)
+  A5      POOLED+OL    all   {'CLOSE_0': (np.float64(0.0022), 753127), 'CLOSE_1': (np.float64(0.0167), 5095), 'DEC_0': (np.float64(0.0074), 471585), 'DEC_1': (np.float64(0.0284), 2076)}
+  A5      POOLED-noOL  all   {'CLOSE_0': (np.float64(0.0029), 446610), 'CLOSE_1': (np.float64(0.0168), 3397), 'DEC_0': (np.float64(0.0103), 278258), 'DEC_1': (np.float64(0.0323), 1237)}
+  A6a     POOLED       all   DiD_1 +0.0491 (se 0.0316); DiD_0 +0.0056 (se 0.0039)
+  A6b     POOLED+OL    all   {'CLOSE_0': (np.float64(0.0064), 71697), 'CLOSE_1': (np.float64(0.0167), 5095), 'DEC_0': (np.float64(0.0138), 38236), 'DEC_1': (np.float64(0.0284), 2076)}
+  A4      SKILL        all   {'CLOSE_Q': (np.float64(0.0093), 539), 'CLOSE_V': (np.float64(0.0619), 97), 'DEC_Q': (np.float64(0.0144), 208), 'DEC_V': (np.float64(0.125), 32)}
+  A4-DDD  SKILL        all   DiD_1 +0.0580 (se 0.0640); DiD_0 +0.0044 (se 0.0019)
+  A5      SKILL        all   {'CLOSE_0': (np.float64(0.0046), 93055), 'CLOSE_1': (np.float64(0.0173), 636), 'DEC_0': (np.float64(0.0181), 58081), 'DEC_1': (np.float64(0.0292), 240)}
+  A5      OL           all   {'CLOSE_0': (np.float64(0.0011), 306517), 'CLOSE_1': (np.float64(0.0165), 1698), 'DEC_0': (np.float64(0.0032), 193327), 'DEC_1': (np.float64(0.0226), 839)}
+  A4      FRONT        all   {'CLOSE_Q': (np.float64(0.0038), 523), 'CLOSE_V': (np.float64(0.0455), 66), 'DEC_Q': (np.float64(0.0362), 221), 'DEC_V': (np.float64(0.0714), 28)}
+  A4-DDD  FRONT        all   DiD_1 -0.0064 (se 0.0565); DiD_0 -0.0014 (se 0.0012)
+  A5      FRONT        all   {'CLOSE_0': (np.float64(0.0036), 128886), 'CLOSE_1': (np.float64(0.0085), 589), 'DEC_0': (np.float64(0.011), 80672), 'DEC_1': (np.float64(0.0402), 249)}
+  A4      DB           all   {'CLOSE_Q': (np.float64(0.0087), 1943), 'CLOSE_V': (np.float64(0.1048), 229), 'DEC_Q': (np.float64(0.0107), 653), 'DEC_V': (np.float64(0.1684), 95)}
+  A4-DDD  DB           all   DiD_1 +0.0616 (se 0.0436); DiD_0 +0.0013 (se 0.0009)
+  A5      DB           all   {'CLOSE_0': (np.float64(0.0019), 224669), 'CLOSE_1': (np.float64(0.0189), 2172), 'DEC_0': (np.float64(0.0066), 139505), 'DEC_1': (np.float64(0.0307), 748)}
+  A4      POOLED       Q1-3  {'CLOSE_Q': (np.float64(0.0083), 2878), 'CLOSE_V': (np.float64(0.0747), 375), 'DEC_Q': (np.float64(0.0151), 793), 'DEC_V': (np.float64(0.0965), 114)}
+  A4-DDD  POOLED       Q1-3  DiD_1 +0.0150 (se 0.0312); DiD_0 +0.0010 (se 0.0007)
+  A5      POOLED+OL    Q1-3  {'CLOSE_0': (np.float64(0.0021), 680028), 'CLOSE_1': (np.float64(0.0158), 4865), 'DEC_0': (np.float64(0.0031), 269600), 'DEC_1': (np.float64(0.0237), 1477)}
+  A5      POOLED-noOL  Q1-3  {'CLOSE_0': (np.float64(0.0028), 403462), 'CLOSE_1': (np.float64(0.016), 3253), 'DEC_0': (np.float64(0.0043), 159516), 'DEC_1': (np.float64(0.0254), 907)}
+  A6a     POOLED       Q1-3  DiD_1 +0.0150 (se 0.0312); DiD_0 +0.0040 (se 0.0043)
+  A6b     POOLED+OL    Q1-3  {'CLOSE_0': (np.float64(0.0063), 65278), 'CLOSE_1': (np.float64(0.0158), 4865), 'DEC_0': (np.float64(0.009), 22864), 'DEC_1': (np.float64(0.0237), 1477)}
+  A4      SKILL        Q1-3  {'CLOSE_Q': (np.float64(0.0094), 531), 'CLOSE_V': (np.float64(0.044), 91), 'DEC_Q': (np.float64(0.0146), 137), 'DEC_V': (np.float64(0.0526), 19)}
+  A4-DDD  SKILL        Q1-3  DiD_1 +0.0035 (se 0.0566); DiD_0 +0.0004 (se 0.0017)
+  A5      SKILL        Q1-3  {'CLOSE_0': (np.float64(0.0043), 83909), 'CLOSE_1': (np.float64(0.0145), 622), 'DEC_0': (np.float64(0.0066), 33443), 'DEC_1': (np.float64(0.0192), 156)}
+  A5      OL           Q1-3  {'CLOSE_0': (np.float64(0.0011), 276566), 'CLOSE_1': (np.float64(0.0155), 1612), 'DEC_0': (np.float64(0.0014), 110084), 'DEC_1': (np.float64(0.0211), 570)}
+  A4      FRONT        Q1-3  {'CLOSE_Q': (np.float64(0.0041), 492), 'CLOSE_V': (np.float64(0.0469), 64), 'DEC_Q': (np.float64(0.0329), 152), 'DEC_V': (np.float64(0.05), 20)}
+  A4-DDD  FRONT        Q1-3  DiD_1 -0.0257 (se 0.0574); DiD_0 -0.0008 (se 0.0011)
+  A5      FRONT        Q1-3  {'CLOSE_0': (np.float64(0.0034), 116388), 'CLOSE_1': (np.float64(0.009), 556), 'DEC_0': (np.float64(0.005), 46377), 'DEC_1': (np.float64(0.0349), 172)}
+  A4      DB           Q1-3  {'CLOSE_Q': (np.float64(0.0092), 1855), 'CLOSE_V': (np.float64(0.0955), 220), 'DEC_Q': (np.float64(0.0099), 504), 'DEC_V': (np.float64(0.12), 75)}
+  A4-DDD  DB           Q1-3  DiD_1 +0.0238 (se 0.0427); DiD_0 +0.0023 (se 0.0009)
+  A5      DB           Q1-3  {'CLOSE_0': (np.float64(0.0018), 203165), 'CLOSE_1': (np.float64(0.0183), 2075), 'DEC_0': (np.float64(0.0028), 79696), 'DEC_1': (np.float64(0.0242), 579)}
+
+======================================================================================================================
+A1 / A2 DESCRIPTIVES — SEALED (v1 a5_descriptives.py verbatim; v2 label rule)
+======================================================================================================================
+group                                                                                            DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                  
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)  0.878  0.741  0.911     0.808     0.825  0.785
+                                                                    diagnosed regulars        0.882  0.889  0.906     0.839     0.864  0.692
+                                                                    undiagnosed regulars      0.097  0.126  0.056     0.122     0.096  0.169
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)  0.878  0.741  0.911     0.808     0.825  0.785
+                                                                    diagnosed regulars        0.882  0.889  0.906     0.839     0.864  0.692
+                                                                    undiagnosed regulars      0.097  0.126  0.056     0.122     0.096  0.169
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)  0.524  0.630  0.711     0.594     0.613  0.634
+                                                                    diagnosed regulars        0.588  0.556  0.781     0.571     0.648  0.538
+                                                                    undiagnosed regulars      0.952  0.965  0.972     0.957     0.963  0.955
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)  0.488  0.630  0.711     0.576     0.599  0.624
+                                                                    diagnosed regulars        0.559  0.556  0.781     0.554     0.636  0.538
+                                                                    undiagnosed regulars      0.950  0.964  0.972     0.955     0.962  0.954
+group                                                                                           DB  FRONT    OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)    82     54    45       229       274     93
+                                                                    diagnosed regulars          34      9    32        56        88     13
+                                                                    undiagnosed regulars      3770   2333  4950      7826     12776   1723
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)    82     54    45       229       274     93
+                                                                    diagnosed regulars          34      9    32        56        88     13
+                                                                    undiagnosed regulars      3770   2333  4950      7826     12776   1723
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)    82     54    45       229       274     93
+                                                                    diagnosed regulars          34      9    32        56        88     13
+                                                                    undiagnosed regulars      3770   2333  4950      7826     12776   1723
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)    82     54    45       229       274     93
+                                                                    diagnosed regulars          34      9    32        56        88     13
+                                                                    undiagnosed regulars      3770   2333  4950      7826     12776   1723
+
+game-level in-game snap share minus prior-4 baseline (descriptive, 2013-2023 games of this sample):
+     sample     era    group     n  mean_share  mean_baseline  mean_delta  median_delta
+  diagnosed 2013-23    SKILL    26       0.586          0.885      -0.299        -0.320
+  diagnosed 2013-23       OL    45       0.591          0.970      -0.379        -0.430
+  diagnosed 2013-23    FRONT    20       0.566          0.913      -0.347        -0.277
+  diagnosed 2013-23       DB    48       0.566          0.950      -0.384        -0.410
+  diagnosed 2013-23 POOLED-4   139       0.578          0.939      -0.361        -0.365
+  diagnosed 2013-15    SKILL    11       0.586          0.890      -0.304        -0.348
+  diagnosed 2013-15       OL    12       0.723          0.966      -0.244        -0.239
+  diagnosed 2013-15    FRONT    10       0.645          0.943      -0.297        -0.224
+  diagnosed 2013-15       DB    13       0.582          0.953      -0.372        -0.423
+  diagnosed 2013-15 POOLED-4    46       0.633          0.939      -0.306        -0.289
+  diagnosed 2016-23    SKILL    15       0.585          0.880      -0.295        -0.300
+  diagnosed 2016-23       OL    33       0.543          0.971      -0.428        -0.470
+  diagnosed 2016-23    FRONT    10       0.487          0.883      -0.396        -0.529
+  diagnosed 2016-23       DB    35       0.560          0.949      -0.388        -0.368
+  diagnosed 2016-23 POOLED-4    93       0.550          0.938      -0.388        -0.430
+undiagnosed 2013-23    SKILL  2592       0.843          0.883      -0.040        -0.002
+undiagnosed 2013-23       OL  6837       0.965          0.977      -0.012         0.000
+undiagnosed 2013-23    FRONT  3423       0.882          0.912      -0.029         0.000
+undiagnosed 2013-23       DB  5336       0.925          0.948      -0.022         0.005
+undiagnosed 2013-23 POOLED-4 18188       0.920          0.943      -0.022         0.000
+undiagnosed 2013-15    SKILL   724       0.859          0.889      -0.030         0.005
+undiagnosed 2013-15       OL  1789       0.969          0.980      -0.011         0.000
+undiagnosed 2013-15    FRONT  1015       0.886          0.919      -0.033         0.000
+undiagnosed 2013-15       DB  1340       0.932          0.952      -0.019         0.007
+undiagnosed 2013-15 POOLED-4  4868       0.925          0.946      -0.021         0.000
+undiagnosed 2016-23    SKILL  1868       0.837          0.881      -0.044        -0.007
+undiagnosed 2016-23       OL  5048       0.963          0.976      -0.013         0.000
+undiagnosed 2016-23    FRONT  2408       0.881          0.909      -0.028         0.000
+undiagnosed 2016-23       DB  3996       0.923          0.946      -0.024         0.005
+undiagnosed 2016-23 POOLED-4 13320       0.918          0.942      -0.023         0.000
+
+======================================================================================================================
+A1 / A2 DESCRIPTIVES — POOLED (v1 a5_descriptives.py verbatim; v2 label rule)
+======================================================================================================================
+group                                                                                            DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                  
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)  0.852  0.741  0.757     0.826     0.814  0.848
+                                                                    diagnosed regulars        0.852  0.784  0.777     0.827     0.810  0.786
+                                                                    undiagnosed regulars      0.098  0.123  0.056     0.120     0.095  0.163
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)  0.852  0.741  0.757     0.826     0.814  0.848
+                                                                    diagnosed regulars        0.852  0.784  0.777     0.827     0.810  0.786
+                                                                    undiagnosed regulars      0.098  0.123  0.056     0.120     0.095  0.163
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)  0.495  0.676  0.737     0.584     0.609  0.612
+                                                                    diagnosed regulars        0.459  0.595  0.741     0.495     0.580  0.524
+                                                                    undiagnosed regulars      0.948  0.957  0.970     0.954     0.960  0.962
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)  0.462  0.665  0.737     0.563     0.592  0.596
+                                                                    diagnosed regulars        0.415  0.568  0.741     0.463     0.558  0.524
+                                                                    undiagnosed regulars      0.945  0.957  0.970     0.952     0.959  0.961
+group                                                                                            DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                  
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)    277    170    152       769       921    322
+                                                                    diagnosed regulars          135     37    112       214       326     42
+                                                                    undiagnosed regulars      12078   7385  16018     24953     40971   5490
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)    277    170    152       769       921    322
+                                                                    diagnosed regulars          135     37    112       214       326     42
+                                                                    undiagnosed regulars      12078   7385  16018     24953     40971   5490
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)    277    170    152       769       921    322
+                                                                    diagnosed regulars          135     37    112       214       326     42
+                                                                    undiagnosed regulars      12078   7385  16018     24953     40971   5490
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)    277    170    152       769       921    322
+                                                                    diagnosed regulars          135     37    112       214       326     42
+                                                                    undiagnosed regulars      12078   7385  16018     24953     40971   5490
+
+game-level in-game snap share minus prior-4 baseline (descriptive, 2013-2023 games of this sample):
+     sample     era    group     n  mean_share  mean_baseline  mean_delta  median_delta
+  diagnosed 2013-23    SKILL    71       0.552          0.890      -0.338        -0.348
+  diagnosed 2013-23       OL   163       0.624          0.975      -0.350        -0.370
+  diagnosed 2013-23    FRONT    62       0.603          0.916      -0.313        -0.287
+  diagnosed 2013-23       DB   192       0.577          0.945      -0.368        -0.364
+  diagnosed 2013-23 POOLED-4   488       0.593          0.943      -0.351        -0.356
+  diagnosed 2013-15    SKILL    24       0.544          0.900      -0.355        -0.361
+  diagnosed 2013-15       OL    49       0.653          0.972      -0.318        -0.280
+  diagnosed 2013-15    FRONT    21       0.675          0.925      -0.251        -0.180
+  diagnosed 2013-15       DB    52       0.596          0.947      -0.351        -0.375
+  diagnosed 2013-15 POOLED-4   146       0.618          0.944      -0.326        -0.308
+  diagnosed 2016-23    SKILL    47       0.556          0.886      -0.329        -0.332
+  diagnosed 2016-23       OL   114       0.612          0.976      -0.364        -0.405
+  diagnosed 2016-23    FRONT    41       0.567          0.911      -0.345        -0.365
+  diagnosed 2016-23       DB   140       0.571          0.944      -0.374        -0.364
+  diagnosed 2016-23 POOLED-4   342       0.582          0.943      -0.361        -0.369
+undiagnosed 2013-23    SKILL  8359       0.847          0.883      -0.035        -0.002
+undiagnosed 2013-23       OL 22316       0.964          0.976      -0.011         0.000
+undiagnosed 2013-23    FRONT 10995       0.884          0.912      -0.028         0.000
+undiagnosed 2013-23       DB 17250       0.924          0.947      -0.023         0.005
+undiagnosed 2013-23 POOLED-4 58920       0.921          0.942      -0.021         0.000
+undiagnosed 2013-15    SKILL  2402       0.859          0.890      -0.031         0.000
+undiagnosed 2013-15       OL  5983       0.967          0.980      -0.013         0.000
+undiagnosed 2013-15    FRONT  3357       0.892          0.919      -0.027         0.002
+undiagnosed 2013-15       DB  4458       0.926          0.949      -0.023         0.007
+undiagnosed 2013-15 POOLED-4 16200       0.924          0.945      -0.021         0.000
+undiagnosed 2016-23    SKILL  5957       0.843          0.880      -0.037        -0.005
+undiagnosed 2016-23       OL 16333       0.963          0.974      -0.011         0.000
+undiagnosed 2016-23    FRONT  7638       0.880          0.909      -0.028         0.000
+undiagnosed 2016-23       DB 12792       0.924          0.946      -0.023         0.005
+undiagnosed 2016-23 POOLED-4 42720       0.920          0.941      -0.021         0.000
+
+======================================================================================================================
+A1 / A2 DESCRIPTIVES — DEV (v1 a5_descriptives.py verbatim; v2 label rule)
+======================================================================================================================
+group                                                                                            DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                  
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)  0.841  0.741  0.692     0.833     0.810  0.873
+                                                                    diagnosed regulars        0.842  0.750  0.725     0.823     0.790  0.828
+                                                                    undiagnosed regulars      0.098  0.122  0.056     0.119     0.094  0.161
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)  0.841  0.741  0.692     0.833     0.810  0.873
+                                                                    diagnosed regulars        0.842  0.750  0.725     0.823     0.790  0.828
+                                                                    undiagnosed regulars      0.098  0.122  0.056     0.119     0.094  0.161
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)  0.482  0.698  0.748     0.580     0.607  0.603
+                                                                    diagnosed regulars        0.416  0.607  0.725     0.468     0.555  0.517
+                                                                    undiagnosed regulars      0.945  0.953  0.969     0.952     0.959  0.965
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)  0.451  0.681  0.748     0.557     0.589  0.585
+                                                                    diagnosed regulars        0.366  0.571  0.725     0.430     0.529  0.517
+                                                                    undiagnosed regulars      0.943  0.953  0.969     0.951     0.958  0.965
+group                                                                                           DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                 
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)   195    116    107       540       647    229
+                                                                    diagnosed regulars         101     28     80       158       238     29
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)   195    116    107       540       647    229
+                                                                    diagnosed regulars         101     28     80       158       238     29
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)   195    116    107       540       647    229
+                                                                    diagnosed regulars         101     28     80       158       238     29
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)   195    116    107       540       647    229
+                                                                    diagnosed regulars         101     28     80       158       238     29
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+
+game-level in-game snap share minus prior-4 baseline (descriptive, 2013-2023 games of this sample):
+     sample     era    group     n  mean_share  mean_baseline  mean_delta  median_delta
+  diagnosed 2013-23    SKILL    45       0.533          0.894      -0.361        -0.378
+  diagnosed 2013-23       OL   118       0.637          0.977      -0.340        -0.351
+  diagnosed 2013-23    FRONT    42       0.621          0.918      -0.297        -0.315
+  diagnosed 2013-23       DB   144       0.581          0.943      -0.362        -0.358
+  diagnosed 2013-23 POOLED-4   349       0.599          0.945      -0.347        -0.353
+  diagnosed 2013-15    SKILL    13       0.508          0.907      -0.399        -0.378
+  diagnosed 2013-15       OL    37       0.631          0.973      -0.343        -0.382
+  diagnosed 2013-15    FRONT    11       0.702          0.910      -0.208        -0.080
+  diagnosed 2013-15       DB    39       0.601          0.945      -0.344        -0.352
+  diagnosed 2013-15 POOLED-4   100       0.611          0.947      -0.336        -0.356
+  diagnosed 2016-23    SKILL    32       0.543          0.888      -0.345        -0.356
+  diagnosed 2016-23       OL    81       0.640          0.979      -0.338        -0.350
+  diagnosed 2016-23    FRONT    31       0.592          0.921      -0.328        -0.353
+  diagnosed 2016-23       DB   105       0.574          0.943      -0.369        -0.360
+  diagnosed 2016-23 POOLED-4   249       0.594          0.945      -0.351        -0.353
+undiagnosed 2013-23    SKILL  5767       0.849          0.883      -0.033        -0.002
+undiagnosed 2013-23       OL 15479       0.964          0.975      -0.011         0.000
+undiagnosed 2013-23    FRONT  7572       0.885          0.912      -0.027         0.000
+undiagnosed 2013-23       DB 11914       0.924          0.947      -0.023         0.005
+undiagnosed 2013-23 POOLED-4 40732       0.921          0.942      -0.021         0.000
+undiagnosed 2013-15    SKILL  1678       0.860          0.890      -0.031         0.000
+undiagnosed 2013-15       OL  4194       0.966          0.980      -0.013         0.000
+undiagnosed 2013-15    FRONT  2342       0.894          0.919      -0.025         0.002
+undiagnosed 2013-15       DB  3118       0.923          0.947      -0.024         0.007
+undiagnosed 2013-15 POOLED-4 11332       0.924          0.945      -0.021         0.000
+undiagnosed 2016-23    SKILL  4089       0.845          0.880      -0.035        -0.002
+undiagnosed 2016-23       OL 11285       0.964          0.974      -0.010         0.000
+undiagnosed 2016-23    FRONT  5230       0.880          0.909      -0.029         0.000
+undiagnosed 2016-23       DB  8796       0.924          0.947      -0.022         0.005
+undiagnosed 2016-23 POOLED-4 29400       0.921          0.941      -0.020         0.000
+
+======================================================================================================================
+APPENDIX — stdout of the verbatim v1 code for each sample (the word 'DEV' in it = that sample)
+======================================================================================================================
+--- SEALED: a4_stats.py ---
+DEV rows 2,049,364; DEV player-games 62,317; eligible 50,911  (0s)
+
+primary sample (regular player-games): diagnosed {'SKILL': 13, 'OL': 32, 'FRONT': 9, 'DB': 34} | undiagnosed {'SKILL': 1723, 'OL': 4950, 'FRONT': 2333, 'DB': 3770} | ALL-NON-HEAD {'SKILL': 210, 'OL': 479, 'FRONT': 222, 'DB': 361}
+primary fits done (1s)
+sensitivity fits done; 109 fits, every interaction asserted == cell DiD (2s)
+perm A4 done (0s)
+perm A4-DDD done (1s)
+perm A5 done (1s)
+perm A6a done (2s)
+perm A6b done (2s)
+perm A5 noOL done (2s)
+  stat variant       group quarters     est   ci_lo   ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  p_perm  perm_null_mean                       label  n_pg_1  n_pg_0
+    A4 primary      POOLED      all  0.0656 -0.0526  0.1839 0.2541     0.2769       0.2748           0.2540  0.3194          0.0457                not detected      56       0
+A4-DDD primary      POOLED      all  0.0637 -0.0535  0.1808 0.2685     0.2869       0.2853           0.2646  0.0002          0.0008   suggestive; UNINFORMATIVE      56    7826
+    A5 primary   POOLED+OL      all  0.0259  0.0081  0.0437 0.0083     0.0043       0.0044           0.0065  0.0000         -0.0000                   supported      88   12776
+    A5 primary POOLED-noOL      all  0.0348  0.0085  0.0610 0.0093     0.0094       0.0097           0.0120  0.0000         -0.0003                   supported      56    7826
+   A6a primary      POOLED      all  0.0672 -0.0504  0.1848 0.2449     0.2628       0.2592           0.2364  0.0114          0.0013   suggestive; UNINFORMATIVE      56     793
+   A6b primary   POOLED+OL      all  0.0234  0.0056  0.0413 0.0175     0.0101       0.0108           0.0132  0.0000         -0.0008                   supported      88    1272
+    A4 primary       SKILL      all  0.1214 -0.0880  0.3308 0.1851     0.2557       0.2557           0.2557  0.3114          0.0830                not detected      13       0
+A4-DDD primary       SKILL      all  0.1149 -0.0860  0.3158 0.2102     0.2625       0.2628           0.2619  0.0112          0.0004   suggestive; UNINFORMATIVE      13    1723
+    A5 primary       SKILL      all  0.0443 -0.0118  0.1003 0.0570     0.1216       0.1215           0.1213  0.0004          0.0006                  suggestive      13    1723
+    A5 primary          OL      all  0.0115 -0.0080  0.0311 0.4109     0.2485       0.2520           0.2524  0.0014         -0.0000                  suggestive      32    4950
+    A4 primary       FRONT      all -0.0847 -0.1323 -0.0372 0.0194     0.0005       0.0005           0.0005  0.2062         -0.0085                  suggestive       9       0
+A4-DDD primary       FRONT      all -0.0806 -0.1253 -0.0359 0.0263     0.0004       0.0004           0.0004  0.0366          0.0004                   supported       9    2333
+    A5 primary       FRONT      all  0.0654  0.0223  0.1086 0.0387     0.0029       0.0029           0.0030  0.0006          0.0003                   supported       9    2333
+    A4 primary          DB      all  0.1045 -0.1236  0.3326 0.3341     0.3692       0.3669           0.3707  0.2626          0.0582                not detected      34       0
+A4-DDD primary          DB      all  0.1038 -0.1207  0.3283 0.3376     0.3649       0.3635           0.3672  0.0002         -0.0001   suggestive; UNINFORMATIVE      34    3770
+    A5 primary          DB      all  0.0218 -0.0120  0.0557 0.2331     0.2065       0.2072           0.2075  0.0000          0.0001                  suggestive      34    3770
+    A4 primary      POOLED     Q1-3  0.0542 -0.0611  0.1695 0.3523     0.3567       0.3552           0.3392  0.3276          0.0305                not detected      56       0
+A4-DDD primary      POOLED     Q1-3  0.0526 -0.0616  0.1668 0.3667     0.3664       0.3655           0.3485  0.0040          0.0006   suggestive; UNINFORMATIVE      56    7826
+    A5 primary   POOLED+OL     Q1-3  0.0320  0.0120  0.0520 0.0025     0.0017       0.0016           0.0027  0.0000          0.0000                   supported      88   12775
+    A5 primary POOLED-noOL     Q1-3  0.0456  0.0166  0.0747 0.0030     0.0021       0.0019           0.0028  0.0000         -0.0000                   supported      56    7826
+   A6a primary      POOLED     Q1-3  0.0580 -0.0568  0.1729 0.3216     0.3220       0.3198           0.3069  0.0396          0.0034   suggestive; UNINFORMATIVE      56     793
+   A6b primary   POOLED+OL     Q1-3  0.0292  0.0090  0.0493 0.0061     0.0045       0.0044           0.0062  0.0000         -0.0002                   supported      88    1272
+    A4 primary       SKILL     Q1-3  0.0544 -0.1205  0.2293 0.5616     0.5419       0.5419           0.5419  0.5960          0.0500                not detected      13       0
+A4-DDD primary       SKILL     Q1-3  0.0503 -0.1171  0.2177 0.5916     0.5557       0.5578           0.5559  0.1276          0.0002 not detected; UNINFORMATIVE      13    1723
+    A5 primary       SKILL     Q1-3  0.0646  0.0041  0.1250 0.0378     0.0363       0.0358           0.0360  0.0000          0.0000                   supported      13    1723
+    A5 primary          OL     Q1-3  0.0135 -0.0101  0.0372 0.3405     0.2626       0.2645           0.2619  0.0014         -0.0000                  suggestive      32    4949
+    A4 primary       FRONT     Q1-3 -0.0408 -0.1183  0.0366 0.1487     0.3016       0.3016           0.3016  0.5240          0.0232                not detected       9       0
+A4-DDD primary       FRONT     Q1-3 -0.0398 -0.1124  0.0328 0.1597     0.2827       0.2831           0.2834  0.0656          0.0002 not detected; UNINFORMATIVE       9    2333
+    A5 primary       FRONT     Q1-3  0.0329 -0.0303  0.0961 0.1696     0.3074       0.3077           0.3082  0.0168          0.0003                  suggestive       9    2333
+    A4 primary          DB     Q1-3  0.1385 -0.1239  0.4009 0.2537     0.3008       0.2997           0.3000  0.0958          0.0367                not detected      34       0
+A4-DDD primary          DB     Q1-3  0.1373 -0.1208  0.3954 0.2580     0.2972       0.2968           0.2968  0.0000          0.0001   suggestive; UNINFORMATIVE      34    3770
+    A5 primary          DB     Q1-3  0.0464  0.0112  0.0815 0.0433     0.0098       0.0100           0.0079  0.0000          0.0001                   supported      34    3770
+  stat                          variant       group quarters     est   ci_lo   ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  n_pg_1  n_pg_0
+    A4           component:ALL-NON-HEAD      POOLED      all -0.0016 -0.0126  0.0094 0.7741     0.7752       0.7679           0.7773     793       0
+    A5 component:ALL-NON-HEAD-vs-undiag   POOLED+OL      all  0.0025  0.0006  0.0043 0.0137     0.0099       0.0119           0.0110    1272   12776
+    A4            component:undiagnosed      POOLED      all  0.0019 -0.0005  0.0043 0.0960     0.1151       0.1305           0.0985    7826       0
+    A4            component:undiagnosed       SKILL      all  0.0066  0.0006  0.0125 0.0306     0.0310       0.0387           0.0197    1723       0
+    A4            component:undiagnosed       FRONT      all -0.0041 -0.0074 -0.0008 0.0108     0.0145       0.0424           0.0139    2333       0
+    A4            component:undiagnosed          DB      all  0.0007 -0.0022  0.0036 0.6113     0.6190       0.6172           0.6220    3770       0
+    A4           component:ALL-NON-HEAD      POOLED     Q1-3 -0.0038 -0.0144  0.0068 0.4958     0.4786       0.4950           0.4565     793       0
+    A5 component:ALL-NON-HEAD-vs-undiag   POOLED+OL     Q1-3  0.0028  0.0006  0.0050 0.0087     0.0119       0.0095           0.0078    1272   12775
+    A4            component:undiagnosed      POOLED     Q1-3  0.0016 -0.0008  0.0040 0.1394     0.1905       0.1526           0.1610    7826       0
+    A4            component:undiagnosed       SKILL     Q1-3  0.0041 -0.0016  0.0098 0.1246     0.1575       0.1380           0.1407    1723       0
+    A4            component:undiagnosed       FRONT     Q1-3 -0.0010 -0.0039  0.0019 0.4835     0.4874       0.5073           0.4882    2333       0
+    A4            component:undiagnosed          DB     Q1-3  0.0012 -0.0017  0.0042 0.3961     0.4073       0.4047           0.4297    3770       0
+    A4                  BYE attribution      POOLED      all  0.0694 -0.0399  0.1788 0.1981     0.2133       0.2113           0.1921      58       0
+A4-DDD                  BYE attribution      POOLED      all  0.0676 -0.0408  0.1759 0.2105     0.2217       0.2201           0.2010      58    7824
+    A5                  BYE attribution   POOLED+OL      all  0.0249  0.0083  0.0415 0.0075     0.0033       0.0034           0.0049      93   12771
+    A5                  BYE attribution POOLED-noOL      all  0.0314  0.0070  0.0558 0.0122     0.0118       0.0121           0.0148      58    7824
+   A6a                  BYE attribution      POOLED      all  0.0710 -0.0379  0.1799 0.1903     0.2011       0.1974           0.1769      58     793
+   A6b                  BYE attribution   POOLED+OL      all  0.0224  0.0057  0.0391 0.0166     0.0085       0.0093           0.0108      93    1272
+    A4                regulars cut 0.65      POOLED      all  0.0618 -0.0449  0.1684 0.2319     0.2562       0.2531           0.2394      84       0
+A4-DDD                regulars cut 0.65      POOLED      all  0.0599 -0.0459  0.1658 0.2461     0.2672       0.2644           0.2509      84   12022
+    A5                regulars cut 0.65   POOLED+OL      all  0.0273  0.0115  0.0432 0.0011     0.0007       0.0009           0.0011     122   17410
+    A5                regulars cut 0.65 POOLED-noOL      all  0.0395  0.0179  0.0611 0.0005     0.0003       0.0003           0.0003      84   12022
+   A6a                regulars cut 0.65      POOLED      all  0.0639 -0.0433  0.1712 0.2179     0.2427       0.2342           0.2213      84    1209
+   A6b                regulars cut 0.65   POOLED+OL      all  0.0248  0.0089  0.0407 0.0033     0.0022       0.0029           0.0033     122    1738
+    A4                regulars cut 0.90      POOLED      all -0.0075 -0.1546  0.1396 0.9099     0.9207       0.9201           0.9204      37       0
+A4-DDD                regulars cut 0.90      POOLED      all -0.0094 -0.1543  0.1356 0.8875     0.8993       0.8987           0.8993      37    4844
+    A5                regulars cut 0.90   POOLED+OL      all  0.0189 -0.0016  0.0394 0.0946     0.0714       0.0712           0.0791      64    9291
+    A5                regulars cut 0.90 POOLED-noOL      all  0.0229 -0.0101  0.0560 0.1599     0.1743       0.1739           0.1767      37    4844
+   A6a                regulars cut 0.90      POOLED      all -0.0014 -0.1470  0.1443 0.9833     0.9851       0.9849           0.9848      37     494
+   A6b                regulars cut 0.90   POOLED+OL      all  0.0173 -0.0033  0.0379 0.1267     0.0994       0.1004           0.1061      64     913
+    A4                      all players      POOLED      all  0.0381 -0.0197  0.0960 0.2475     0.1962       0.2146           0.1965     224       0
+A4-DDD                      all players      POOLED      all  0.0350 -0.0228  0.0928 0.2895     0.2357       0.2548           0.2370     224   37589
+    A5                      all players   POOLED+OL      all  0.0150 -0.0001  0.0301 0.0287     0.0519       0.0464           0.0596     269   45080
+    A5                      all players POOLED-noOL      all  0.0134 -0.0048  0.0316 0.0967     0.1496       0.1355           0.1527     224   37589
+   A6a                      all players      POOLED      all  0.0336 -0.0243  0.0915 0.3133     0.2553       0.2759           0.2570     224    2833
+   A6b                      all players   POOLED+OL      all  0.0129 -0.0022  0.0280 0.0632     0.0951       0.0911           0.1073     269    3477
+    A4               postseason dropped      POOLED      all  0.0653 -0.0532  0.1838 0.2568     0.2800       0.2778           0.2570      54       0
+A4-DDD               postseason dropped      POOLED      all  0.0630 -0.0543  0.1803 0.2741     0.2927       0.2911           0.2704      54    7464
+    A5               postseason dropped   POOLED+OL      all  0.0255  0.0078  0.0433 0.0093     0.0049       0.0050           0.0073      86   12168
+    A5               postseason dropped POOLED-noOL      all  0.0343  0.0080  0.0605 0.0105     0.0106       0.0108           0.0133      54    7464
+   A6a               postseason dropped      POOLED      all  0.0672 -0.0506  0.1850 0.2456     0.2637       0.2617           0.2381      54     776
+   A6b               postseason dropped   POOLED+OL      all  0.0232  0.0054  0.0411 0.0185     0.0108       0.0115           0.0140      86    1244
+    A4                 next-k plays k=2      POOLED      all  0.0624 -0.0506  0.1755 0.2919     0.2792       0.2749           0.2609      56       0
+A4-DDD                 next-k plays k=2      POOLED      all  0.0605 -0.0513  0.1723 0.3074     0.2891       0.2856           0.2723      56    7826
+    A5                 next-k plays k=2   POOLED+OL      all  0.0255  0.0062  0.0448 0.0127     0.0096       0.0093           0.0167      88   12776
+    A5                 next-k plays k=2 POOLED-noOL      all  0.0353  0.0068  0.0638 0.0128     0.0151       0.0147           0.0219      56    7826
+   A6a                 next-k plays k=2      POOLED      all  0.0561 -0.0571  0.1693 0.3481     0.3315       0.3245           0.3149      56     793
+   A6b                 next-k plays k=2   POOLED+OL      all  0.0238  0.0044  0.0431 0.0210     0.0162       0.0170           0.0256      88    1272
+    A4                 next-k plays k=5      POOLED      all  0.0609 -0.0486  0.1705 0.3004     0.2755       0.2724           0.2663      56       0
+A4-DDD                 next-k plays k=5      POOLED      all  0.0584 -0.0501  0.1669 0.3209     0.2913       0.2885           0.2829      56    7826
+    A5                 next-k plays k=5   POOLED+OL      all  0.0276  0.0081  0.0470 0.0050     0.0055       0.0056           0.0078      88   12776
+    A5                 next-k plays k=5 POOLED-noOL      all  0.0371  0.0076  0.0666 0.0058     0.0136       0.0139           0.0167      56    7826
+   A6a                 next-k plays k=5      POOLED      all  0.0588 -0.0503  0.1679 0.3200     0.2906       0.2876           0.2827      56     793
+   A6b                 next-k plays k=5   POOLED+OL      all  0.0252  0.0057  0.0447 0.0107     0.0113       0.0121           0.0148      88    1272
+    A4                next-k plays k=10      POOLED      all  0.0455 -0.0638  0.1547 0.4182     0.4147       0.4125           0.3975      56       0
+A4-DDD                next-k plays k=10      POOLED      all  0.0449 -0.0632  0.1530 0.4243     0.4159       0.4142           0.3996      56    7826
+    A5                next-k plays k=10   POOLED+OL      all  0.0281  0.0107  0.0456 0.0043     0.0015       0.0015           0.0028      88   12776
+    A5                next-k plays k=10 POOLED-noOL      all  0.0377  0.0118  0.0636 0.0052     0.0043       0.0040           0.0064      56    7826
+   A6a                next-k plays k=10      POOLED      all  0.0457 -0.0631  0.1545 0.4176     0.4103       0.4071           0.3946      56     793
+   A6b                next-k plays k=10   POOLED+OL      all  0.0255  0.0081  0.0430 0.0099     0.0042       0.0041           0.0066      88    1272
+    A4               V_B broad exposure      POOLED      all  0.0441 -0.0752  0.1634 0.4633     0.4691       0.4666           0.4261      56       0
+A4-DDD               V_B broad exposure      POOLED      all  0.0473 -0.0708  0.1654 0.4312     0.4323       0.4305           0.3899      56    7826
+   A6a               V_B broad exposure      POOLED      all  0.0493 -0.0695  0.1680 0.4144     0.4163       0.4096           0.3659      56     793
+    A4               V_B broad exposure       SKILL      all  0.1827 -0.0290  0.3944 0.0555     0.0908       0.0908           0.0908      13       0
+A4-DDD               V_B broad exposure       SKILL      all  0.1878 -0.0154  0.3911 0.0491     0.0701       0.0695           0.0706      13    1723
+    A4               V_B broad exposure       FRONT      all -0.0847 -0.1323 -0.0372 0.0194     0.0005       0.0005           0.0005       9       0
+A4-DDD               V_B broad exposure       FRONT      all -0.0804 -0.1251 -0.0357 0.0267     0.0004       0.0005           0.0004       9    2333
+    A4               V_B broad exposure          DB      all  0.0351 -0.1677  0.2379 0.7249     0.7345       0.7325           0.7350      34       0
+A4-DDD               V_B broad exposure          DB      all  0.0373 -0.1623  0.2368 0.7085     0.7144       0.7127           0.7151      34    3770
+    A4                OL proxy exposure          OL      all -0.0351 -0.0774  0.0072 0.1304     0.1034       0.1042           0.0784      32       0
+A4-DDD                OL proxy exposure          OL      all -0.0351 -0.0767  0.0066 0.1315     0.0991       0.1022           0.0745      32    4950
+    A4                OL proxy exposure   POOLED+OL      all  0.0360 -0.0448  0.1168 0.3852     0.3828       0.3818           0.3504      88       0
+A4-DDD                OL proxy exposure   POOLED+OL      all  0.0345 -0.0458  0.1149 0.4050     0.3997       0.3992           0.3675      88   12776
+   A6a            primary-spec controls      POOLED      all  0.0670 -0.0515  0.1855 0.2497     0.2680       0.2672           0.2405      56     471
+   A6b            primary-spec controls   POOLED+OL      all  0.0210  0.0029  0.0390 0.0346     0.0229       0.0243           0.0269      88     728
+   A6a            primary-spec controls      POOLED     Q1-3  0.0577 -0.0582  0.1735 0.3290     0.3294       0.3289           0.3161      56     471
+   A6b            primary-spec controls   POOLED+OL     Q1-3  0.0264  0.0063  0.0466 0.0137     0.0102       0.0111           0.0136      88     728
+
+saved out/a4_stats.csv (4s total)
+
+--- SEALED: a5_descriptives.py ---
+A2 consistency: diagnosed player-games with an on-field-play mention (player_plays.inj_mention) but no full-game mention: 0 (must be 0); full-game mentions not on his own on-field plays: 0 of 106
+group                                                                                            DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                  
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)  0.878  0.741  0.911     0.808     0.825  0.785
+                                                                    diagnosed regulars        0.882  0.889  0.906     0.839     0.864  0.692
+                                                                    undiagnosed regulars      0.097  0.126  0.056     0.122     0.096  0.169
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)  0.878  0.741  0.911     0.808     0.825  0.785
+                                                                    diagnosed regulars        0.882  0.889  0.906     0.839     0.864  0.692
+                                                                    undiagnosed regulars      0.097  0.126  0.056     0.122     0.096  0.169
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)  0.524  0.630  0.711     0.594     0.613  0.634
+                                                                    diagnosed regulars        0.588  0.556  0.781     0.571     0.648  0.538
+                                                                    undiagnosed regulars      0.952  0.965  0.972     0.957     0.963  0.955
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)  0.488  0.630  0.711     0.576     0.599  0.624
+                                                                    diagnosed regulars        0.559  0.556  0.781     0.554     0.636  0.538
+                                                                    undiagnosed regulars      0.950  0.964  0.972     0.955     0.962  0.954
+group                                                                                           DB  FRONT    OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)    82     54    45       229       274     93
+                                                                    diagnosed regulars          34      9    32        56        88     13
+                                                                    undiagnosed regulars      3770   2333  4950      7826     12776   1723
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)    82     54    45       229       274     93
+                                                                    diagnosed regulars          34      9    32        56        88     13
+                                                                    undiagnosed regulars      3770   2333  4950      7826     12776   1723
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)    82     54    45       229       274     93
+                                                                    diagnosed regulars          34      9    32        56        88     13
+                                                                    undiagnosed regulars      3770   2333  4950      7826     12776   1723
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)    82     54    45       229       274     93
+                                                                    diagnosed regulars          34      9    32        56        88     13
+                                                                    undiagnosed regulars      3770   2333  4950      7826     12776   1723
+     sample     era    group     n  mean_share  mean_baseline  mean_delta  median_delta
+  diagnosed 2013-23    SKILL    26       0.586          0.885      -0.299        -0.320
+  diagnosed 2013-23       OL    45       0.591          0.970      -0.379        -0.430
+  diagnosed 2013-23    FRONT    20       0.566          0.913      -0.347        -0.277
+  diagnosed 2013-23       DB    48       0.566          0.950      -0.384        -0.410
+  diagnosed 2013-23 POOLED-4   139       0.578          0.939      -0.361        -0.365
+  diagnosed 2013-15    SKILL    11       0.586          0.890      -0.304        -0.348
+  diagnosed 2013-15       OL    12       0.723          0.966      -0.244        -0.239
+  diagnosed 2013-15    FRONT    10       0.645          0.943      -0.297        -0.224
+  diagnosed 2013-15       DB    13       0.582          0.953      -0.372        -0.423
+  diagnosed 2013-15 POOLED-4    46       0.633          0.939      -0.306        -0.289
+  diagnosed 2016-23    SKILL    15       0.585          0.880      -0.295        -0.300
+  diagnosed 2016-23       OL    33       0.543          0.971      -0.428        -0.470
+  diagnosed 2016-23    FRONT    10       0.487          0.883      -0.396        -0.529
+  diagnosed 2016-23       DB    35       0.560          0.949      -0.388        -0.368
+  diagnosed 2016-23 POOLED-4    93       0.550          0.938      -0.388        -0.430
+undiagnosed 2013-23    SKILL  2592       0.843          0.883      -0.040        -0.002
+undiagnosed 2013-23       OL  6837       0.965          0.977      -0.012         0.000
+undiagnosed 2013-23    FRONT  3423       0.882          0.912      -0.029         0.000
+undiagnosed 2013-23       DB  5336       0.925          0.948      -0.022         0.005
+undiagnosed 2013-23 POOLED-4 18188       0.920          0.943      -0.022         0.000
+undiagnosed 2013-15    SKILL   724       0.859          0.889      -0.030         0.005
+undiagnosed 2013-15       OL  1789       0.969          0.980      -0.011         0.000
+undiagnosed 2013-15    FRONT  1015       0.886          0.919      -0.033         0.000
+undiagnosed 2013-15       DB  1340       0.932          0.952      -0.019         0.007
+undiagnosed 2013-15 POOLED-4  4868       0.925          0.946      -0.021         0.000
+undiagnosed 2016-23    SKILL  1868       0.837          0.881      -0.044        -0.007
+undiagnosed 2016-23       OL  5048       0.963          0.976      -0.013         0.000
+undiagnosed 2016-23    FRONT  2408       0.881          0.909      -0.028         0.000
+undiagnosed 2016-23       DB  3996       0.923          0.946      -0.024         0.005
+undiagnosed 2016-23 POOLED-4 13320       0.918          0.942      -0.023         0.000
+
+--- POOLED: a4_stats.py ---
+DEV rows 6,575,320; DEV player-games 200,004; eligible 163,751  (0s)
+
+primary sample (regular player-games): diagnosed {'SKILL': 42, 'OL': 112, 'FRONT': 37, 'DB': 135} | undiagnosed {'SKILL': 5490, 'OL': 16018, 'FRONT': 7385, 'DB': 12078} | ALL-NON-HEAD {'SKILL': 622, 'OL': 1542, 'FRONT': 708, 'DB': 1240}
+primary fits done (2s)
+sensitivity fits done; 109 fits, every interaction asserted == cell DiD (5s)
+perm A4 done (1s)
+perm A4-DDD done (1s)
+perm A5 done (2s)
+perm A6a done (2s)
+perm A6b done (3s)
+perm A5 noOL done (3s)
+  stat variant       group quarters     est   ci_lo  ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  p_perm  perm_null_mean                       label  n_pg_1  n_pg_0
+    A4 primary      POOLED      all  0.0540 -0.0031 0.1110 0.0514     0.0636       0.0669           0.0700  0.3826          0.0473                  suggestive     214       0
+A4-DDD primary      POOLED      all  0.0518 -0.0051 0.1087 0.0616     0.0743       0.0783           0.0815  0.0000          0.0003   suggestive; UNINFORMATIVE     214   24952
+    A5 primary   POOLED+OL      all  0.0105  0.0034 0.0176 0.0060     0.0038       0.0025           0.0052  0.0000         -0.0001                   supported     326   40969
+    A5 primary POOLED-noOL      all  0.0139  0.0036 0.0241 0.0075     0.0080       0.0063           0.0111  0.0000         -0.0005                   supported     214   24952
+   A6a primary      POOLED      all  0.0507 -0.0066 0.1079 0.0694     0.0831       0.0873           0.0894  0.0006          0.0001   suggestive; UNINFORMATIVE     214    2569
+   A6b primary   POOLED+OL      all  0.0082  0.0009 0.0154 0.0345     0.0267       0.0212           0.0320  0.0002         -0.0002                   supported     326    4111
+    A4 primary       SKILL      all  0.0854 -0.0204 0.1912 0.1063     0.1136       0.0914           0.0915  0.3872          0.0732                not detected      42       0
+A4-DDD primary       SKILL      all  0.0804 -0.0242 0.1849 0.1290     0.1318       0.1091           0.1079  0.0008          0.0001   suggestive; UNINFORMATIVE      42    5489
+    A5 primary       SKILL      all  0.0124 -0.0130 0.0378 0.2649     0.3374       0.3386           0.3828  0.0292          0.0001                  suggestive      42    5489
+    A5 primary          OL      all  0.0051 -0.0041 0.0143 0.3581     0.2749       0.2449           0.2727  0.0006         -0.0000                  suggestive     112   16017
+    A4 primary       FRONT      all -0.0268 -0.1209 0.0673 0.5483     0.5764       0.5828           0.5768  0.4096         -0.0086                not detected      37       0
+A4-DDD primary       FRONT      all -0.0246 -0.1172 0.0681 0.5826     0.6034       0.6103           0.6046  0.0830         -0.0001 not detected; UNINFORMATIVE      37    7385
+    A5 primary       FRONT      all  0.0329  0.0117 0.0541 0.0075     0.0023       0.0026           0.0023  0.0000          0.0001                   supported      37    7385
+    A4 primary          DB      all  0.0715 -0.0135 0.1565 0.0735     0.0991       0.1255           0.1307  0.4496          0.0683                  suggestive     135       0
+A4-DDD primary          DB      all  0.0704 -0.0143 0.1550 0.0781     0.1033       0.1300           0.1356  0.0000         -0.0000   suggestive; UNINFORMATIVE     135   12078
+    A5 primary          DB      all  0.0092 -0.0029 0.0214 0.1603     0.1356       0.1257           0.1207  0.0000          0.0000                  suggestive     135   12078
+    A4 primary      POOLED     Q1-3  0.0269 -0.0290 0.0828 0.3316     0.3457       0.3490           0.3666  0.5118          0.0270                not detected     214       0
+A4-DDD primary      POOLED     Q1-3  0.0257 -0.0301 0.0815 0.3532     0.3662       0.3693           0.3869  0.0018          0.0005   suggestive; UNINFORMATIVE     214   24952
+    A5 primary   POOLED+OL     Q1-3  0.0127  0.0049 0.0206 0.0022     0.0014       0.0008           0.0020  0.0000          0.0000                   supported     326   40968
+    A5 primary POOLED-noOL     Q1-3  0.0162  0.0053 0.0270 0.0037     0.0035       0.0028           0.0051  0.0000         -0.0001                   supported     214   24952
+   A6a primary      POOLED     Q1-3  0.0254 -0.0307 0.0815 0.3633     0.3754       0.3816           0.3961  0.0912          0.0018 not detected; UNINFORMATIVE     214    2569
+   A6b primary   POOLED+OL     Q1-3  0.0107  0.0028 0.0186 0.0107     0.0081       0.0057           0.0103  0.0000          0.0000                   supported     326    4111
+    A4 primary       SKILL     Q1-3  0.0406 -0.0459 0.1270 0.4392     0.3575       0.3458           0.3762  0.4698          0.0282                not detected      42       0
+A4-DDD primary       SKILL     Q1-3  0.0390 -0.0464 0.1244 0.4570     0.3702       0.3606           0.3879  0.0312          0.0001   suggestive; UNINFORMATIVE      42    5489
+    A5 primary       SKILL     Q1-3  0.0213 -0.0063 0.0489 0.0974     0.1309       0.1418           0.1694  0.0004          0.0000                  suggestive      42    5489
+    A5 primary          OL     Q1-3  0.0073 -0.0035 0.0180 0.2423     0.1839       0.1484           0.1751  0.0000         -0.0000                  suggestive     112   16016
+    A4 primary       FRONT     Q1-3 -0.0356 -0.1229 0.0517 0.4011     0.4246       0.4222           0.4253  0.3142         -0.0052                not detected      37       0
+A4-DDD primary       FRONT     Q1-3 -0.0347 -0.1207 0.0513 0.4131     0.4292       0.4272           0.4310  0.0298         -0.0000   suggestive; UNINFORMATIVE      37    7385
+    A5 primary       FRONT     Q1-3  0.0260  0.0007 0.0513 0.0375     0.0440       0.0491           0.0446  0.0000          0.0001                   supported      37    7385
+    A4 primary          DB     Q1-3  0.0448 -0.0424 0.1320 0.2661     0.3138       0.3310           0.3542  0.5172          0.0470                not detected     135       0
+A4-DDD primary          DB     Q1-3  0.0428 -0.0440 0.1297 0.2878     0.3338       0.3502           0.3738  0.0004          0.0001   suggestive; UNINFORMATIVE     135   12078
+    A5 primary          DB     Q1-3  0.0121 -0.0010 0.0251 0.0868     0.0692       0.0544           0.0659  0.0000          0.0001                  suggestive     135   12078
+  stat                          variant       group quarters     est   ci_lo   ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  n_pg_1  n_pg_0
+    A4           component:ALL-NON-HEAD      POOLED      all  0.0033 -0.0032  0.0098 0.2978     0.3160       0.3355           0.3194    2569       0
+    A5 component:ALL-NON-HEAD-vs-undiag   POOLED+OL      all  0.0023  0.0013  0.0034 0.0000     0.0000       0.0000           0.0001    4111   40969
+    A4            component:undiagnosed      POOLED      all  0.0022  0.0009  0.0034 0.0006     0.0007       0.0017           0.0007   24952       0
+    A4            component:undiagnosed       SKILL      all  0.0051  0.0019  0.0083 0.0019     0.0018       0.0024           0.0018    5489       0
+    A4            component:undiagnosed       FRONT      all -0.0023 -0.0042 -0.0003 0.0192     0.0221       0.0342           0.0199    7385       0
+    A4            component:undiagnosed          DB      all  0.0011 -0.0004  0.0026 0.1519     0.1442       0.1467           0.1550   12078       0
+    A4           component:ALL-NON-HEAD      POOLED     Q1-3  0.0015 -0.0054  0.0084 0.6600     0.6669       0.6866           0.6699    2569       0
+    A5 component:ALL-NON-HEAD-vs-undiag   POOLED+OL     Q1-3  0.0020  0.0008  0.0032 0.0006     0.0009       0.0007           0.0005    4111   40968
+    A4            component:undiagnosed      POOLED     Q1-3  0.0012 -0.0000  0.0024 0.0453     0.0593       0.0519           0.0515   24952       0
+    A4            component:undiagnosed       SKILL     Q1-3  0.0016 -0.0013  0.0044 0.2763     0.2921       0.3030           0.2470    5489       0
+    A4            component:undiagnosed       FRONT     Q1-3 -0.0009 -0.0026  0.0008 0.3045     0.3040       0.3141           0.2939    7385       0
+    A4            component:undiagnosed          DB     Q1-3  0.0020  0.0004  0.0035 0.0132     0.0129       0.0126           0.0127   12078       0
+    A4                  BYE attribution      POOLED      all  0.0511 -0.0044  0.1065 0.0580     0.0709       0.0730           0.0754     226       0
+A4-DDD                  BYE attribution      POOLED      all  0.0489 -0.0064  0.1042 0.0697     0.0830       0.0859           0.0881     226   24940
+    A5                  BYE attribution   POOLED+OL      all  0.0102  0.0034  0.0170 0.0062     0.0034       0.0027           0.0052     348   40947
+    A5                  BYE attribution POOLED-noOL      all  0.0135  0.0037  0.0233 0.0074     0.0072       0.0066           0.0104     226   24940
+   A6a                  BYE attribution      POOLED      all  0.0478 -0.0080  0.1035 0.0785     0.0930       0.0956           0.0966     226    2569
+   A6b                  BYE attribution   POOLED+OL      all  0.0079  0.0009  0.0148 0.0368     0.0261       0.0232           0.0333     348    4111
+    A4                regulars cut 0.65      POOLED      all  0.0662  0.0178  0.1147 0.0059     0.0074       0.0110           0.0118     312       0
+A4-DDD                regulars cut 0.65      POOLED      all  0.0641  0.0157  0.1124 0.0077     0.0094       0.0139           0.0150     312   38285
+    A5                regulars cut 0.65   POOLED+OL      all  0.0127  0.0062  0.0192 0.0003     0.0001       0.0001           0.0001     436   55683
+    A5                regulars cut 0.65 POOLED-noOL      all  0.0176  0.0088  0.0263 0.0002     0.0001       0.0001           0.0001     312   38285
+   A6a                regulars cut 0.65      POOLED      all  0.0614  0.0126  0.1103 0.0111     0.0137       0.0192           0.0208     312    4002
+   A6b                regulars cut 0.65   POOLED+OL      all  0.0101  0.0035  0.0167 0.0047     0.0026       0.0024           0.0025     436    5692
+    A4                regulars cut 0.90      POOLED      all  0.0519 -0.0151  0.1190 0.1079     0.1290       0.1394           0.1311     152       0
+A4-DDD                regulars cut 0.90      POOLED      all  0.0501 -0.0167  0.1168 0.1212     0.1415       0.1528           0.1442     152   15420
+    A5                regulars cut 0.90   POOLED+OL      all  0.0107  0.0029  0.0186 0.0116     0.0075       0.0043           0.0055     251   29711
+    A5                regulars cut 0.90 POOLED-noOL      all  0.0148  0.0034  0.0263 0.0148     0.0113       0.0071           0.0078     152   15420
+   A6a                regulars cut 0.90      POOLED      all  0.0545 -0.0127  0.1217 0.0937     0.1121       0.1204           0.1106     152    1580
+   A6b                regulars cut 0.90   POOLED+OL      all  0.0083  0.0004  0.0163 0.0523     0.0400       0.0295           0.0314     251    2938
+    A4                      all players      POOLED      all  0.0375  0.0040  0.0709 0.0321     0.0281       0.0381           0.0286     753       0
+A4-DDD                      all players      POOLED      all  0.0343  0.0009  0.0678 0.0497     0.0443       0.0575           0.0456     753  120789
+    A5                      all players   POOLED+OL      all  0.0106  0.0041  0.0172 0.0012     0.0015       0.0025           0.0035     904  144864
+    A5                      all players POOLED-noOL      all  0.0118  0.0038  0.0199 0.0030     0.0040       0.0070           0.0091     753  120789
+   A6a                      all players      POOLED      all  0.0304 -0.0032  0.0641 0.0851     0.0762       0.0958           0.0834     753    9524
+   A6b                      all players   POOLED+OL      all  0.0076  0.0010  0.0143 0.0224     0.0251       0.0329           0.0394     904   11603
+    A4               postseason dropped      POOLED      all  0.0605  0.0017  0.1194 0.0348     0.0439       0.0451           0.0536     209       0
+A4-DDD               postseason dropped      POOLED      all  0.0583 -0.0004  0.1170 0.0420     0.0515       0.0532           0.0623     209   23705
+    A5               postseason dropped   POOLED+OL      all  0.0105  0.0033  0.0178 0.0064     0.0045       0.0030           0.0061     321   38895
+    A5               postseason dropped POOLED-noOL      all  0.0142  0.0035  0.0248 0.0075     0.0091       0.0070           0.0128     209   23705
+   A6a               postseason dropped      POOLED      all  0.0573 -0.0018  0.1164 0.0470     0.0574       0.0590           0.0680     209    2511
+   A6b               postseason dropped   POOLED+OL      all  0.0083  0.0009  0.0157 0.0339     0.0277       0.0220           0.0334     321    4029
+    A4                 next-k plays k=2      POOLED      all  0.0707  0.0056  0.1357 0.0187     0.0332       0.0304           0.0279     214       0
+A4-DDD                 next-k plays k=2      POOLED      all  0.0681  0.0032  0.1329 0.0236     0.0397       0.0368           0.0345     214   24952
+    A5                 next-k plays k=2   POOLED+OL      all  0.0083 -0.0002  0.0168 0.0449     0.0557       0.0447           0.0497     326   40969
+    A5                 next-k plays k=2 POOLED-noOL      all  0.0115 -0.0013  0.0242 0.0489     0.0772       0.0612           0.0727     214   24952
+   A6a                 next-k plays k=2      POOLED      all  0.0664  0.0010  0.1319 0.0288     0.0466       0.0432           0.0390     214    2569
+   A6b                 next-k plays k=2   POOLED+OL      all  0.0054 -0.0032  0.0141 0.1947     0.2185       0.1958           0.2106     326    4111
+    A4                 next-k plays k=5      POOLED      all  0.0525 -0.0043  0.1092 0.0625     0.0700       0.0784           0.0835     214       0
+A4-DDD                 next-k plays k=5      POOLED      all  0.0506 -0.0060  0.1072 0.0726     0.0799       0.0891           0.0951     214   24952
+    A5                 next-k plays k=5   POOLED+OL      all  0.0127  0.0053  0.0201 0.0009     0.0008       0.0006           0.0008     326   40969
+    A5                 next-k plays k=5 POOLED-noOL      all  0.0172  0.0064  0.0279 0.0011     0.0017       0.0019           0.0021     214   24952
+   A6a                 next-k plays k=5      POOLED      all  0.0474 -0.0096  0.1045 0.0942     0.1030       0.1125           0.1162     214    2569
+   A6b                 next-k plays k=5   POOLED+OL      all  0.0101  0.0026  0.0175 0.0090     0.0081       0.0069           0.0084     326    4111
+    A4                next-k plays k=10      POOLED      all  0.0400 -0.0142  0.0941 0.1359     0.1482       0.1564           0.1725     214       0
+A4-DDD                next-k plays k=10      POOLED      all  0.0392 -0.0148  0.0933 0.1434     0.1548       0.1631           0.1797     214   24952
+    A5                next-k plays k=10   POOLED+OL      all  0.0124  0.0055  0.0193 0.0010     0.0004       0.0003           0.0004     326   40969
+    A5                next-k plays k=10 POOLED-noOL      all  0.0154  0.0058  0.0251 0.0020     0.0018       0.0016           0.0021     214   24952
+   A6a                next-k plays k=10      POOLED      all  0.0387 -0.0157  0.0932 0.1508     0.1635       0.1702           0.1866     214    2569
+   A6b                next-k plays k=10   POOLED+OL      all  0.0101  0.0031  0.0170 0.0077     0.0045       0.0034           0.0048     326    4111
+    A4               V_B broad exposure      POOLED      all  0.0421 -0.0175  0.1016 0.1521     0.1661       0.1849           0.1884     214       0
+A4-DDD               V_B broad exposure      POOLED      all  0.0441 -0.0153  0.1035 0.1333     0.1454       0.1637           0.1671     214   24952
+   A6a               V_B broad exposure      POOLED      all  0.0412 -0.0185  0.1009 0.1633     0.1765       0.1948           0.1952     214    2569
+    A4               V_B broad exposure       SKILL      all  0.1013 -0.0236  0.2262 0.1162     0.1118       0.1162           0.1173      42       0
+A4-DDD               V_B broad exposure       SKILL      all  0.1052 -0.0182  0.2285 0.1031     0.0946       0.0993           0.0994      42    5489
+    A4               V_B broad exposure       FRONT      all -0.0293 -0.1252  0.0665 0.5177     0.5484       0.5553           0.5489      37       0
+A4-DDD               V_B broad exposure       FRONT      all -0.0262 -0.1206  0.0681 0.5633     0.5861       0.5933           0.5874      37    7385
+    A4               V_B broad exposure          DB      all  0.0545 -0.0316  0.1405 0.1829     0.2151       0.2510           0.2641     135       0
+A4-DDD               V_B broad exposure          DB      all  0.0554 -0.0304  0.1412 0.1753     0.2055       0.2407           0.2538     135   12078
+    A4                OL proxy exposure          OL      all -0.0052 -0.0492  0.0387 0.8131     0.8153       0.8171           0.8161     112       0
+A4-DDD                OL proxy exposure          OL      all -0.0049 -0.0487  0.0388 0.8237     0.8250       0.8265           0.8256     112   16017
+    A4                OL proxy exposure   POOLED+OL      all  0.0313 -0.0091  0.0717 0.1271     0.1288       0.1460           0.1139     326       0
+A4-DDD                OL proxy exposure   POOLED+OL      all  0.0298 -0.0105  0.0701 0.1464     0.1474       0.1659           0.1317     326   40969
+   A6a            primary-spec controls      POOLED      all  0.0474 -0.0105  0.1054 0.0923     0.1089       0.1128           0.1164     214    1558
+   A6b            primary-spec controls   POOLED+OL      all  0.0068 -0.0006  0.0142 0.0829     0.0713       0.0586           0.0783     326    2459
+   A6a            primary-spec controls      POOLED     Q1-3  0.0248 -0.0318  0.0815 0.3792     0.3901       0.3985           0.4121     214    1558
+   A6b            primary-spec controls   POOLED+OL     Q1-3  0.0092  0.0012  0.0173 0.0296     0.0245       0.0182           0.0301     326    2459
+
+saved out/a4_stats.csv (9s total)
+
+--- POOLED: a5_descriptives.py ---
+A2 consistency: diagnosed player-games with an on-field-play mention (player_plays.inj_mention) but no full-game mention: 0 (must be 0); full-game mentions not on his own on-field plays: 0 of 360
+group                                                                                            DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                  
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)  0.852  0.741  0.757     0.826     0.814  0.848
+                                                                    diagnosed regulars        0.852  0.784  0.777     0.827     0.810  0.786
+                                                                    undiagnosed regulars      0.098  0.123  0.056     0.120     0.095  0.163
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)  0.852  0.741  0.757     0.826     0.814  0.848
+                                                                    diagnosed regulars        0.852  0.784  0.777     0.827     0.810  0.786
+                                                                    undiagnosed regulars      0.098  0.123  0.056     0.120     0.095  0.163
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)  0.495  0.676  0.737     0.584     0.609  0.612
+                                                                    diagnosed regulars        0.459  0.595  0.741     0.495     0.580  0.524
+                                                                    undiagnosed regulars      0.948  0.957  0.970     0.954     0.960  0.962
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)  0.462  0.665  0.737     0.563     0.592  0.596
+                                                                    diagnosed regulars        0.415  0.568  0.741     0.463     0.558  0.524
+                                                                    undiagnosed regulars      0.945  0.957  0.970     0.952     0.959  0.961
+group                                                                                            DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                  
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)    277    170    152       769       921    322
+                                                                    diagnosed regulars          135     37    112       214       326     42
+                                                                    undiagnosed regulars      12078   7385  16018     24953     40971   5490
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)    277    170    152       769       921    322
+                                                                    diagnosed regulars          135     37    112       214       326     42
+                                                                    undiagnosed regulars      12078   7385  16018     24953     40971   5490
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)    277    170    152       769       921    322
+                                                                    diagnosed regulars          135     37    112       214       326     42
+                                                                    undiagnosed regulars      12078   7385  16018     24953     40971   5490
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)    277    170    152       769       921    322
+                                                                    diagnosed regulars          135     37    112       214       326     42
+                                                                    undiagnosed regulars      12078   7385  16018     24953     40971   5490
+     sample     era    group     n  mean_share  mean_baseline  mean_delta  median_delta
+  diagnosed 2013-23    SKILL    71       0.552          0.890      -0.338        -0.348
+  diagnosed 2013-23       OL   163       0.624          0.975      -0.350        -0.370
+  diagnosed 2013-23    FRONT    62       0.603          0.916      -0.313        -0.287
+  diagnosed 2013-23       DB   192       0.577          0.945      -0.368        -0.364
+  diagnosed 2013-23 POOLED-4   488       0.593          0.943      -0.351        -0.356
+  diagnosed 2013-15    SKILL    24       0.544          0.900      -0.355        -0.361
+  diagnosed 2013-15       OL    49       0.653          0.972      -0.318        -0.280
+  diagnosed 2013-15    FRONT    21       0.675          0.925      -0.251        -0.180
+  diagnosed 2013-15       DB    52       0.596          0.947      -0.351        -0.375
+  diagnosed 2013-15 POOLED-4   146       0.618          0.944      -0.326        -0.308
+  diagnosed 2016-23    SKILL    47       0.556          0.886      -0.329        -0.332
+  diagnosed 2016-23       OL   114       0.612          0.976      -0.364        -0.405
+  diagnosed 2016-23    FRONT    41       0.567          0.911      -0.345        -0.365
+  diagnosed 2016-23       DB   140       0.571          0.944      -0.374        -0.364
+  diagnosed 2016-23 POOLED-4   342       0.582          0.943      -0.361        -0.369
+undiagnosed 2013-23    SKILL  8359       0.847          0.883      -0.035        -0.002
+undiagnosed 2013-23       OL 22316       0.964          0.976      -0.011         0.000
+undiagnosed 2013-23    FRONT 10995       0.884          0.912      -0.028         0.000
+undiagnosed 2013-23       DB 17250       0.924          0.947      -0.023         0.005
+undiagnosed 2013-23 POOLED-4 58920       0.921          0.942      -0.021         0.000
+undiagnosed 2013-15    SKILL  2402       0.859          0.890      -0.031         0.000
+undiagnosed 2013-15       OL  5983       0.967          0.980      -0.013         0.000
+undiagnosed 2013-15    FRONT  3357       0.892          0.919      -0.027         0.002
+undiagnosed 2013-15       DB  4458       0.926          0.949      -0.023         0.007
+undiagnosed 2013-15 POOLED-4 16200       0.924          0.945      -0.021         0.000
+undiagnosed 2016-23    SKILL  5957       0.843          0.880      -0.037        -0.005
+undiagnosed 2016-23       OL 16333       0.963          0.974      -0.011         0.000
+undiagnosed 2016-23    FRONT  7638       0.880          0.909      -0.028         0.000
+undiagnosed 2016-23       DB 12792       0.924          0.946      -0.023         0.005
+undiagnosed 2016-23 POOLED-4 42720       0.920          0.941      -0.021         0.000
+
+--- DEV: a4_stats.py ---
+DEV rows 4,525,956; DEV player-games 137,687; eligible 112,840  (0s)
+
+primary sample (regular player-games): diagnosed {'SKILL': 29, 'OL': 80, 'FRONT': 28, 'DB': 101} | undiagnosed {'SKILL': 3767, 'OL': 11068, 'FRONT': 5052, 'DB': 8308} | ALL-NON-HEAD {'SKILL': 412, 'OL': 1063, 'FRONT': 486, 'DB': 879}
+primary fits done (1s)
+sensitivity fits done; 109 fits, every interaction asserted == cell DiD (4s)
+perm A4 done (1s)
+perm A4-DDD done (1s)
+perm A5 done (2s)
+perm A6a done (2s)
+perm A6b done (2s)
+perm A5 noOL done (3s)
+  stat variant       group quarters     est   ci_lo  ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  p_perm  perm_null_mean                       label  n_pg_1  n_pg_0
+    A4 primary      POOLED      all  0.0491 -0.0164 0.1146 0.1205     0.1420       0.1493           0.1543  0.4958          0.0494                not detected     158       0
+A4-DDD primary      POOLED      all  0.0468 -0.0185 0.1121 0.1389     0.1599       0.1681           0.1729  0.0002          0.0001   suggestive; UNINFORMATIVE     158   17126
+    A5 primary   POOLED+OL      all  0.0066 -0.0010 0.0141 0.1061     0.0873       0.0719           0.0837  0.0000         -0.0001                  suggestive     238   28193
+    A5 primary POOLED-noOL      all  0.0082 -0.0024 0.0188 0.1346     0.1291       0.1175           0.1309  0.0000         -0.0006                  suggestive     158   17126
+   A6a primary      POOLED      all  0.0435 -0.0223 0.1093 0.1722     0.1953       0.2049           0.2112  0.0086         -0.0002   suggestive; UNINFORMATIVE     158    1776
+   A6b primary   POOLED+OL      all  0.0043 -0.0034 0.0120 0.2976     0.2745       0.2490           0.2760  0.0816          0.0001 not detected; UNINFORMATIVE     238    2839
+    A4 primary       SKILL      all  0.0580 -0.0757 0.1917 0.3652     0.3953       0.3344           0.3481  0.5682          0.0692                not detected      29       0
+A4-DDD primary       SKILL      all  0.0536 -0.0776 0.1847 0.4030     0.4232       0.3661           0.3772  0.0218         -0.0002   suggestive; UNINFORMATIVE      29    3766
+    A5 primary       SKILL      all -0.0016 -0.0265 0.0232 0.8930     0.8982       0.8955           0.8971  0.8014          0.0004                not detected      29    3766
+    A5 primary          OL      all  0.0041 -0.0061 0.0143 0.4939     0.4324       0.3974           0.4240  0.0180         -0.0000                  suggestive      80   11067
+    A4 primary       FRONT      all -0.0064 -0.1212 0.1084 0.9098     0.9130       0.9140           0.9130  0.8524         -0.0078                not detected      28       0
+A4-DDD primary       FRONT      all -0.0050 -0.1174 0.1075 0.9300     0.9310       0.9319           0.9313  0.7544         -0.0000 not detected; UNINFORMATIVE      28    5052
+    A5 primary       FRONT      all  0.0243  0.0019 0.0467 0.0620     0.0339       0.0335           0.0342  0.0004          0.0001                  suggestive      28    5052
+    A4 primary          DB      all  0.0616 -0.0317 0.1549 0.1578     0.1953       0.2325           0.2292  0.5880          0.0718                not detected     101       0
+A4-DDD primary          DB      all  0.0604 -0.0325 0.1532 0.1667     0.2025       0.2396           0.2368  0.0000          0.0001   suggestive; UNINFORMATIVE     101    8308
+    A5 primary          DB      all  0.0071 -0.0056 0.0199 0.3049     0.2721       0.2766           0.2636  0.0012          0.0000                  suggestive     101    8308
+    A4 primary      POOLED     Q1-3  0.0150 -0.0495 0.0795 0.6295     0.6479       0.6530           0.6648  0.7120          0.0268                not detected     158       0
+A4-DDD primary      POOLED     Q1-3  0.0140 -0.0503 0.0784 0.6521     0.6687       0.6732           0.6845  0.0680          0.0004 not detected; UNINFORMATIVE     158   17126
+    A5 primary   POOLED+OL     Q1-3  0.0069 -0.0011 0.0149 0.1132     0.0915       0.0742           0.1037  0.0000         -0.0000                  suggestive     238   28193
+    A5 primary POOLED-noOL     Q1-3  0.0079 -0.0026 0.0184 0.1633     0.1410       0.1357           0.1530  0.0002         -0.0001                  suggestive     158   17126
+   A6a primary      POOLED     Q1-3  0.0110 -0.0537 0.0757 0.7263     0.7388       0.7451           0.7541  0.5508          0.0014 not detected; UNINFORMATIVE     158    1776
+   A6b primary   POOLED+OL     Q1-3  0.0052 -0.0029 0.0133 0.2370     0.2104       0.1881           0.2290  0.0504          0.0002 not detected; UNINFORMATIVE     238    2839
+    A4 primary       SKILL     Q1-3  0.0035 -0.1064 0.1134 0.9508     0.9503       0.9483           0.9501  0.9458          0.0120                not detected      29       0
+A4-DDD primary       SKILL     Q1-3  0.0031 -0.1048 0.1110 0.9565     0.9552       0.9536           0.9548  0.8282         -0.0002 not detected; UNINFORMATIVE      29    3766
+    A5 primary       SKILL     Q1-3  0.0024 -0.0215 0.0264 0.8406     0.8433       0.8448           0.8511  0.6706          0.0002                not detected      29    3766
+    A5 primary          OL     Q1-3  0.0053 -0.0066 0.0172 0.4367     0.3868       0.3422           0.3769  0.0060         -0.0000                  suggestive      80   11067
+    A4 primary       FRONT     Q1-3 -0.0257 -0.1424 0.0910 0.6541     0.6659       0.6632           0.6659  0.5260         -0.0127                not detected      28       0
+A4-DDD primary       FRONT     Q1-3 -0.0249 -0.1392 0.0894 0.6648     0.6699       0.6675           0.6708  0.0950         -0.0000 not detected; UNINFORMATIVE      28    5052
+    A5 primary       FRONT     Q1-3  0.0243 -0.0020 0.0505 0.0954     0.0698       0.0763           0.0709  0.0006          0.0000                  suggestive      28    5052
+    A4 primary          DB     Q1-3  0.0238 -0.0681 0.1157 0.5776     0.6119       0.6274           0.6395  0.7666          0.0512                not detected     101       0
+A4-DDD primary          DB     Q1-3  0.0215 -0.0700 0.1130 0.6149     0.6450       0.6588           0.6702  0.0330         -0.0001   suggestive; UNINFORMATIVE     101    8308
+    A5 primary          DB     Q1-3  0.0049 -0.0080 0.0177 0.4895     0.4590       0.4414           0.4712  0.0206          0.0000                  suggestive     101    8308
+  stat                          variant       group quarters     est   ci_lo  ci_hi  p_ind  p_cl_game  p_cl_player  p_cl_teamseason  n_pg_1  n_pg_0
+    A4           component:ALL-NON-HEAD      POOLED      all  0.0056 -0.0025 0.0136 0.1519     0.1729       0.1986           0.1625    1776       0
+    A5 component:ALL-NON-HEAD-vs-undiag   POOLED+OL      all  0.0023  0.0009 0.0036 0.0008     0.0008       0.0008           0.0018    2839   28193
+    A4            component:undiagnosed      POOLED      all  0.0023  0.0008 0.0038 0.0027     0.0023       0.0040           0.0023   17126       0
+    A4            component:undiagnosed       SKILL      all  0.0044  0.0006 0.0082 0.0225     0.0220       0.0299           0.0240    3766       0
+    A4            component:undiagnosed       FRONT      all -0.0014 -0.0038 0.0009 0.2292     0.2361       0.2283           0.2175    5052       0
+    A4            component:undiagnosed          DB      all  0.0013 -0.0005 0.0030 0.1637     0.1470       0.1328           0.1323    8308       0
+    A4           component:ALL-NON-HEAD      POOLED     Q1-3  0.0040 -0.0048 0.0129 0.3523     0.3720       0.3918           0.3756    1776       0
+    A5 component:ALL-NON-HEAD-vs-undiag   POOLED+OL     Q1-3  0.0017  0.0003 0.0031 0.0176     0.0205       0.0185           0.0211    2839   28193
+    A4            component:undiagnosed      POOLED     Q1-3  0.0010 -0.0004 0.0024 0.1574     0.1690       0.1556           0.1521   17126       0
+    A4            component:undiagnosed       SKILL     Q1-3  0.0004 -0.0029 0.0037 0.8108     0.8119       0.8136           0.7860    3766       0
+    A4            component:undiagnosed       FRONT     Q1-3 -0.0008 -0.0029 0.0012 0.4308     0.4285       0.4161           0.4196    5052       0
+    A4            component:undiagnosed          DB     Q1-3  0.0023  0.0005 0.0041 0.0153     0.0136       0.0122           0.0091    8308       0
+    A4                  BYE attribution      POOLED      all  0.0442 -0.0205 0.1088 0.1552     0.1804       0.1859           0.1928     168       0
+A4-DDD                  BYE attribution      POOLED      all  0.0419 -0.0225 0.1063 0.1782     0.2027       0.2093           0.2158     168   17116
+    A5                  BYE attribution   POOLED+OL      all  0.0062 -0.0010 0.0135 0.1183     0.0927       0.0820           0.0961     255   28176
+    A5                  BYE attribution POOLED-noOL      all  0.0085 -0.0019 0.0188 0.1176     0.1084       0.1032           0.1100     168   17116
+   A6a                  BYE attribution      POOLED      all  0.0386 -0.0264 0.1036 0.2181     0.2444       0.2518           0.2602     168    1776
+   A6b                  BYE attribution   POOLED+OL      all  0.0040 -0.0035 0.0114 0.3276     0.2959       0.2781           0.3078     255    2839
+    A4                regulars cut 0.65      POOLED      all  0.0671  0.0124 0.1218 0.0137     0.0162       0.0255           0.0251     228       0
+A4-DDD                regulars cut 0.65      POOLED      all  0.0648  0.0102 0.1194 0.0174     0.0200       0.0308           0.0305     228   26263
+    A5                regulars cut 0.65   POOLED+OL      all  0.0084  0.0015 0.0153 0.0291     0.0166       0.0162           0.0131     314   38273
+    A5                regulars cut 0.65 POOLED-noOL      all  0.0112  0.0021 0.0204 0.0251     0.0158       0.0176           0.0136     228   26263
+   A6a                regulars cut 0.65      POOLED      all  0.0593  0.0042 0.1144 0.0308     0.0350       0.0507           0.0508     228    2793
+   A6b                regulars cut 0.65   POOLED+OL      all  0.0058 -0.0013 0.0129 0.1383     0.1079       0.1038           0.0977     314    3954
+    A4                regulars cut 0.90      POOLED      all  0.0626 -0.0116 0.1368 0.0865     0.0983       0.1158           0.1103     115       0
+A4-DDD                regulars cut 0.90      POOLED      all  0.0608 -0.0131 0.1346 0.0962     0.1067       0.1252           0.1189     115   10576
+    A5                regulars cut 0.90   POOLED+OL      all  0.0094  0.0011 0.0177 0.0375     0.0271       0.0163           0.0190     187   20420
+    A5                regulars cut 0.90 POOLED-noOL      all  0.0136  0.0018 0.0255 0.0357     0.0246       0.0162           0.0162     115   10576
+   A6a                regulars cut 0.90      POOLED      all  0.0635 -0.0109 0.1380 0.0842     0.0945       0.1100           0.1069     115    1086
+   A6b                regulars cut 0.90   POOLED+OL      all  0.0066 -0.0019 0.0151 0.1489     0.1263       0.0973           0.1039     187    2025
+    A4                      all players      POOLED      all  0.0367 -0.0039 0.0774 0.0749     0.0763       0.0936           0.0773     529       0
+A4-DDD                      all players      POOLED      all  0.0336 -0.0070 0.0743 0.1034     0.1050       0.1249           0.1074     529   83200
+    A5                      all players   POOLED+OL      all  0.0093  0.0022 0.0164 0.0123     0.0102       0.0161           0.0156     635   99784
+    A5                      all players POOLED-noOL      all  0.0115  0.0026 0.0203 0.0125     0.0109       0.0213           0.0218     529   83200
+   A6a                      all players      POOLED      all  0.0287 -0.0123 0.0697 0.1695     0.1698       0.1980           0.1813     529    6691
+   A6b                      all players   POOLED+OL      all  0.0059 -0.0014 0.0132 0.1204     0.1153       0.1362           0.1356     635    8126
+    A4               postseason dropped      POOLED      all  0.0580 -0.0102 0.1261 0.0797     0.0954       0.0986           0.1138     155       0
+A4-DDD               postseason dropped      POOLED      all  0.0558 -0.0120 0.1237 0.0915     0.1069       0.1108           0.1263     155   16241
+    A5               postseason dropped   POOLED+OL      all  0.0066 -0.0011 0.0143 0.1089     0.0940       0.0788           0.0894     235   26727
+    A5               postseason dropped POOLED-noOL      all  0.0085 -0.0026 0.0196 0.1317     0.1347       0.1230           0.1369     155   16241
+   A6a               postseason dropped      POOLED      all  0.0524 -0.0160 0.1208 0.1157     0.1333       0.1384           0.1565     155    1735
+   A6b               postseason dropped   POOLED+OL      all  0.0044 -0.0035 0.0122 0.2954     0.2782       0.2538           0.2781     235    2785
+    A4                 next-k plays k=2      POOLED      all  0.0721 -0.0059 0.1500 0.0388     0.0699       0.0678           0.0629     158       0
+A4-DDD                 next-k plays k=2      POOLED      all  0.0692 -0.0085 0.1468 0.0474     0.0808       0.0789           0.0741     158   17126
+    A5                 next-k plays k=2   POOLED+OL      all  0.0037 -0.0057 0.0131 0.4055     0.4372       0.4136           0.4126     238   28193
+    A5                 next-k plays k=2 POOLED-noOL      all  0.0047 -0.0093 0.0188 0.4560     0.5099       0.4827           0.4827     158   17126
+   A6a                 next-k plays k=2      POOLED      all  0.0688 -0.0095 0.1471 0.0512     0.0849       0.0826           0.0779     158    1776
+   A6b                 next-k plays k=2   POOLED+OL      all  0.0004 -0.0093 0.0100 0.9377     0.9424       0.9385           0.9403     238    2839
+    A4                 next-k plays k=5      POOLED      all  0.0487 -0.0175 0.1149 0.1291     0.1495       0.1654           0.1630     158       0
+A4-DDD                 next-k plays k=5      POOLED      all  0.0471 -0.0189 0.1130 0.1423     0.1617       0.1779           0.1765     158   17126
+    A5                 next-k plays k=5   POOLED+OL      all  0.0090  0.0013 0.0166 0.0280     0.0222       0.0199           0.0179     238   28193
+    A5                 next-k plays k=5 POOLED-noOL      all  0.0118  0.0010 0.0227 0.0343     0.0330       0.0367           0.0300     158   17126
+   A6a                 next-k plays k=5      POOLED      all  0.0424 -0.0242 0.1089 0.1898     0.2120       0.2296           0.2255     158    1776
+   A6b                 next-k plays k=5   POOLED+OL      all  0.0062 -0.0016 0.0140 0.1306     0.1172       0.1099           0.1079     238    2839
+    A4                next-k plays k=10      POOLED      all  0.0369 -0.0257 0.0996 0.2264     0.2481       0.2623           0.2771     158       0
+A4-DDD                next-k plays k=10      POOLED      all  0.0361 -0.0264 0.0986 0.2368     0.2571       0.2711           0.2863     158   17126
+    A5                next-k plays k=10   POOLED+OL      all  0.0083  0.0012 0.0155 0.0346     0.0224       0.0169           0.0186     238   28193
+    A5                next-k plays k=10 POOLED-noOL      all  0.0095 -0.0002 0.0192 0.0677     0.0537       0.0497           0.0501     158   17126
+   A6a                next-k plays k=10      POOLED      all  0.0350 -0.0280 0.0980 0.2545     0.2760       0.2899           0.3059     158    1776
+   A6b                next-k plays k=10   POOLED+OL      all  0.0061 -0.0011 0.0134 0.1227     0.0964       0.0833           0.0897     238    2839
+    A4               V_B broad exposure      POOLED      all  0.0400 -0.0291 0.1091 0.2351     0.2566       0.2768           0.2854     158       0
+A4-DDD               V_B broad exposure      POOLED      all  0.0415 -0.0274 0.1104 0.2181     0.2376       0.2576           0.2662     158   17126
+   A6a               V_B broad exposure      POOLED      all  0.0364 -0.0329 0.1057 0.2837     0.3036       0.3256           0.3318     158    1776
+    A4               V_B broad exposure       SKILL      all  0.0438 -0.1141 0.2018 0.5701     0.5866       0.5925           0.5913      29       0
+A4-DDD               V_B broad exposure       SKILL      all  0.0471 -0.1078 0.2020 0.5417     0.5512       0.5584           0.5556      29    3766
+    A4               V_B broad exposure       FRONT      all -0.0086 -0.1248 0.1077 0.8803     0.8849       0.8863           0.8849      28       0
+A4-DDD               V_B broad exposure       FRONT      all -0.0060 -0.1199 0.1079 0.9162     0.9177       0.9188           0.9180      28    5052
+    A4               V_B broad exposure          DB      all  0.0541 -0.0427 0.1509 0.2327     0.2730       0.3071           0.3132     101       0
+A4-DDD               V_B broad exposure          DB      all  0.0545 -0.0418 0.1509 0.2292     0.2671       0.3002           0.3070     101    8308
+    A4                OL proxy exposure          OL      all  0.0004 -0.0559 0.0567 0.9893     0.9895       0.9894           0.9896      80       0
+A4-DDD                OL proxy exposure          OL      all  0.0008 -0.0552 0.0568 0.9781     0.9783       0.9781           0.9786      80   11067
+    A4                OL proxy exposure   POOLED+OL      all  0.0280 -0.0187 0.0747 0.2370     0.2403       0.2613           0.2311     238       0
+A4-DDD                OL proxy exposure   POOLED+OL      all  0.0265 -0.0201 0.0731 0.2634     0.2654       0.2872           0.2565     238   28193
+   A6a            primary-spec controls      POOLED      all  0.0390 -0.0278 0.1058 0.2262     0.2523       0.2624           0.2677     158    1087
+   A6b            primary-spec controls   POOLED+OL      all  0.0034 -0.0045 0.0113 0.4206     0.4032       0.3727           0.3998     238    1731
+   A6a            primary-spec controls      POOLED     Q1-3  0.0105 -0.0548 0.0759 0.7412     0.7521       0.7590           0.7690     158    1087
+   A6b            primary-spec controls   POOLED+OL     Q1-3  0.0043 -0.0041 0.0127 0.3382     0.3161       0.2829           0.3407     238    1731
+
+saved out/a4_stats.csv (6s total)
+
+--- DEV: a5_descriptives.py ---
+A2 consistency: diagnosed player-games with an on-field-play mention (player_plays.inj_mention) but no full-game mention: 0 (must be 0); full-game mentions not on his own on-field plays: 0 of 254
+group                                                                                            DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                  
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)  0.841  0.741  0.692     0.833     0.810  0.873
+                                                                    diagnosed regulars        0.842  0.750  0.725     0.823     0.790  0.828
+                                                                    undiagnosed regulars      0.098  0.122  0.056     0.119     0.094  0.161
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)  0.841  0.741  0.692     0.833     0.810  0.873
+                                                                    diagnosed regulars        0.842  0.750  0.725     0.823     0.790  0.828
+                                                                    undiagnosed regulars      0.098  0.122  0.056     0.119     0.094  0.161
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)  0.482  0.698  0.748     0.580     0.607  0.603
+                                                                    diagnosed regulars        0.416  0.607  0.725     0.468     0.555  0.517
+                                                                    undiagnosed regulars      0.945  0.953  0.969     0.952     0.959  0.965
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)  0.451  0.681  0.748     0.557     0.589  0.585
+                                                                    diagnosed regulars        0.366  0.571  0.725     0.430     0.529  0.517
+                                                                    undiagnosed regulars      0.943  0.953  0.969     0.951     0.958  0.965
+group                                                                                           DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                 
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)   195    116    107       540       647    229
+                                                                    diagnosed regulars         101     28     80       158       238     29
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)   195    116    107       540       647    229
+                                                                    diagnosed regulars         101     28     80       158       238     29
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)   195    116    107       540       647    229
+                                                                    diagnosed regulars         101     28     80       158       238     29
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)   195    116    107       540       647    229
+                                                                    diagnosed regulars         101     28     80       158       238     29
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+     sample     era    group     n  mean_share  mean_baseline  mean_delta  median_delta
+  diagnosed 2013-23    SKILL    45       0.533          0.894      -0.361        -0.378
+  diagnosed 2013-23       OL   118       0.637          0.977      -0.340        -0.351
+  diagnosed 2013-23    FRONT    42       0.621          0.918      -0.297        -0.315
+  diagnosed 2013-23       DB   144       0.581          0.943      -0.362        -0.358
+  diagnosed 2013-23 POOLED-4   349       0.599          0.945      -0.347        -0.353
+  diagnosed 2013-15    SKILL    13       0.508          0.907      -0.399        -0.378
+  diagnosed 2013-15       OL    37       0.631          0.973      -0.343        -0.382
+  diagnosed 2013-15    FRONT    11       0.702          0.910      -0.208        -0.080
+  diagnosed 2013-15       DB    39       0.601          0.945      -0.344        -0.352
+  diagnosed 2013-15 POOLED-4   100       0.611          0.947      -0.336        -0.356
+  diagnosed 2016-23    SKILL    32       0.543          0.888      -0.345        -0.356
+  diagnosed 2016-23       OL    81       0.640          0.979      -0.338        -0.350
+  diagnosed 2016-23    FRONT    31       0.592          0.921      -0.328        -0.353
+  diagnosed 2016-23       DB   105       0.574          0.943      -0.369        -0.360
+  diagnosed 2016-23 POOLED-4   249       0.594          0.945      -0.351        -0.353
+undiagnosed 2013-23    SKILL  5767       0.849          0.883      -0.033        -0.002
+undiagnosed 2013-23       OL 15479       0.964          0.975      -0.011         0.000
+undiagnosed 2013-23    FRONT  7572       0.885          0.912      -0.027         0.000
+undiagnosed 2013-23       DB 11914       0.924          0.947      -0.023         0.005
+undiagnosed 2013-23 POOLED-4 40732       0.921          0.942      -0.021         0.000
+undiagnosed 2013-15    SKILL  1678       0.860          0.890      -0.031         0.000
+undiagnosed 2013-15       OL  4194       0.966          0.980      -0.013         0.000
+undiagnosed 2013-15    FRONT  2342       0.894          0.919      -0.025         0.002
+undiagnosed 2013-15       DB  3118       0.923          0.947      -0.024         0.007
+undiagnosed 2013-15 POOLED-4 11332       0.924          0.945      -0.021         0.000
+undiagnosed 2016-23    SKILL  4089       0.845          0.880      -0.035        -0.002
+undiagnosed 2016-23       OL 11285       0.964          0.974      -0.010         0.000
+undiagnosed 2016-23    FRONT  5230       0.880          0.909      -0.029         0.000
+undiagnosed 2016-23       DB  8796       0.924          0.947      -0.022         0.005
+undiagnosed 2016-23 POOLED-4 29400       0.921          0.941      -0.020         0.000
+
+======================================================================================================================
+END OF OFFICIAL RECORD
+======================================================================================================================
