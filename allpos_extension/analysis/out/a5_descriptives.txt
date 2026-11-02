@@ -1,0 +1,60 @@
+A2 consistency: diagnosed player-games with an on-field-play mention (player_plays.inj_mention) but no full-game mention: 0 (must be 0); full-game mentions not on his own on-field plays: 0 of 254
+group                                                                                            DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                  
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)  0.841  0.744  0.692     0.833     0.810  0.871
+                                                                    diagnosed regulars        0.842  0.750  0.725     0.818     0.787  0.800
+                                                                    undiagnosed regulars      0.098  0.122  0.056     0.119     0.094  0.161
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)  0.841  0.744  0.692     0.833     0.810  0.871
+                                                                    diagnosed regulars        0.842  0.750  0.725     0.818     0.787  0.800
+                                                                    undiagnosed regulars      0.098  0.122  0.056     0.119     0.094  0.161
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)  0.482  0.701  0.748     0.583     0.610  0.608
+                                                                    diagnosed regulars        0.416  0.607  0.725     0.472     0.556  0.533
+                                                                    undiagnosed regulars      0.945  0.953  0.969     0.952     0.959  0.965
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)  0.451  0.684  0.748     0.561     0.591  0.591
+                                                                    diagnosed regulars        0.366  0.571  0.725     0.434     0.531  0.533
+                                                                    undiagnosed regulars      0.943  0.953  0.969     0.951     0.958  0.965
+group                                                                                           DB  FRONT     OL  POOLED-3  POOLED-4  SKILL
+measure                                                             sample                                                                 
+A1 did not return (>=4 side plays after last)                       diagnosed (all on-field)   195    117    107       544       651    232
+                                                                    diagnosed regulars         101     28     80       159       239     30
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+A1 sensitivity: counting all side plays incl. no-participation rows diagnosed (all on-field)   195    117    107       544       651    232
+                                                                    diagnosed regulars         101     28     80       159       239     30
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+A2 no in-game injury mention (frozen regex, name, full game)        diagnosed (all on-field)   195    117    107       544       651    232
+                                                                    diagnosed regulars         101     28     80       159       239     30
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+A2 sensitivity: no mention by name OR team+jersey (loose regex)     diagnosed (all on-field)   195    117    107       544       651    232
+                                                                    diagnosed regulars         101     28     80       159       239     30
+                                                                    undiagnosed regulars      8308   5052  11068     17127     28195   3767
+     sample     era    group     n  mean_share  mean_baseline  mean_delta  median_delta
+  diagnosed 2013-23    SKILL    46       0.542          0.894      -0.353        -0.375
+  diagnosed 2013-23       OL   118       0.637          0.977      -0.340        -0.351
+  diagnosed 2013-23    FRONT    42       0.621          0.918      -0.297        -0.315
+  diagnosed 2013-23       DB   144       0.581          0.943      -0.362        -0.358
+  diagnosed 2013-23 POOLED-4   350       0.600          0.945      -0.345        -0.353
+  diagnosed 2013-15    SKILL    13       0.508          0.907      -0.399        -0.378
+  diagnosed 2013-15       OL    37       0.631          0.973      -0.343        -0.382
+  diagnosed 2013-15    FRONT    11       0.702          0.910      -0.208        -0.080
+  diagnosed 2013-15       DB    39       0.601          0.945      -0.344        -0.352
+  diagnosed 2013-15 POOLED-4   100       0.611          0.947      -0.336        -0.356
+  diagnosed 2016-23    SKILL    33       0.555          0.889      -0.334        -0.332
+  diagnosed 2016-23       OL    81       0.640          0.979      -0.338        -0.350
+  diagnosed 2016-23    FRONT    31       0.592          0.921      -0.328        -0.353
+  diagnosed 2016-23       DB   105       0.574          0.943      -0.369        -0.360
+  diagnosed 2016-23 POOLED-4   250       0.595          0.945      -0.349        -0.353
+undiagnosed 2013-23    SKILL  5767       0.849          0.883      -0.033        -0.002
+undiagnosed 2013-23       OL 15479       0.964          0.975      -0.011         0.000
+undiagnosed 2013-23    FRONT  7572       0.885          0.912      -0.027         0.000
+undiagnosed 2013-23       DB 11914       0.924          0.947      -0.023         0.005
+undiagnosed 2013-23 POOLED-4 40732       0.921          0.942      -0.021         0.000
+undiagnosed 2013-15    SKILL  1678       0.860          0.890      -0.031         0.000
+undiagnosed 2013-15       OL  4194       0.966          0.980      -0.013         0.000
+undiagnosed 2013-15    FRONT  2342       0.894          0.919      -0.025         0.002
+undiagnosed 2013-15       DB  3118       0.923          0.947      -0.024         0.007
+undiagnosed 2013-15 POOLED-4 11332       0.924          0.945      -0.021         0.000
+undiagnosed 2016-23    SKILL  4089       0.845          0.880      -0.035        -0.002
+undiagnosed 2016-23       OL 11285       0.964          0.974      -0.010         0.000
+undiagnosed 2016-23    FRONT  5230       0.880          0.909      -0.029         0.000
+undiagnosed 2016-23       DB  8796       0.924          0.947      -0.022         0.005
+undiagnosed 2016-23 POOLED-4 29400       0.921          0.941      -0.020         0.000

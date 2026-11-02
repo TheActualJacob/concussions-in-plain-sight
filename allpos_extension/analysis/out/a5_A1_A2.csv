@@ -1,0 +1,73 @@
+measure,sample,group,n,k,share
+A1 did not return (>=4 side plays after last),diagnosed (all on-field),SKILL,232,202,0.8706896551724138
+A1 did not return (>=4 side plays after last),diagnosed (all on-field),OL,107,74,0.6915887850467289
+A1 did not return (>=4 side plays after last),diagnosed (all on-field),FRONT,117,87,0.7435897435897436
+A1 did not return (>=4 side plays after last),diagnosed (all on-field),DB,195,164,0.841025641025641
+A1 did not return (>=4 side plays after last),diagnosed (all on-field),POOLED-3,544,453,0.8327205882352942
+A1 did not return (>=4 side plays after last),diagnosed (all on-field),POOLED-4,651,527,0.8095238095238095
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed (all on-field),SKILL,232,202,0.8706896551724138
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed (all on-field),OL,107,74,0.6915887850467289
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed (all on-field),FRONT,117,87,0.7435897435897436
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed (all on-field),DB,195,164,0.841025641025641
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed (all on-field),POOLED-3,544,453,0.8327205882352942
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed (all on-field),POOLED-4,651,527,0.8095238095238095
+A1 did not return (>=4 side plays after last),diagnosed regulars,SKILL,30,24,0.8
+A1 did not return (>=4 side plays after last),diagnosed regulars,OL,80,58,0.725
+A1 did not return (>=4 side plays after last),diagnosed regulars,FRONT,28,21,0.75
+A1 did not return (>=4 side plays after last),diagnosed regulars,DB,101,85,0.8415841584158416
+A1 did not return (>=4 side plays after last),diagnosed regulars,POOLED-3,159,130,0.8176100628930818
+A1 did not return (>=4 side plays after last),diagnosed regulars,POOLED-4,239,188,0.7866108786610879
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed regulars,SKILL,30,24,0.8
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed regulars,OL,80,58,0.725
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed regulars,FRONT,28,21,0.75
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed regulars,DB,101,85,0.8415841584158416
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed regulars,POOLED-3,159,130,0.8176100628930818
+A1 sensitivity: counting all side plays incl. no-participation rows,diagnosed regulars,POOLED-4,239,188,0.7866108786610879
+A1 did not return (>=4 side plays after last),undiagnosed regulars,SKILL,3767,605,0.16060525617202018
+A1 did not return (>=4 side plays after last),undiagnosed regulars,OL,11068,617,0.055746295627032885
+A1 did not return (>=4 side plays after last),undiagnosed regulars,FRONT,5052,616,0.12193190815518606
+A1 did not return (>=4 side plays after last),undiagnosed regulars,DB,8308,811,0.09761675493500241
+A1 did not return (>=4 side plays after last),undiagnosed regulars,POOLED-3,17127,2032,0.11864307818065044
+A1 did not return (>=4 side plays after last),undiagnosed regulars,POOLED-4,28195,2649,0.09395282851569427
+A1 sensitivity: counting all side plays incl. no-participation rows,undiagnosed regulars,SKILL,3767,606,0.16087071940536235
+A1 sensitivity: counting all side plays incl. no-participation rows,undiagnosed regulars,OL,11068,617,0.055746295627032885
+A1 sensitivity: counting all side plays incl. no-participation rows,undiagnosed regulars,FRONT,5052,616,0.12193190815518606
+A1 sensitivity: counting all side plays incl. no-participation rows,undiagnosed regulars,DB,8308,812,0.09773712084737603
+A1 sensitivity: counting all side plays incl. no-participation rows,undiagnosed regulars,POOLED-3,17127,2034,0.1187598528638991
+A1 sensitivity: counting all side plays incl. no-participation rows,undiagnosed regulars,POOLED-4,28195,2651,0.09402376307856003
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed (all on-field),SKILL,232,141,0.6077586206896551
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed (all on-field),OL,107,80,0.7476635514018691
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed (all on-field),FRONT,117,82,0.7008547008547008
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed (all on-field),DB,195,94,0.48205128205128206
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed (all on-field),POOLED-3,544,317,0.5827205882352942
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed (all on-field),POOLED-4,651,397,0.6098310291858678
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed (all on-field),SKILL,232,137,0.5905172413793104
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed (all on-field),OL,107,80,0.7476635514018691
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed (all on-field),FRONT,117,80,0.6837606837606838
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed (all on-field),DB,195,88,0.4512820512820513
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed (all on-field),POOLED-3,544,305,0.5606617647058824
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed (all on-field),POOLED-4,651,385,0.5913978494623656
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed regulars,SKILL,30,16,0.5333333333333333
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed regulars,OL,80,58,0.725
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed regulars,FRONT,28,17,0.6071428571428571
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed regulars,DB,101,42,0.4158415841584158
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed regulars,POOLED-3,159,75,0.4716981132075472
+"A2 no in-game injury mention (frozen regex, name, full game)",diagnosed regulars,POOLED-4,239,133,0.5564853556485355
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed regulars,SKILL,30,16,0.5333333333333333
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed regulars,OL,80,58,0.725
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed regulars,FRONT,28,16,0.5714285714285714
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed regulars,DB,101,37,0.36633663366336633
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed regulars,POOLED-3,159,69,0.4339622641509434
+A2 sensitivity: no mention by name OR team+jersey (loose regex),diagnosed regulars,POOLED-4,239,127,0.5313807531380753
+"A2 no in-game injury mention (frozen regex, name, full game)",undiagnosed regulars,SKILL,3767,3636,0.9652243164321741
+"A2 no in-game injury mention (frozen regex, name, full game)",undiagnosed regulars,OL,11068,10727,0.9691904589808457
+"A2 no in-game injury mention (frozen regex, name, full game)",undiagnosed regulars,FRONT,5052,4815,0.9530878859857482
+"A2 no in-game injury mention (frozen regex, name, full game)",undiagnosed regulars,DB,8308,7855,0.945474241694752
+"A2 no in-game injury mention (frozen regex, name, full game)",undiagnosed regulars,POOLED-3,17127,16306,0.9520639925264203
+"A2 no in-game injury mention (frozen regex, name, full game)",undiagnosed regulars,POOLED-4,28195,27033,0.9587870189749955
+A2 sensitivity: no mention by name OR team+jersey (loose regex),undiagnosed regulars,SKILL,3767,3634,0.9646933899654898
+A2 sensitivity: no mention by name OR team+jersey (loose regex),undiagnosed regulars,OL,11068,10727,0.9691904589808457
+A2 sensitivity: no mention by name OR team+jersey (loose regex),undiagnosed regulars,FRONT,5052,4814,0.9528899445764054
+A2 sensitivity: no mention by name OR team+jersey (loose regex),undiagnosed regulars,DB,8308,7836,0.9431872893596533
+A2 sensitivity: no mention by name OR team+jersey (loose regex),undiagnosed regulars,POOLED-3,17127,16284,0.9507794710106848
+A2 sensitivity: no mention by name OR team+jersey (loose regex),undiagnosed regulars,POOLED-4,28195,27011,0.9580067387834722

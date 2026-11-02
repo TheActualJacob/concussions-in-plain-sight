@@ -1,0 +1,5 @@
+# per-player / name-bearing / bulky intermediate files (never commit)
+out/cache/
+out/*_private*
+out/*handcheck*
+__pycache__/

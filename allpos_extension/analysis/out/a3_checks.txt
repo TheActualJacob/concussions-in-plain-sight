@@ -1,0 +1,11 @@
+[1] QB reference (2016-23 DEV, diagnosed QB-games 32): DiD +0.1570  p_ind 0.3218  CR1-game +0.1570 se 0.1521 p 0.3018 G=31  cells {(0, 0): 354, (0, 1): 30, (1, 0): 136, (1, 1): 10}
+    -> PASS (positive direction required)
+[2] CR1 cells vs rows (game clusters, 59,236 rows): max abs diff 1.53e-16; interaction +0.0144 = cell DiD +0.0144; 3-way -0.0104 = DDD -0.0104 -> PASS
+[2] CR1 cells vs rows (player clusters, 59,236 rows): max abs diff 1.53e-16; interaction +0.0144 = cell DiD +0.0144; 3-way -0.0104 = DDD -0.0104 -> PASS
+[4] hand-check pgid 56326: 73 on-field plays, misses 0, censored 4, a2 == naive: True
+[4] hand-check pgid 13728: 67 on-field plays, misses 0, censored 1, a2 == naive: True
+[4] hand-check pgid 66182: 57 on-field plays, misses 1, censored 0, a2 == naive: True
+[4] hand-check pgid 31633: 75 on-field plays, misses 0, censored 6, a2 == naive: True
+[4] hand-check pgid 11807: 58 on-field plays, misses 0, censored 1, a2 == naive: True
+
+ALL PIPELINE CHECKS PASS
