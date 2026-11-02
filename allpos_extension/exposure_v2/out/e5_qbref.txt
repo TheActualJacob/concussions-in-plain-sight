@@ -1,0 +1,1 @@
+{'code': 'QB frozen violent (sacked or hit as passer)', 'n_inj': 139, 'Y1_inj_sens': 0.5179856115107914, 'Y1_ci': (0.43555639962433174, 0.5994474087900238), 'n_starter_plays': 197627, 'Y2_flag_share': 0.08190682447236461, 'lift': 6.324083674926989, 'J': 0.43607878703842673}

@@ -1,0 +1,101 @@
+
+=== SKILL: n injury plays 889, diag 88, head 3, regular side plays 243,649, DEV diag regular pg 30 ===
+           code  Y1_inj_sens  Y2_flag_share    lift      J  Y3_diag_sens  n_inj_diag  Y4_head_sens  n_inj_head  C1_per_diag_reg_pg  dev_diag_reg_flagged  C2_per_reg_pg  eligible  eligible_v11                 selected_as_v1                    selected_as
+     O_INVOLVED       0.7773         0.1421  5.4681 0.6351        0.8182          88        1.0000           3              5.5333                   166         8.2032      True          True                        PRIMARY                        PRIMARY
+          O_HIT       0.6727         0.1057  6.3633 0.5670        0.7727          88        0.6667           3              4.0000                   120         6.1004      True          True                                                              
+    O_CARRY_TKL       0.5512         0.0886  6.2214 0.4626        0.5114          88        0.3333           3              3.2333                    97         5.1127      True          True SECONDARY-1 (narrow, Y2<=0.10) SECONDARY-1 (narrow, Y2<=0.10)
+O_CARRY_CONTACT       0.5512         0.0887  6.2168 0.4625        0.5114          88        0.3333           3              3.2333                    97         5.1165      True          True                                                              
+         O_HARD       0.4893         0.0617  7.9253 0.4276        0.6591          88        0.6667           3              2.0667                    62         3.5630      True          True                                                              
+       O_LONG10       0.2126         0.0283  7.5148 0.1843        0.2273          88        0.0000           3              1.0667                    32         1.6326      True          True                                                              
+        O_MULTI       0.1406         0.0158  8.9100 0.1248        0.2045          88        0.3333           3              0.3333                    10         0.9107      True         False                                                              
+           O_PD       0.1181         0.0170  6.9410 0.1011        0.2386          88        0.3333           3              0.7667                    23         0.9820      True         False                                                              
+       O_LONG20       0.0742         0.0080  9.2715 0.0662        0.0909          88        0.0000           3              0.3667                    11         0.4621      True         False                                                              
+           O_VP       0.0619         0.0035 17.8813 0.0584        0.0568          88        0.0000           3              0.1333                     4         0.1997      True         False   SECONDARY-2 (old V_P, fixed)   SECONDARY-2 (old V_P, fixed)
+        O_STUFF       0.0585         0.0057 10.3124 0.0528        0.0114          88        0.0000           3              0.0333                     1         0.3273      True         False                                                              
+    T_PUSHED_OB       0.0349         0.0136  2.5661 0.0213        0.0227          88        0.0000           3              0.6000                    18         0.7842      True         False                                                              
+           O_FF       0.0214         0.0009 24.2202 0.0205        0.0000          88        0.0000           3              0.0000                     0         0.0509      True         False                                                              
+        O_OPPPF       0.0180         0.0009 20.6846 0.0171        0.0568          88        0.0000           3              0.1000                     3         0.0502      True         False                                                              
+     T_HEADWORD       0.0045         0.0005  8.3686 0.0040        0.0227          88        1.0000           3              0.0667                     2         0.0310     False         False                                                              
+
+=== FRONT: n injury plays 1389, diag 34, head 1, regular side plays 335,328, DEV diag regular pg 28 ===
+         code  Y1_inj_sens  Y2_flag_share   lift       J  Y3_diag_sens  n_inj_diag  Y4_head_sens  n_inj_head  C1_per_diag_reg_pg  dev_diag_reg_flagged  C2_per_reg_pg  eligible  eligible_v11                 selected_as_v1                    selected_as
+   D_INVOLVED       0.2901         0.1096 2.6464  0.1805        0.4706          34           0.0           1              5.7500                   161         6.5825      True          True                                                              
+     D_TKL_VP       0.2822         0.1052 2.6826  0.1770        0.4706          34           0.0           1              5.5357                   155         6.3166      True          True                        PRIMARY                        PRIMARY
+        D_TKL       0.2628         0.0985 2.6669  0.1642        0.4706          34           0.0           1              5.3571                   150         5.9160      True          True SECONDARY-1 (narrow, Y2<=0.10) SECONDARY-1 (narrow, Y2<=0.10)
+    D_TKL_RUN       0.1685         0.0607 2.7735  0.1077        0.2941          34           0.0           1              3.2143                    90         3.6469      True          True                                                              
+  D_TKL_MULTI       0.1404         0.0435 3.2255  0.0969        0.2647          34           0.0           1              2.6071                    73         2.6132      True          True                                                              
+        D_AST       0.1389         0.0432 3.2167  0.0958        0.2647          34           0.0           1              2.6071                    73         2.5936      True          True                                                              
+       D_SOLO       0.1238         0.0553 2.2376  0.0685        0.2059          34           0.0           1              2.7500                    77         3.3226      True          True                                                              
+   D_TKL_LONG       0.0446         0.0141 3.1665  0.0305        0.0588          34           0.0           1              0.6786                    19         0.8464      True         False                                                              
+         D_VP       0.0418         0.0184 2.2709  0.0234        0.0882          34           0.0           1              0.7857                    22         1.1040      True         False   SECONDARY-2 (old V_P, fixed)   SECONDARY-2 (old V_P, fixed)
+      D_QBHIT       0.0310         0.0110 2.8240  0.0200        0.0000          34           0.0           1              0.3571                    10         0.6582      True         False                                                              
+       D_SACK       0.0130         0.0053 2.4579  0.0077        0.0000          34           0.0           1              0.2143                     6         0.3166      True         False                                                              
+        D_TFL       0.0137         0.0091 1.5044  0.0046        0.0294          34           0.0           1              0.4286                    12         0.5459     False         False                                                              
+D_OPPPF_FIELD       0.0058         0.0014 4.0152  0.0043        0.0294          34           0.0           1              0.1786                     5         0.0861      True         False                                                              
+         D_PD       0.0086         0.0045 1.9147  0.0041        0.0000          34           0.0           1              0.2143                     6         0.2709     False         False                                                              
+      D_OWNPF       0.0022         0.0010 2.2562  0.0012        0.0294          34           0.0           1              0.0357                     1         0.0575      True         False                                                              
+   T_HEADWORD       0.0014         0.0005 2.9805  0.0010        0.0294          34           1.0           1              0.0357                     1         0.0290     False         False                                                              
+         D_FF       0.0014         0.0013 1.1151  0.0001        0.0294          34           0.0           1              0.0000                     0         0.0775     False         False                                                              
+        D_INT       0.0007         0.0008 0.9394 -0.0000        0.0000          34           0.0           1              0.0357                     1         0.0460     False         False                                                              
+
+=== DB: n injury plays 1304, diag 108, head 2, regular side plays 589,643, DEV diag regular pg 101 ===
+         code  Y1_inj_sens  Y2_flag_share   lift       J  Y3_diag_sens  n_inj_diag  Y4_head_sens  n_inj_head  C1_per_diag_reg_pg  dev_diag_reg_flagged  C2_per_reg_pg  eligible  eligible_v11                 selected_as_v1                    selected_as
+   D_INVOLVED       0.4617         0.0836 5.5199  0.3780        0.7222         108           0.5           2              4.5545                   460         5.2856      True          True                        PRIMARY                        PRIMARY
+     D_TKL_VP       0.4133         0.0747 5.5353  0.3387        0.6667         108           0.5           2              4.1287                   417         4.7193      True          True SECONDARY-1 (narrow, Y2<=0.10) SECONDARY-1 (narrow, Y2<=0.10)
+        D_TKL       0.4080         0.0737 5.5337  0.3342        0.6481         108           0.5           2              4.0891                   413         4.6594      True          True                                                              
+       D_SOLO       0.2761         0.0508 5.4341  0.2253        0.4444         108           0.0           2              2.7624                   279         3.2107      True          True                                                              
+   D_TKL_LONG       0.1894         0.0297 6.3862  0.1598        0.3611         108           0.5           2              1.9010                   192         1.8745      True          True                                                              
+    D_TKL_RUN       0.1419         0.0301 4.7113  0.1118        0.2037         108           0.0           2              1.4554                   147         1.9031      True          True                                                              
+        D_AST       0.1319         0.0229 5.7534  0.1090        0.2037         108           0.5           2              1.3267                   134         1.4489      True          True                                                              
+  D_TKL_MULTI       0.1319         0.0231 5.7217  0.1088        0.2037         108           0.5           2              1.3267                   134         1.4569      True          True                                                              
+         D_PD       0.0491         0.0090 5.4665  0.0401        0.0556         108           0.0           2              0.4257                    43         0.5674      True         False                                                              
+         D_VP       0.0199         0.0045 4.3967  0.0154        0.0556         108           0.0           2              0.1485                    15         0.2866      True         False   SECONDARY-2 (old V_P, fixed)   SECONDARY-2 (old V_P, fixed)
+        D_TFL       0.0107         0.0024 4.4115  0.0083        0.0278         108           0.0           2              0.0792                     8         0.1538      True         False                                                              
+        D_INT       0.0100         0.0021 4.8065  0.0079        0.0093         108           0.0           2              0.0891                     9         0.1311      True         False                                                              
+      D_OWNPF       0.0046         0.0006 7.5997  0.0040        0.0278         108           0.0           2              0.0297                     3         0.0383      True         False                                                              
+      D_QBHIT       0.0031         0.0012 2.5297  0.0019        0.0000         108           0.0           2              0.0297                     3         0.0766      True         False                                                              
+   T_HEADWORD       0.0023         0.0005 4.9873  0.0018        0.0093         108           1.0           2              0.0000                     0         0.0292     False         False                                                              
+         D_FF       0.0015         0.0007 2.1792  0.0008        0.0000         108           0.0           2              0.0198                     2         0.0445      True         False                                                              
+D_OPPPF_FIELD       0.0015         0.0014 1.0870  0.0001        0.0093         108           0.0           2              0.0891                     9         0.0892     False         False                                                              
+       D_SACK       0.0000         0.0006 0.0000 -0.0006        0.0000         108           0.0           2              0.0099                     1         0.0389     False         False                                                              
+
+=== OL: n injury plays 765, diag 27, head 2, regular side plays 802,611, DEV diag regular pg 80 ===
+           code  Y1_inj_sens  Y2_flag_share   lift       J  Y3_diag_sens  n_inj_diag  Y4_head_sens  n_inj_head  C1_per_diag_reg_pg  dev_diag_reg_flagged  C2_per_reg_pg  eligible  eligible_v11                 selected_as_v1 selected_as
+          L_RUN       0.5229         0.3804 1.3747  0.1425        0.5556          27           0.0           2             17.4625                  1397        24.9534     False         False                                           
+L_SACKHIT_STUFF       0.2288         0.1491 1.5348  0.0797        0.1111          27           0.5           2              6.3375                   507         9.7786     False         False                                           
+      L_SACKHIT       0.1346         0.0813 1.6560  0.0533        0.0741          27           0.5           2              3.5250                   282         5.3339     False         False                                           
+        L_STUFF       0.0941         0.0677 1.3892  0.0264        0.0370          27           0.0           2              2.8125                   225         4.4447     False         False                                           
+     T_HEADWORD       0.0026         0.0005 5.0807  0.0021        0.0000          27           1.0           2              0.0125                     1         0.0338     False         False                                           
+     L_INVOLVED       0.0026         0.0012 2.2636  0.0015        0.0370          27           0.0           2              0.1250                    10         0.0758      True         False SECONDARY-1 (narrow, Y2<=0.10)            
+        L_OWNPF       0.0013         0.0001 9.3675  0.0012        0.0370          27           0.0           2              0.0250                     2         0.0092      True         False                        PRIMARY            
+  L_OPPPF_FIELD       0.0052         0.0086 0.6074 -0.0034        0.0000          27           0.0           2              0.3625                    29         0.5647     False         False                                           
+
+=== ST: n injury plays 335, diag 18, head 0, regular side plays 96,893, DEV diag regular pg 239 ===
+       code  Y1_inj_sens  Y2_flag_share    lift      J  Y3_diag_sens  n_inj_diag  Y4_head_sens  n_inj_head  C1_per_diag_reg_pg  dev_diag_reg_flagged  C2_per_reg_pg  eligible  eligible_v11 selected_as_v1 selected_as
+ST_INVOLVED       0.2597         0.0162 16.0173 0.2435        0.3889          18           NaN           0              0.0502                    12         0.0501      True         False                           
+ ST_RET_TKL       0.1403         0.0061 22.8470 0.1342        0.1667          18           NaN           0              0.0000                     0         0.0190      True         False                           
+ ST_COV_TKL       0.1134         0.0059 19.2822 0.1076        0.2222          18           NaN           0              0.0335                     8         0.0182      True         False                           
+
+SELECTION
+              rule group                           role                                                code     J    Y1    Y2  tied_with
+    v1 as written SKILL                        PRIMARY                                          O_INVOLVED 0.635 0.777 0.142           
+    v1 as written SKILL SECONDARY-1 (narrow, Y2<=0.10)                                         O_CARRY_TKL 0.463 0.551 0.089        NaN
+    v1 as written SKILL   SECONDARY-2 (old V_P, fixed)                                                O_VP 0.058 0.062 0.003        NaN
+    v1 as written FRONT                        PRIMARY                                            D_TKL_VP 0.177 0.282 0.105 D_INVOLVED
+    v1 as written FRONT SECONDARY-1 (narrow, Y2<=0.10)                                               D_TKL 0.164 0.263 0.099        NaN
+    v1 as written FRONT   SECONDARY-2 (old V_P, fixed)                                                D_VP 0.023 0.042 0.018        NaN
+    v1 as written    DB                        PRIMARY                                          D_INVOLVED 0.378 0.462 0.084           
+    v1 as written    DB SECONDARY-1 (narrow, Y2<=0.10)                                            D_TKL_VP 0.339 0.413 0.075        NaN
+    v1 as written    DB   SECONDARY-2 (old V_P, fixed)                                                D_VP 0.015 0.020 0.005        NaN
+    v1 as written    OL                        PRIMARY                                             L_OWNPF 0.001 0.001 0.000 L_INVOLVED
+    v1 as written    OL SECONDARY-1 (narrow, Y2<=0.10)                                          L_INVOLVED 0.001 0.003 0.001        NaN
+v1.1 amended (E6) SKILL                        PRIMARY                                          O_INVOLVED 0.635 0.777 0.142           
+v1.1 amended (E6) SKILL SECONDARY-1 (narrow, Y2<=0.10)                                         O_CARRY_TKL 0.463 0.551 0.089        NaN
+v1.1 amended (E6) SKILL   SECONDARY-2 (old V_P, fixed)                                                O_VP 0.058 0.062 0.003        NaN
+v1.1 amended (E6) FRONT                        PRIMARY                                            D_TKL_VP 0.177 0.282 0.105 D_INVOLVED
+v1.1 amended (E6) FRONT SECONDARY-1 (narrow, Y2<=0.10)                                               D_TKL 0.164 0.263 0.099        NaN
+v1.1 amended (E6) FRONT   SECONDARY-2 (old V_P, fixed)                                                D_VP 0.023 0.042 0.018        NaN
+v1.1 amended (E6)    DB                        PRIMARY                                          D_INVOLVED 0.378 0.462 0.084           
+v1.1 amended (E6)    DB SECONDARY-1 (narrow, Y2<=0.10)                                            D_TKL_VP 0.339 0.413 0.075        NaN
+v1.1 amended (E6)    DB   SECONDARY-2 (old V_P, fixed)                                                D_VP 0.015 0.020 0.005        NaN
+v1.1 amended (E6)    OL                        PRIMARY NONE (no candidate passes the eligibility criteria)   NaN   NaN   NaN        NaN

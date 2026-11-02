@@ -1,0 +1,61 @@
+retained share of diagnosed-regular side plays in published A4 cells: 4658/6548 = 0.711; DECIDED share of retained: 0.268
+check: old V_P projected in A4 cells vs published 26 violent plays (21 CLOSE + 5 DECIDED): 29.2
+          definition    group                          codes  Y1_inj_sens  Y2_flag_share  dev_diag_reg_pg  dev_flagged  dev_per_pg  dev_side_plays  sealed_diag_reg_pg  sealed_side_plays  sealed_flagged_projected    q1    q2    q3    q4   qOT  dev_flagged_in_A4_cells  dev_flagged_DECIDED  sealed_flagged_in_A4_cells  sealed_flagged_DECIDED
+             old V_P    SKILL                           O_VP        0.062          0.004               30            4       0.133            1197                  13                540                     1.733 0.000 0.250 0.250 0.500 0.000                    2.845                0.762                       1.233                   0.330
+             old V_P    FRONT                           D_VP        0.042          0.018               28           22       0.786            1257                   9                320                     7.071 0.409 0.227 0.136 0.227 0.000                   15.650                4.193                       5.030                   1.348
+             old V_P       DB                           D_VP        0.020          0.004              101           15       0.149            4094                  34               1283                     5.049 0.400 0.200 0.133 0.267 0.000                   10.670                2.859                       3.592                   0.962
+             old V_P POOLED-3                 O_VP/D_VP/D_VP        0.039          0.008              159           41       0.258            6548                  56               2143                    13.853 0.366 0.220 0.146 0.268 0.000                   29.166                7.814                       9.855                   2.640
+ recommended primary    SKILL                     O_INVOLVED        0.777          0.142               30          166       5.533            1197                  13                540                    71.933 0.247 0.392 0.199 0.163 0.000                  118.086               31.638                      51.170                  13.710
+ recommended primary    FRONT                       D_TKL_VP        0.282          0.105               28          155       5.536            1257                   9                320                    49.821 0.303 0.336 0.219 0.142 0.000                  110.261               29.542                      35.441                   9.496
+ recommended primary       DB                     D_INVOLVED        0.462          0.084              101          460       4.554            4094                  34               1283                   154.853 0.328 0.313 0.224 0.133 0.002                  327.227               87.673                     110.157                  29.514
+ recommended primary POOLED-3 O_INVOLVED/D_TKL_VP/D_INVOLVED        0.470          0.102              159          781       4.912            6548                  56               2143                   276.607 0.306 0.334 0.218 0.141 0.001                  555.574              148.853                     196.768                  52.719
+secondary-1 (narrow)    SKILL                    O_CARRY_TKL        0.551          0.089               30           97       3.233            1197                  13                540                    42.033 0.237 0.443 0.186 0.134 0.000                   69.002               18.487                      29.901                   8.011
+secondary-1 (narrow)    FRONT                          D_TKL        0.263          0.099               28          150       5.357            1257                   9                320                    48.214 0.300 0.340 0.220 0.140 0.000                  106.704               28.589                      34.298                   9.189
+secondary-1 (narrow)       DB                       D_TKL_VP        0.413          0.075              101          417       4.129            4094                  34               1283                   140.376 0.324 0.316 0.223 0.134 0.002                  296.638               79.477                      99.858                  26.755
+secondary-1 (narrow) POOLED-3     O_CARRY_TKL/D_TKL/D_TKL_VP        0.389          0.084              159          664       4.176            6548                  56               2143                   230.623 0.306 0.340 0.217 0.136 0.002                  472.345              126.553                     164.056                  43.955
+          definition     sample  violent_plays_in_cells  violent_DECIDED  assumed_p_violent  assumed_p_quiet  design_effect    SE  MDE80
+             old V_P        DEV                    29.2              7.8               0.05             0.03            1.5 0.112  0.313
+             old V_P        DEV                    29.2              7.8               0.10             0.03            1.0 0.126  0.352
+             old V_P        DEV                    29.2              7.8               0.10             0.03            1.5 0.154  0.431
+             old V_P        DEV                    29.2              7.8               0.20             0.03            1.5 0.205  0.574
+             old V_P        DEV                    29.2              7.8               0.50             0.03            1.5 0.256  0.717
+             old V_P     SEALED                     9.9              2.6               0.05             0.03            1.5 0.192  0.539
+             old V_P     SEALED                     9.9              2.6               0.10             0.03            1.0 0.216  0.605
+             old V_P     SEALED                     9.9              2.6               0.10             0.03            1.5 0.265  0.741
+             old V_P     SEALED                     9.9              2.6               0.20             0.03            1.5 0.353  0.987
+             old V_P     SEALED                     9.9              2.6               0.50             0.03            1.5 0.441  1.234
+             old V_P DEV+SEALED                    39.0             10.5               0.05             0.03            1.5 0.097  0.271
+             old V_P DEV+SEALED                    39.0             10.5               0.10             0.03            1.0 0.109  0.304
+             old V_P DEV+SEALED                    39.0             10.5               0.10             0.03            1.5 0.133  0.372
+             old V_P DEV+SEALED                    39.0             10.5               0.20             0.03            1.5 0.177  0.496
+             old V_P DEV+SEALED                    39.0             10.5               0.50             0.03            1.5 0.221  0.620
+ recommended primary        DEV                   555.6            148.9               0.05             0.03            1.5 0.027  0.075
+ recommended primary        DEV                   555.6            148.9               0.10             0.03            1.0 0.029  0.082
+ recommended primary        DEV                   555.6            148.9               0.10             0.03            1.5 0.036  0.101
+ recommended primary        DEV                   555.6            148.9               0.20             0.03            1.5 0.048  0.133
+ recommended primary        DEV                   555.6            148.9               0.50             0.03            1.5 0.059  0.166
+ recommended primary     SEALED                   196.8             52.7               0.05             0.03            1.5 0.045  0.126
+ recommended primary     SEALED                   196.8             52.7               0.10             0.03            1.0 0.049  0.138
+ recommended primary     SEALED                   196.8             52.7               0.10             0.03            1.5 0.061  0.170
+ recommended primary     SEALED                   196.8             52.7               0.20             0.03            1.5 0.080  0.224
+ recommended primary     SEALED                   196.8             52.7               0.50             0.03            1.5 0.099  0.278
+ recommended primary DEV+SEALED                   752.3            201.6               0.05             0.03            1.5 0.023  0.064
+ recommended primary DEV+SEALED                   752.3            201.6               0.10             0.03            1.0 0.025  0.071
+ recommended primary DEV+SEALED                   752.3            201.6               0.10             0.03            1.5 0.031  0.087
+ recommended primary DEV+SEALED                   752.3            201.6               0.20             0.03            1.5 0.041  0.114
+ recommended primary DEV+SEALED                   752.3            201.6               0.50             0.03            1.5 0.051  0.142
+secondary-1 (narrow)        DEV                   472.3            126.6               0.05             0.03            1.5 0.029  0.080
+secondary-1 (narrow)        DEV                   472.3            126.6               0.10             0.03            1.0 0.032  0.089
+secondary-1 (narrow)        DEV                   472.3            126.6               0.10             0.03            1.5 0.039  0.109
+secondary-1 (narrow)        DEV                   472.3            126.6               0.20             0.03            1.5 0.051  0.144
+secondary-1 (narrow)        DEV                   472.3            126.6               0.50             0.03            1.5 0.064  0.179
+secondary-1 (narrow)     SEALED                   164.1             44.0               0.05             0.03            1.5 0.049  0.137
+secondary-1 (narrow)     SEALED                   164.1             44.0               0.10             0.03            1.0 0.054  0.151
+secondary-1 (narrow)     SEALED                   164.1             44.0               0.10             0.03            1.5 0.066  0.185
+secondary-1 (narrow)     SEALED                   164.1             44.0               0.20             0.03            1.5 0.087  0.244
+secondary-1 (narrow)     SEALED                   164.1             44.0               0.50             0.03            1.5 0.109  0.304
+secondary-1 (narrow) DEV+SEALED                   636.4            170.5               0.05             0.03            1.5 0.025  0.069
+secondary-1 (narrow) DEV+SEALED                   636.4            170.5               0.10             0.03            1.0 0.027  0.077
+secondary-1 (narrow) DEV+SEALED                   636.4            170.5               0.10             0.03            1.5 0.033  0.094
+secondary-1 (narrow) DEV+SEALED                   636.4            170.5               0.20             0.03            1.5 0.044  0.124
+secondary-1 (narrow) DEV+SEALED                   636.4            170.5               0.50             0.03            1.5 0.055  0.154

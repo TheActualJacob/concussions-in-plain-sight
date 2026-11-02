@@ -1,0 +1,7 @@
+season,week,position,starts_episode,episode_weeks,episode_has_plain_concussion_row,w1_game_split,appeared_w1,grp,diag_eligible,diag_regular
+2022.0,10.0,WR,False,2,True,DEV,True,SKILL,False,False
+2022.0,16.0,RB,True,1,False,DEV,True,SKILL,True,False
+2023.0,3.0,WR,True,1,False,DEV,True,SKILL,True,False
+2023.0,3.0,WR,True,1,False,DEV,True,SKILL,True,True
+2023.0,8.0,DE,True,1,False,DEV,True,FRONT,True,False
+2023.0,9.0,QB,True,1,False,SEALED,True,QB/other,False,False

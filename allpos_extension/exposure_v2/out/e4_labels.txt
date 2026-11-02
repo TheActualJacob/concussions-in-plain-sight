@@ -1,0 +1,21 @@
+injury-report rows flagged by the frozen 'oncussion' rule 2016-23: 2098; of which evaluation/protocol-only strings (no plain 'Concussion' in any field): 6
+ season  week position  starts_episode  episode_weeks  episode_has_plain_concussion_row w1_game_split  appeared_w1      grp  diag_eligible  diag_regular
+ 2022.0  10.0       WR           False              2                              True           DEV         True    SKILL          False         False
+ 2022.0  16.0       RB            True              1                             False           DEV         True    SKILL           True         False
+ 2023.0   3.0       WR            True              1                             False           DEV         True    SKILL           True         False
+ 2023.0   3.0       WR            True              1                             False           DEV         True    SKILL           True          True
+ 2023.0   8.0       DE            True              1                             False           DEV         True    FRONT           True         False
+ 2023.0   9.0       QB            True              1                             False        SEALED         True QB/other          False         False
+ split    group  diag_regular_strict  diag_regular_bye_extra  diag_all_strict  diag_all_bye_extra  diag_regular_offside  diag_all_offside  diag_regular_listed_ne_roster_group  diag_regular_side_plays
+   DEV    SKILL                   30                       1              232                  10                     0                 1                                    0                     1197
+   DEV       OL                   80                       7              107                  11                     0                 0                                    0                     3595
+   DEV    FRONT                   28                       1              117                  11                     0                 3                                    0                     1257
+   DEV       DB                  101                       8              195                  15                     0                 1                                    0                     4094
+   DEV POOLED-3                  159                      10              544                  36                     0                 5                                    0                     6548
+   DEV POOLED-4                  239                      17              651                  47                     0                 5                                    0                    10143
+SEALED    SKILL                   13                       0               93                   1                     0                 1                                    0                      540
+SEALED       OL                   32                       3               45                   4                     0                 0                                    0                     1238
+SEALED    FRONT                    9                       0               54                   3                     0                 2                                    0                      320
+SEALED       DB                   34                       2               82                   3                     0                 0                                    0                     1283
+SEALED POOLED-3                   56                       2              229                   7                     0                 3                                    0                     2143
+SEALED POOLED-4                   88                       5              274                  11                     0                 3                                    0                     3381

@@ -1,0 +1,22 @@
+rule,group,role,code,J,Y1,Y2,tied_with
+v1 as written,SKILL,PRIMARY,O_INVOLVED,0.6351,0.7773,0.1421,
+v1 as written,SKILL,"SECONDARY-1 (narrow, Y2<=0.10)",O_CARRY_TKL,0.4626,0.5512,0.0886,
+v1 as written,SKILL,"SECONDARY-2 (old V_P, fixed)",O_VP,0.0584,0.0619,0.0035,
+v1 as written,FRONT,PRIMARY,D_TKL_VP,0.177,0.2822,0.1052,D_INVOLVED
+v1 as written,FRONT,"SECONDARY-1 (narrow, Y2<=0.10)",D_TKL,0.1642,0.2628,0.0985,
+v1 as written,FRONT,"SECONDARY-2 (old V_P, fixed)",D_VP,0.0234,0.0418,0.0184,
+v1 as written,DB,PRIMARY,D_INVOLVED,0.378,0.4617,0.0836,
+v1 as written,DB,"SECONDARY-1 (narrow, Y2<=0.10)",D_TKL_VP,0.3387,0.4133,0.0747,
+v1 as written,DB,"SECONDARY-2 (old V_P, fixed)",D_VP,0.0154,0.0199,0.0045,
+v1 as written,OL,PRIMARY,L_OWNPF,0.0012,0.0013,0.0001,L_INVOLVED
+v1 as written,OL,"SECONDARY-1 (narrow, Y2<=0.10)",L_INVOLVED,0.0015,0.0026,0.0012,
+v1.1 amended (E6),SKILL,PRIMARY,O_INVOLVED,0.6351,0.7773,0.1421,
+v1.1 amended (E6),SKILL,"SECONDARY-1 (narrow, Y2<=0.10)",O_CARRY_TKL,0.4626,0.5512,0.0886,
+v1.1 amended (E6),SKILL,"SECONDARY-2 (old V_P, fixed)",O_VP,0.0584,0.0619,0.0035,
+v1.1 amended (E6),FRONT,PRIMARY,D_TKL_VP,0.177,0.2822,0.1052,D_INVOLVED
+v1.1 amended (E6),FRONT,"SECONDARY-1 (narrow, Y2<=0.10)",D_TKL,0.1642,0.2628,0.0985,
+v1.1 amended (E6),FRONT,"SECONDARY-2 (old V_P, fixed)",D_VP,0.0234,0.0418,0.0184,
+v1.1 amended (E6),DB,PRIMARY,D_INVOLVED,0.378,0.4617,0.0836,
+v1.1 amended (E6),DB,"SECONDARY-1 (narrow, Y2<=0.10)",D_TKL_VP,0.3387,0.4133,0.0747,
+v1.1 amended (E6),DB,"SECONDARY-2 (old V_P, fixed)",D_VP,0.0154,0.0199,0.0045,
+v1.1 amended (E6),OL,PRIMARY,NONE (no candidate passes the eligibility criteria),,,,

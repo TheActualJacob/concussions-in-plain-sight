@@ -1,0 +1,15 @@
+DEV eligible player-games 112,844; regulars 31,375; diagnosed 651; diagnosed regulars 239; diag-reg off natural side 0
+2016: pp rows 698,797, injury-note non-QB rows 571, 2s
+2017: pp rows 677,477, injury-note non-QB rows 558, 1s
+2018: pp rows 606,160, injury-note non-QB rows 466, 1s
+2019: pp rows 647,805, injury-note non-QB rows 544, 1s
+2020: pp rows 644,052, injury-note non-QB rows 579, 1s
+2021: pp rows 696,557, injury-note non-QB rows 622, 2s
+2022: pp rows 696,940, injury-note non-QB rows 623, 2s
+2023: pp rows 764,339, injury-note non-QB rows 721, 2s
+group  dev_reg_pg  dev_diag_reg_pg  dev_diag_reg_pg_offside  dev_diag_all_pg
+SKILL        4222               30                        0              231
+   OL       12234               80                        0              107
+FRONT        5585               28                        0              114
+   DB        9330              101                        0              194
+done in 12s

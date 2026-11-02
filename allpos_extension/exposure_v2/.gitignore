@@ -1,0 +1,4 @@
+# name-bearing check files and caches (never commit)
+out/private/
+out/cache/
+__pycache__/

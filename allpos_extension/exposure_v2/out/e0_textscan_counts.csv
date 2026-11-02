@@ -1,0 +1,27 @@
+pattern,regex,n_rows,n_rows_null_play_type
+was injured,was injured,4755,0
+injured (any),injur,5000,1
+Injury update,injury update,130,0
+concussion,concussion,35,0
+head (word),\bhead\b,91,1
+helmet,helmet,3,0
+neck,\bneck\b,7,0
+hit (word),\bhit\b,206,0
+hit by,hit by,3,0
+violent,violent,0,0
+defenseless,defenseless,1,0
+targeting,targeting,0,0
+lowering the head (penalty),lowering the head,84,0
+unnecessary roughness,unnecessary roughness,1082,0
+face mask,face ?mask,504,0
+horse collar,horse collar,103,0
+crackback,crackback,20,0
+blindside,blindside,89,0
+roughing the passer,roughing the passer,665,0
+brackets [x] (qb hit/pressure),\[[^\]]+\],11276,0
+incomplete pass with (defender),pass incomplete[^.]*\([^)]+\),63,0
+tackle list with ';' (2+ tacklers),\([^)]*;[^)]*\),23882,0
+assisted/shared marker,\bshared\b,0,0
+replay / medical,medical|trainer|spotter|evaluat,13,0
+evaluated for,evaluated for,9,0
+return is,return is,1414,0
