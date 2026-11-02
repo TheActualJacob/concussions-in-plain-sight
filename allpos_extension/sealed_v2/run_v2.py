@@ -37,7 +37,7 @@ Label rule under config "v2": evaluation-designation player-games are removed fr
 the v1 eligibility exclusion column `dq` (own DQ kept as `dq_own`); "episodes kept" sensitivity uses `dq_own`.
 """
 import os, sys, io, re, json, math, time, types, shutil, hashlib, argparse, platform, subprocess, contextlib
-import datetime, importlib.util, traceback
+import datetime, importlib.util, traceback, textwrap
 from fractions import Fraction
 import numpy as np, pandas as pd
 import pyarrow.parquet as pq
@@ -236,6 +236,8 @@ class Ctx:
         self.drop_keys = drop_keys          # evaluation-designation keys dropped by the a5 load_pg (v2 config)
         self.holder = {}
         self.resumed = []
+        self.tab_override = None            # a2 only: directory with the de-duplicated player_plays (Deviation 1)
+        self.pg_drop = frozenset()          # a2 only: (game_id, gsis_id, team) player-games removed (Deviation 1)
 
 
 def _beta_only(cell, y, D):
@@ -252,6 +254,8 @@ def make_shim(ctx):
         if not k.startswith("__"):
             setattr(sh, k, v)
     sh.CACHE, sh.OUT, sh.B_PERM = ctx.cache, ctx.out, ctx.b_perm
+    if ctx.tab_override:
+        sh.TAB = ctx.tab_override
     games = ctx.games
 
     def load_split():
@@ -296,6 +300,9 @@ def make_shim(ctx):
 
     def load_pg(lo=2016, games=None):
         pg = AC.load_pg(lo, games)
+        if ctx.pg_drop:
+            k = list(zip(pg.game_id.astype(str), pg.gsis_id.astype(str), pg.team.astype(str)))
+            pg = pg[~np.array([x in ctx.pg_drop for x in k], bool)].copy()
         if ctx.drop_keys:
             k = [(str(a), int(b), int(c)) for a, b, c in zip(pg.gsis_id, pg.season, pg.week)]
             drop = pg.conc.values & np.array([x in ctx.drop_keys for x in k], bool)
@@ -491,18 +498,153 @@ def build_exposure(d, games, y):
     atomic_parquet(pd.DataFrame({"pgid": fr.pgid.values, "pos": fr.pos.values, "v2": v2, "v2n": v2n}), out)
 
 
-def build_split(name, games, root):
-    """v1 a2_frames.py verbatim on `games` (pg + frames + band paths), then the V2/V2N exposure pass."""
+DEVIATION_1 = (
+    "Deviation 1: SEALED duplicate rows (pipeline fix, decided 2026-11-02 after crash #1). "
+    "Crash #1 (official attempt at commit c45ea52, run_v2.py sha256 421bfbca..., 16:20 UTC) stopped in stage "
+    "'build split SEALED', season 2019, at the verbatim v1 a2_frames.py assertion 'duplicate player-play rows 2'. "
+    "No statistic, rate, p-value or outcome summary had been computed or read; the partially built SEALED frame caches "
+    "were deleted unread. CAUSE (diagnosed from keys and participation columns only): in SEALED game 2019_12_CAR_NO one "
+    "gsis_id has non-special-teams participation rows for two teams (1 defensive play listed for CAR, 63 for NO) and "
+    "player_games holds one row per team. v1 joins player_plays to player_games on (game_id, gsis_id) without the team, "
+    "so each of his plays reaches both player-games, and the single CAR play takes the same sequence position (11) in "
+    "CAR's defensive sequence as one of his NO plays in NO's -> 2 duplicate (player-game, position) rows. The same id "
+    "appears as a CAR roster RB (special teams) and an opposing defender in other 2018-19 CAR games (DEV and SEALED), "
+    "but there the CAR row is special-teams-only, so v1's side filter already keeps the join clean; no DEV game has the "
+    "two-team pattern. RULE (outcome-blind, participation counts only): when a player has non-special-teams offence/"
+    "defence player_plays rows for more than one team in a game, his rows for the minority team(s) are removed from "
+    "player_plays, and his player_games row for that team (which then has no offence/defence participation) is removed, "
+    "before the verbatim a2 build; ties would abort. Applied through the runner's stand-in (a de-duplicated copy of "
+    "player_plays and a filtered load_pg seen only by a2_frames.py); pinned v1 code unchanged. ROWS AFFECTED: see the "
+    "per-split counts below (SEALED: 1 player-play row, 1 player-game; DEV: 0, asserted). The affected player-games are "
+    "never regular and never diagnosed (prior-4 games 0; no new injury episode), so only the 'all players' undiagnosed "
+    "reference can contain them.")
+
+
+def multi_team_fix(games):
+    """Deviation 1. Keys/participation only: game_id, play_id, gsis_id, team, side, is_st."""
+    pp = pd.read_parquet(os.path.join(TAB, "player_plays.parquet"),
+                         columns=["game_id", "play_id", "season", "team", "side", "is_st", "gsis_id"])
+    pp = AC.guard(pp, 2016)
+    for c in ["game_id", "team", "side", "gsis_id"]:
+        pp[c] = pp[c].astype(object).where(pp[c].notna(), None)
+    pp = pp[pp.game_id.isin(games)]
+    sc = pp[~pp.is_st.fillna(False).astype(bool) & pp.side.isin(["O", "D"])]
+    cnt = sc.groupby(["game_id", "gsis_id", "team"]).size().reset_index(name="n")
+    cnt = cnt[cnt.groupby(["game_id", "gsis_id"]).team.transform("nunique") > 1]
+    drops = []
+    for (g, i), grp in cnt.groupby(["game_id", "gsis_id"]):
+        top = grp.n.max()
+        assert int((grp.n == top).sum()) == 1, f"Deviation-1 rule: tie between teams in {g} (cannot decide)"
+        drops += [(str(g), str(i), str(t)) for t in grp.team[grp.n < top]]
+    ds = set(drops)
+    rows = sc[[(g, i, t) in ds for g, i, t in zip(sc.game_id, sc.gsis_id, sc.team)]]
+    return dict(drop=sorted(drops), n_pp_rows=int(len(rows)),
+                pp_keys=sorted((str(g), int(p), str(i)) for g, p, i in zip(rows.game_id, rows.play_id, rows.gsis_id)))
+
+
+def write_patched_tab(d, games, fix):
+    """Copy of player_plays restricted to `games` minus the Deviation-1 rows; team_plays linked unchanged."""
+    import pyarrow as pa
+    td = os.path.join(d, "tables_patched")
+    os.makedirs(td, exist_ok=True)
+    tp_link = os.path.join(td, "team_plays.parquet")
+    if not os.path.lexists(tp_link):
+        os.symlink(os.path.join(TAB, "team_plays.parquet"), tp_link)
+    out = os.path.join(td, "player_plays.parquet")
+    if os.path.exists(out):
+        return td
+    t = pq.read_table(os.path.join(TAB, "player_plays.parquet"))
+    k = t.select(["game_id", "gsis_id", "team", "side", "is_st", "season"]).to_pandas()
+    for c in ["game_id", "gsis_id", "team", "side"]:
+        k[c] = k[c].astype(object)
+    ds = set(map(tuple, fix["drop"]))
+    hit = np.array([(g, i, tm) in ds for g, i, tm in zip(k.game_id, k.gsis_id, k.team)], bool) & \
+        ~k.is_st.fillna(False).astype(bool).values & k.side.isin(["O", "D"]).values
+    keep = k.game_id.isin(games).values & ~hit & (k.season.values >= 2016) & (k.season.values <= 2023)
+    assert int(hit.sum()) == fix["n_pp_rows"]
+    tmp = out + ".tmp"
+    pq.write_table(t.filter(pa.array(keep)), tmp)
+    os.replace(tmp, out)
+    return td
+
+
+def build_split(name, games, root, fix_override=None):
+    """v1 a2_frames.py verbatim on `games` (pg + frames + band paths), then the V2/V2N exposure pass.
+    Deviation 1 (outcome-blind input fix) is applied through the stand-in only when it removes something."""
     if not STATE["real"]:
         assert not any(AC.sealed(g) for g in games), "PHASE-1 GUARD: SEALED games in build_split"
     d = split_dir(root, name)
+    fix = multi_team_fix(games) if fix_override is None else fix_override     # override: self-test of the mechanism only
+    sig = json.dumps(dict(deviation_1=fix["drop"], pp_keys=fix["pp_keys"]))
+    marker = os.path.join(d, "input_fix.json")
+    if os.path.isdir(d):
+        old = open(marker).read() if os.path.exists(marker) else None
+        if old != sig:                                   # cache built under another input rule: rebuild from scratch
+            shutil.rmtree(d)
     os.makedirs(d, exist_ok=True)
+    atomic_write_text(marker, sig)
     gone = clean_partial(d)
     ctx = Ctx(d, games, AC.B_PERM)
+    if fix["drop"]:
+        ctx.tab_override = write_patched_tab(d, games, fix)
+        ctx.pg_drop = frozenset(map(tuple, fix["drop"]))
     _, txt = exec_v1("a2_frames.py", ctx)
+    if fix["drop"]:
+        pg = pd.read_parquet(os.path.join(d, "pg_dev.parquet"), columns=["game_id", "gsis_id", "team"])
+        assert not any(k in ctx.pg_drop for k in zip(pg.game_id.astype(str), pg.gsis_id.astype(str), pg.team.astype(str)))
     for y in PLAY_SEASONS:
         build_exposure(d, games, y)
-    return txt + (f"(removed partial cache files: {gone})\n" if gone else "")
+    info = f"Deviation-1 input fix for {name}: {len(fix['drop'])} (game, player, team) group(s); " \
+           f"{fix['n_pp_rows']} player_plays row(s) and {len(fix['drop'])} player_games row(s) removed\n"
+    return info + txt + (f"(removed partial cache files: {gone})\n" if gone else "")
+
+
+def input_prechecks(games, fix):
+    """Outcome-blind replica of every INPUT-level assertion reachable in a2_frames / a4_stats / run_v2 on `games`,
+    after Deviation 1. Reads keys only (player_games: game_id, season, team, gsis_id, part_side; team_plays: keys,
+    is_st, has_part, side_idx; player_plays: keys, side, is_st). No wp, band, miss, outcome or injury text."""
+    ds = set(map(tuple, fix["drop"])); dk = set(map(tuple, fix["pp_keys"]))
+    pg = pd.read_parquet(os.path.join(TAB, "player_games.parquet"), columns=["game_id", "season", "team", "gsis_id", "part_side"])
+    pg = AC.guard(pg, 2016)
+    for c in ["game_id", "team", "gsis_id", "part_side"]:
+        pg[c] = pg[c].astype(str).replace({"None": None, "nan": None, "<NA>": None})
+    pg = pg[pg.game_id.isin(games) & pg.gsis_id.notna()]
+    pg = pg[[(g, i, t) not in ds for g, i, t in zip(pg.game_id, pg.gsis_id, pg.team)]].reset_index(drop=True)
+    pg["pgid"] = np.arange(len(pg))
+    od = pg[pg.part_side.isin(["O", "D"])]
+    R = dict(pg_two_scrimmage_rows_same_player_game=int(od.duplicated(["game_id", "gsis_id"]).sum()))
+    tot = dict(pp_key_dups=0, seq_key_dups=0, pgid_pos_dups=0, missing_band_path=0, frame_rows=0)
+    for y in PLAY_SEASONS:
+        tp = pd.read_parquet(os.path.join(TAB, "team_plays.parquet"), filters=[("season", "==", y)],
+                             columns=["game_id", "play_id", "season", "team", "unit", "is_st", "has_part", "side_idx"])
+        for c in ["game_id", "team", "unit"]:
+            tp[c] = tp[c].astype(str)
+        tp = tp[tp.game_id.isin(games)]
+        seq = tp[(~tp.is_st.fillna(False).astype(bool)) & tp.unit.isin(["O", "D"]) & tp.has_part.fillna(False).astype(bool)]
+        seq = seq.sort_values(["game_id", "team", "unit", "side_idx"]).reset_index(drop=True)
+        seq["pos"] = seq.groupby(["game_id", "team", "unit"]).cumcount()
+        tot["seq_key_dups"] += int(seq.duplicated(["game_id", "team", "unit", "play_id"]).sum())
+        pp = pd.read_parquet(os.path.join(TAB, "player_plays.parquet"), filters=[("season", "==", y)],
+                             columns=["game_id", "play_id", "season", "team", "side", "is_st", "gsis_id"])
+        for c in ["game_id", "team", "side", "gsis_id"]:
+            pp[c] = pp[c].astype(object).where(pp[c].notna(), None)
+        pp = pp[pp.game_id.isin(games)]
+        tot["pp_key_dups"] += int(pp.duplicated(["game_id", "play_id", "gsis_id"]).sum())
+        pp = pp[~pp.is_st.fillna(False).astype(bool) & pp.side.isin(["O", "D"])]
+        pp = pp[[(g, int(p), i) not in dk for g, p, i in zip(pp.game_id, pp.play_id, pp.gsis_id)]]
+        x = pp.merge(pg[["game_id", "gsis_id", "pgid", "part_side", "team"]].rename(columns={"team": "pg_team"}),
+                     on=["game_id", "gsis_id"])
+        x = x[x.side == x.part_side]
+        x = x.merge(seq[["game_id", "team", "unit", "play_id", "pos"]].rename(columns={"unit": "side"}),
+                    on=["game_id", "team", "side", "play_id"], how="left")
+        x = x[x.pos.notna()]
+        tot["pgid_pos_dups"] += int(x.duplicated(["pgid", "pos"]).sum())
+        tot["frame_rows"] += len(x)
+        keys = set(zip(seq.game_id, seq.team, seq.unit))
+        used = x.drop_duplicates("pgid")
+        tot["missing_band_path"] += int(sum((g, t, s_) not in keys for g, t, s_ in zip(used.game_id, used.pg_team, used.part_side)))
+    R.update(tot)
+    return R
 
 
 def materialize(name, splits, config, strict_keys, root, frames=True):
@@ -702,7 +844,7 @@ def headline_block(df, sample, with_verdict):
     return L
 
 
-def assemble_output(meta, gates, results, synthetic=False):
+def assemble_output(meta, gates, results, synthetic=False, deviations=None):
     pd.set_option("display.width", 250); pd.set_option("display.max_columns", 40); pd.set_option("display.max_rows", 2000)
     L = []
     bar = "=" * 118
@@ -710,6 +852,10 @@ def assemble_output(meta, gates, results, synthetic=False):
                 "PRESPEC_v2 ONE-SHOT SEALED RUN — OFFICIAL RECORD (allpos_extension/sealed_v2/OUTPUT_v2_run.txt)"), bar]
     for k, v in meta.items():
         L.append(f"{k}: {v}")
+    if deviations:
+        L += ["", "-- DEVIATIONS FROM THE FROZEN RUNNER (commit c45ea52), decided before any statistic was computed --"]
+        for dv in deviations:
+            L += ["  " + ln for ln in textwrap.wrap(dv, 114)]
     L += ["", "-- gates passed before any v2 statistic was computed --"] + [f"  {g}" for g in gates]
     sealed = results.get("SEALED")
     L += ["", bar, "HEADLINE — SEALED games only (confirmatory; PRESPEC_v2 §4). Headline number: SEALED clustered p "
@@ -921,7 +1067,14 @@ def selftest_v1():
     eq_pa = all(pd.read_parquet(os.path.join(sd, f"paths_{y}.parquet")).equals(pd.read_parquet(os.path.join(v1c, f"paths_{y}.parquet")))
                 for y in PLAY_SEASONS)
     L(f"    identical to the v1 DEV cache (analysis/out/cache): pg_dev {eq_pg}; frames 2016-23 {eq_fr}; band paths {eq_pa}")
-    allok &= eq_pg and eq_fr and eq_pa
+    fxd = multi_team_fix(dev)
+    byte_fr = all(sha256_file(os.path.join(sd, f"frame_{y}.parquet")) == sha256_file(os.path.join(v1c, f"frame_{y}.parquet"))
+                  for y in PLAY_SEASONS)
+    byte_pg = sha256_file(os.path.join(sd, "pg_dev.parquet")) == sha256_file(os.path.join(v1c, "pg_dev.parquet"))
+    no_tab = not os.path.exists(os.path.join(sd, "tables_patched"))
+    L(f"    Deviation 1 on DEV is a no-op: groups {len(fxd['drop'])}, rows {fxd['n_pp_rows']}, no patched input used {no_tab}; "
+      f"frames 2016-23 and pg_dev BYTE-identical (sha256) to the v1 DEV cache: frames {byte_fr}, pg_dev {byte_pg}")
+    allok &= eq_pg and eq_fr and eq_pa and not fxd["drop"] and no_tab and byte_fr and byte_pg
 
     t = time.time()
     r = run_analysis("V1DEV", ["DEV"], "v1", AC.B_PERM, root, keys["strict"])
@@ -991,6 +1144,41 @@ def selftest_v1():
                       cols=[c for c in fitcols if c != "label"])
     L(f"    -> {'PASS' if okp else 'FAIL'}")
     allok &= okp
+
+    # [a4b] Deviation-1 MECHANISM on DEV data (patched player_plays copy + filtered load_pg inside the verbatim a2):
+    # force a removal of one real (game, player, team) group of HALFA and check that exactly its rows disappear.
+    hd = split_dir(root, "HALFA")
+    pgA = pd.read_parquet(os.path.join(hd, "pg_dev.parquet"), columns=["pgid", "game_id", "gsis_id", "team", "part_side"])
+    fr19 = pd.read_parquet(os.path.join(hd, "frame_2019.parquet"), columns=["pgid"])
+    cand = pgA[pgA.pgid.isin(fr19.pgid.unique()) & pgA.part_side.isin(["O", "D"])].iloc[0]
+    tk = (str(cand.game_id), str(cand.gsis_id), str(cand.team))
+    ppk = pd.read_parquet(os.path.join(TAB, "player_plays.parquet"), filters=[("season", "==", 2019)],
+                          columns=["game_id", "play_id", "team", "side", "is_st", "gsis_id"])
+    for c in ["game_id", "team", "side", "gsis_id"]:
+        ppk[c] = ppk[c].astype(object)
+    hit = ppk[(ppk.game_id == tk[0]) & (ppk.gsis_id == tk[1]) & (ppk.team == tk[2]) & ~ppk.is_st.astype(bool) & ppk.side.isin(["O", "D"])]
+    forced = dict(drop=[tk], n_pp_rows=len(hit), pp_keys=sorted((tk[0], int(p_), tk[1]) for p_ in hit.play_id))
+    t = time.time()
+    build_split("FORCEDFIX_TEST", ha, root, fix_override=forced)
+    fd = split_dir(root, "FORCEDFIX_TEST")
+    pgF = pd.read_parquet(os.path.join(fd, "pg_dev.parquet"), columns=["game_id", "gsis_id", "team"])
+    okf = len(pgF) == len(pgA) - 1 and tk not in set(zip(pgF.game_id.astype(str), pgF.gsis_id.astype(str), pgF.team.astype(str)))
+    pgAk = pd.read_parquet(os.path.join(hd, "pg_dev.parquet"), columns=["pgid", "gsis_id"])
+    pgFk = pd.read_parquet(os.path.join(fd, "pg_dev.parquet"), columns=["pgid", "gsis_id"])
+    for y in PLAY_SEASONS:
+        a_ = pd.read_parquet(os.path.join(hd, f"frame_{y}.parquet")).merge(pgAk, on="pgid")
+        b_ = pd.read_parquet(os.path.join(fd, f"frame_{y}.parquet")).merge(pgFk, on="pgid")
+        a_ = a_[~((a_.game_id == tk[0]) & (a_.gsis_id == tk[1]))]
+        cols = [c for c in a_.columns if c != "pgid"]
+        okf &= a_[cols].sort_values(["game_id", "gsis_id", "play_id"]).reset_index(drop=True).equals(
+            b_[cols].sort_values(["game_id", "gsis_id", "play_id"]).reset_index(drop=True))
+        if y == 2019:
+            okf &= int(((b_.game_id == tk[0]) & (b_.gsis_id == tk[1])).sum()) == 0
+    shutil.rmtree(fd)
+    L(f"\n[a4b] Deviation-1 mechanism (forced removal of one DEV player-game group with {len(hit)} plays, test only): "
+      f"patched player_plays + filtered load_pg reach the verbatim a2; exactly that player-game and its rows vanish, "
+      f"every other frame row identical: {'PASS' if okf else 'FAIL'} ({time.time() - t:.0f}s; directory deleted)")
+    allok &= okf
 
     # [a5] v2 materialization on the pseudo-splits: column plumbing only (no statistic, no outcome read)
     t = time.time()
@@ -1342,6 +1530,19 @@ def counts_mode():
     L(f"\nevaluation-designation HEAD episodes 2016-23 (all positions): {keys['n_eval_episodes']} "
       f"(positions {keys['eval_positions']}); excluded strict keys {len(keys['strict'])}; BYE-attributed keys {len(keys['bye'])}")
     dq = AC.dq_set(PLAY_SEASONS)
+    okp = True
+    L("\n[pre] Deviation 1 + outcome-blind replica of every input-level assertion (keys only; no miss/band/wp):")
+    for nm in ("DEV", "SEALED"):
+        fx = multi_team_fix(SPLIT_GAMES[nm])
+        pc = input_prechecks(SPLIT_GAMES[nm], fx)
+        bad = {k: v for k, v in pc.items() if k != "frame_rows" and v}
+        L(f"  {nm}: Deviation-1 groups {len(fx['drop'])}, player_plays rows removed {fx['n_pp_rows']}, player_games rows "
+          f"removed {len(fx['drop'])}; checks {pc} -> {'PASS' if not bad else 'FAIL ' + str(bad)}")
+        okp &= not bad
+        if nm == "DEV":
+            okp &= not fx["drop"] and pc["frame_rows"] == 4525956
+            L(f"  DEV: no-op ({not fx['drop']}); replica frame rows {pc['frame_rows']:,} == v1 DEV frame rows 4,525,956: "
+              f"{pc['frame_rows'] == 4525956}")
     C = {}
     for nm in ("DEV", "SEALED"):
         C[nm] = outcome_blind_counts(SPLIT_GAMES[nm], keys, dq)
@@ -1397,7 +1598,7 @@ def counts_mode():
             j = json.load(f)
     j.setdefault("measured", {})["counts"] = timing
     atomic_write_text(tj, json.dumps(j, indent=1))
-    return okc and okd
+    return okc and okd and okp
 
 
 # ======================================================================================================
@@ -1448,6 +1649,17 @@ def real_run():
                      f"diagnosed regulars {cnt['SEALED']['diag_reg|POOLED-3']} pooled-3 / {cnt['SEALED']['diag_reg|POOLED-4']} with OL)")
         gates.append(f"evaluation-designation HEAD episodes 2016-23: {keys['n_eval_episodes']} ({keys['eval_positions']}); "
                      f"strict keys excluded {len(keys['strict'])}; BYE keys {len(keys['bye'])}")
+        devcounts = []
+        for nm in ("DEV", "SEALED"):
+            STATE["stage"] = f"input pre-checks {nm}"; progress(STATE["stage"])
+            fx = multi_team_fix(SPLIT_GAMES[nm])
+            pc = input_prechecks(SPLIT_GAMES[nm], fx)
+            assert not {k: v for k, v in pc.items() if k != "frame_rows" and v}, f"input pre-check failed for {nm}"
+            if nm == "DEV":
+                assert not fx["drop"] and pc["frame_rows"] == 4525956, "Deviation 1 must be a no-op on DEV"
+            devcounts.append(f"{nm}: {fx['n_pp_rows']} player_plays row(s), {len(fx['drop'])} player_games row(s) removed")
+            gates.append(f"input pre-checks {nm} (outcome-blind replica of the v1 input-level assertions, after "
+                         f"Deviation 1): PASS {pc}")
         for nm in ("DEV", "SEALED"):
             STATE["stage"] = f"build split {nm}"; progress(STATE["stage"])
             t = time.time(); build_split(nm, SPLIT_GAMES[nm], root); timings[f"build_{nm}"] = time.time() - t
@@ -1478,7 +1690,8 @@ def real_run():
             "stage timings (s)": {k: round(v) for k, v in timings.items()},
             "samples": {nm: f"{len(SPLIT_GAMES[nm])} games (2013-2023 split.csv; play-level 2016-2023)" for nm in ("DEV", "SEALED")},
         }
-        text = assemble_output(meta, gates, results)
+        text = assemble_output(meta, gates, results,
+                               deviations=[DEVIATION_1 + " Rows removed in this run: " + "; ".join(devcounts) + "."])
         write_outputs(text, results, OUTPUT, OUTD)
         with open(ATTEMPTS, "a") as f:
             f.write(f"{finished.isoformat(timespec='seconds')}  done   OUTPUT sha256 {sha256_file(OUTPUT)}\n")

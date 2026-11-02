@@ -1,0 +1,19 @@
+stage: build split SEALED
+Traceback (most recent call last):
+  File "/Users/jacob/Documents/HeadQuarters Health/Research/concussions-in-plain-sight/allpos_extension/sealed_v2/run_v2.py", line 1453, in real_run
+    t = time.time(); build_split(nm, SPLIT_GAMES[nm], root); timings[f"build_{nm}"] = time.time() - t
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jacob/Documents/HeadQuarters Health/Research/concussions-in-plain-sight/allpos_extension/sealed_v2/run_v2.py", line 502, in build_split
+    _, txt = exec_v1("a2_frames.py", ctx)
+             ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jacob/Documents/HeadQuarters Health/Research/concussions-in-plain-sight/allpos_extension/sealed_v2/run_v2.py", line 324, in exec_v1
+    exec(compile(raw.decode("utf-8"), path, "exec"), ns)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jacob/Documents/HeadQuarters Health/Research/concussions-in-plain-sight/allpos_extension/analysis/a2_frames.py", line 116, in <module>
+    build(y)
+    ~~~~~^^^
+  File "/Users/jacob/Documents/HeadQuarters Health/Research/concussions-in-plain-sight/allpos_extension/analysis/a2_frames.py", line 85, in build
+    assert dup == 0, f"duplicate player-play rows {dup}"
+           ^^^^^^^^
+AssertionError: duplicate player-play rows 2
+

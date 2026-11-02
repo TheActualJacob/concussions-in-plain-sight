@@ -1,7 +1,12 @@
-run_v2.py --counts   2026-11-02T18:18:49   sha256 421bfbca2bc6d0393578e88f3b466bb348c863e07d82a1f8841f36b79abbd3b8
+run_v2.py --counts   2026-11-02T18:26:46   sha256 ff4a7dc114d4ac0fbc713f5994a81396c7b90c6a087d1ffeb2ff727dddaccb34
 Outcome-blind: player-game labels via exposure_v2/ecommon.load_pg (asserts no outcome column), plays via player_plays role flags and pbp tackle ids. No miss, band, wp or removal quantity is read or built.
 
 evaluation-designation HEAD episodes 2016-23 (all positions): 5 (positions ['DE', 'QB', 'RB', 'WR', 'WR']); excluded strict keys 5; BYE-attributed keys 0
+
+[pre] Deviation 1 + outcome-blind replica of every input-level assertion (keys only; no miss/band/wp):
+  DEV: Deviation-1 groups 0, player_plays rows removed 0, player_games rows removed 0; checks {'pg_two_scrimmage_rows_same_player_game': 0, 'pp_key_dups': 0, 'seq_key_dups': 0, 'pgid_pos_dups': 0, 'missing_band_path': 0, 'frame_rows': 4525956} -> PASS
+  DEV: no-op (True); replica frame rows 4,525,956 == v1 DEV frame rows 4,525,956: True
+  SEALED: Deviation-1 groups 1, player_plays rows removed 1, player_games rows removed 1; checks {'pg_two_scrimmage_rows_same_player_game': 0, 'pp_key_dups': 0, 'seq_key_dups': 0, 'pgid_pos_dups': 0, 'missing_band_path': 0, 'frame_rows': 2049364} -> PASS
 
 === DEV (counts only) ===
                               SKILL       OL   FRONT      DB  POOLED-3  POOLED-4
@@ -51,4 +56,4 @@ frame_vp_v1_after_label_rule    15     22      4        41
 
 embedded EXPECTED_COUNTS (official-run gate) equal to these counts: True
 
-counts runtime 4s
+counts runtime 10s

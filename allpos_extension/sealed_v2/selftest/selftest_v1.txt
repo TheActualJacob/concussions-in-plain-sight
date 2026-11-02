@@ -1,7 +1,8 @@
-run_v2.py --selftest-v1   2026-11-02T18:18:15   sha256 421bfbca2bc6d0393578e88f3b466bb348c863e07d82a1f8841f36b79abbd3b8
+run_v2.py --selftest-v1   2026-11-02T18:26:02   sha256 ff4a7dc114d4ac0fbc713f5994a81396c7b90c6a087d1ffeb2ff727dddaccb34
 PHASE-1 check (a): exposure = v1 V_P, v1 labels, DEV games only. Every DEV number compared here is already published (analysis/out). No V2/V2N outcome and no SEALED game is touched (guarded).
 
-[a1] build_split DEV (v1 a2_frames.py verbatim + V2/V2N pass): 8s
+[a1] build_split DEV (v1 a2_frames.py verbatim + V2/V2N pass): 9s
+    Deviation-1 input fix for DEV: 0 (game, player, team) group(s); 0 player_plays row(s) and 0 player_games row(s) removed
     2016: seq rows 53,200; player-play rows 581,123 (unmatched to sequence 21); kept 581,102; miss censored 0.080; 1s
     2017: seq rows 51,078; player-play rows 561,251 (unmatched to sequence 129); kept 561,122; miss censored 0.079; 1s
     2018: seq rows 45,660; player-play rows 503,086 (unmatched to sequence 70); kept 503,016; miss censored 0.087; 1s
@@ -12,8 +13,9 @@ PHASE-1 check (a): exposure = v1 V_P, v1 labels, DEV games only. Every DEV numbe
     2023: seq rows 58,178; player-play rows 639,450 (unmatched to sequence 120); kept 639,330; miss censored 0.084; 1s
     done
     identical to the v1 DEV cache (analysis/out/cache): pg_dev True; frames 2016-23 True; band paths True
+    Deviation 1 on DEV is a no-op: groups 0, rows 0, no patched input used True; frames 2016-23 and pg_dev BYTE-identical (sha256) to the v1 DEV cache: frames True, pg_dev True
 
-[a2] v1 a4_stats.py + a5_descriptives.py verbatim on the runner's DEV sample (B_perm 5000, seed 20261102): materialize 1s, a4 7s, a5 1s; CR1 cells vs row-level cluster_ols on 59,236 rows / 40 games, game and player clusters: max abs diff 1.53e-16; fits 105; permutations restored from cache: []
+[a2] v1 a4_stats.py + a5_descriptives.py verbatim on the runner's DEV sample (B_perm 5000, seed 20261102): materialize 1s, a4 6s, a5 1s; CR1 cells vs row-level cluster_ols on 59,236 rows / 40 games, game and player clusters: max abs diff 1.53e-16; fits 105; permutations restored from cache: []
     a4_stats.csv: byte-identical to the published v1 file: True  (sha256 b2c3f670d5f67a31…)
     a5_A1_A2.csv: byte-identical to the published v1 file: True  (sha256 be880064a30c268b…)
     a5_gamelevel_snapshare.csv: byte-identical to the published v1 file: True  (sha256 eeb135ed3e7d195f…)
@@ -26,10 +28,12 @@ PHASE-1 check (a): exposure = v1 V_P, v1 labels, DEV games only. Every DEV numbe
     shape (109, 16) vs (109, 16); same index & columns: True
     -> PASS
 
+[a4b] Deviation-1 mechanism (forced removal of one DEV player-game group with 63 plays, test only): patched player_plays + filtered load_pg reach the verbatim a2; exactly that player-game and its rows vanish, every other frame row identical: PASS (7s; directory deleted)
+
 [a5] v2 materialization (pseudo-splits, plumbing only, no statistic): vp == V2, vb == V2N, vp_v1 == v1 V_P, dq == own DQ OR evaluation designation: True (1s; directory deleted)
 [a6] output writer dry run (assemble_output incl. A1/A2 + game-level sections, 3 CSVs, temp+rename, refuses an existing output file): PASS
 
-[e] measured stage timings (s): {'build_split_DEV': 8, 'materialize_V1DEV': 1, 'a4_V1DEV': 7, 'a5_V1DEV': 1, 'a5_v2label': 1, 'build_split_HALFA': 5, 'build_split_HALFB': 5, 'a4_pseudo_pooled_B200': 5}
-    projected official run (s): {'pins_sha256': 15, 'counts_gate': 4, 'build_DEV': 8, 'build_SEALED': 5, 'v1_gate': 8, 'SEALED_v2': 5, 'POOLED_v2': 15, 'DEV_v2': 8}  TOTAL ≈ 1 min (POOLED a4 scaled x2 for the larger band-path permutation; see report)
+[e] measured stage timings (s): {'build_split_DEV': 9, 'materialize_V1DEV': 1, 'a4_V1DEV': 6, 'a5_V1DEV': 1, 'a5_v2label': 1, 'build_split_HALFA': 5, 'build_split_HALFB': 5, 'a4_pseudo_pooled_B200': 5}
+    projected official run (s): {'pins_sha256': 15, 'counts_gate': 10, 'build_DEV': 9, 'build_SEALED': 5, 'v1_gate': 8, 'SEALED_v2': 4, 'POOLED_v2': 15, 'DEV_v2': 8}  TOTAL ≈ 1 min (POOLED a4 scaled x2 for the larger band-path permutation; see report)
 
 SELFTEST-V1 OVERALL: PASS

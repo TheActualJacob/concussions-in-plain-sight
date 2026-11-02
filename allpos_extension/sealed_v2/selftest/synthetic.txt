@@ -1,4 +1,4 @@
-run_v2.py --synthetic   2026-11-02T18:18:54   sha256 421bfbca2bc6d0393578e88f3b466bb348c863e07d82a1f8841f36b79abbd3b8
+run_v2.py --synthetic   2026-11-02T18:26:57   sha256 ff4a7dc114d4ac0fbc713f5994a81396c7b90c6a087d1ffeb2ff727dddaccb34
 [b0] v2_flags truth table (15 cases, PRESPEC_v2 §2 table incl. part_side rule and OL): PASS
 [b0] evaluation-designation rule (8 cases): PASS
 [b0] directional verdict thresholds (v1 §1): PASS

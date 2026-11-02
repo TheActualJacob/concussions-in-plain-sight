@@ -1,0 +1,2 @@
+2026-11-02T16:19:55+00:00  start  HEAD c45ea528f5767436d487b6604a0889eabfc395ac  run_v2.py sha256 421bfbca2bc6d0393578e88f3b466bb348c863e07d82a1f8841f36b79abbd3b8
+2026-11-02T16:20:08+00:00  CRASH  stage 'build split SEALED' AssertionError
