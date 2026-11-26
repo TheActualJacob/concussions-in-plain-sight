@@ -5,3 +5,32 @@ __pycache__
 .DS_Store
 .env
 cfb_extension/cache/
+
+# Withheld from the public branch: news files (text and links) and private check folders.
+# See EVIDENCE_MANIFEST.tsv for their hashes.
+/audit/news/news_exited_2009_2016.csv
+/audit/news/news_exited_2017_2023.csv
+/audit/news/news_finished19.csv
+/audit/news_sealed/news_sealed10.csv
+/audit/out/manual_audit_dev.csv
+/audit/out/manual_audit_sealed.csv
+/audit/out/sealed_labels_for_handcheck.csv
+/explore_bigscreen/enum/enum_2009_2012.csv
+/explore_bigscreen/enum/enum_2013_2016.csv
+/explore_bigscreen/enum/enum_2017_2020.csv
+/explore_bigscreen/enum/enum_2021_2023.csv
+/explore_bigscreen/news/news_batch1.csv
+/explore_bigscreen/news/news_batch2.csv
+/explore_bigscreen/news/news_batch3.csv
+/explore_bigscreen/news/news_batch4.csv
+/explore_bigscreen/out/m1_enum_matched.csv
+/explore_headlabels/news/news_bye2.csv
+/explore_headlabels/news/news_head15.csv
+/explore_injmoment/out/private/check_conc_returners.py
+/explore_injmoment/out/private/check_conc_returners_names.csv
+/explore_injmoment/out/work/notes.parquet
+/explore_injmoment/out/work/notes_out.parquet
+/explore_stars/out/private/s1_concussed_star_check.csv
+/explore_stars/out/private/s1_top_paid_check.csv
+__pycache__/
+*.pyc
