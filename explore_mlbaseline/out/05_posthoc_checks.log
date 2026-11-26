@@ -1,0 +1,13 @@
+POST HOC (not pre-specified)
+
+(1) independent permutation check (rng.permutation full shuffles, 5,000, seed 7)
+   b_fixes  P             t -4.280; permutation p 0.0002 (0 of 5,000 at least as extreme)
+   b_fixes  change score  t -2.255; permutation p 0.0250 (124 of 5,000 at least as extreme)
+   m        P             t -3.490; permutation p 0.0008 (3 of 5,000 at least as extreme)
+   m        change score  t -1.089; permutation p 0.2711 (1355 of 5,000 at least as extreme)
+
+(2) game-level component among (b+fixes) STAY games (residuals from the primary model)
+   n 5553; SD pre_res 0.530; SD post_res 0.417; cov +0.0070; corr +0.032
+   implied SD of a within-game-constant QB-game level u: 0.083 EPA/dropback
+   for u alone to produce P = -0.241 under (b+fixes), the 43 DIAG games would have to average 2.9 SD of u below STAY games
+   Caveat: this bounds only a level that is shared by the pre- and post-hit windows. A difference that starts at the hit (for example, a pass rush that keeps winning after it) is not bounded by it, and the placebo cannot see it.

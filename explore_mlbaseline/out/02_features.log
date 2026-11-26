@@ -1,0 +1,78 @@
+299607 dropbacks, 11 CTX + 11 GAME + 13 FORM features; seasons 2009-2023
+missing share per feature:
+down                          0.0035
+ydstogo                       0.0000
+yardline_100                  0.0000
+goal_to_go                    0.0000
+ep                            0.0000
+qtr                           0.0000
+half_seconds_remaining        0.0000
+game_seconds_remaining        0.0000
+score_differential            0.0000
+posteam_timeouts_remaining    0.0000
+defteam_timeouts_remaining    0.0000
+home                          0.0000
+spread_pos                    0.0000
+total_line                    0.0000
+implied_pts                   0.0000
+indoor                        0.0000
+temp                          0.3200
+wind                          0.3200
+grass                         0.0000
+post                          0.0000
+week                          0.0000
+div_game                      0.0000
+qb_epa8                       0.0000
+qb_epa32                      0.0000
+qb_sack32                     0.0000
+qb_logn32                     0.0000
+qb_log_career                 0.0000
+qb_share                      0.0000
+qb_log_days                   0.0000
+off_epa8                      0.0000
+off_sack8                     0.0000
+def_epa8                      0.0000
+def_epa24                     0.0000
+def_sack8                     0.0000
+league_epa                    0.0000
+
+feature summary:
+                                mean       std     min       max
+down                           1.944     0.849   1.000     4.000
+ydstogo                        8.873     3.987   0.000    50.000
+yardline_100                  52.468    23.940   1.000    99.000
+goal_to_go                     0.050     0.218   0.000     1.000
+ep                             1.855     1.620  -3.157     6.588
+qtr                            2.584     1.123   1.000     5.000
+half_seconds_remaining       806.245   547.685   0.000  1800.000
+game_seconds_remaining      1697.284  1039.997   0.000  3600.000
+score_differential            -2.966    10.587 -59.000    59.000
+posteam_timeouts_remaining     2.515     0.808   0.000     3.000
+defteam_timeouts_remaining     2.580     0.694   0.000     3.000
+home                           0.498     0.496   0.000     1.000
+spread_pos                    -0.029     6.376 -27.000    27.000
+total_line                    45.135     4.442  28.500    63.500
+implied_pts                   22.553     3.887   9.750    40.000
+indoor                         0.271     0.444   0.000     1.000
+temp                          57.616    17.017  -6.000    97.000
+wind                           8.340     5.215   0.000    71.000
+grass                          0.560     0.496   0.000     1.000
+post                           0.044     0.205   0.000     1.000
+week                           9.536     5.373   1.000    22.000
+div_game                       0.358     0.479   0.000     1.000
+qb_epa8                        0.053     0.093  -0.309     0.325
+qb_epa32                       0.057     0.088  -0.277     0.302
+qb_sack32                      0.061     0.013   0.027     0.130
+qb_logn32                      6.121     1.246   0.000     7.269
+qb_log_career                  6.855     1.656   0.000     9.217
+qb_share                       0.837     0.136   0.110     0.930
+qb_log_days                    2.487     1.059   1.609     5.994
+off_epa8                       0.041     0.094  -0.341     0.331
+off_sack8                      0.062     0.014   0.027     0.133
+def_epa8                       0.042     0.073  -0.283     0.321
+def_epa24                      0.042     0.063  -0.196     0.257
+def_sack8                      0.062     0.010   0.034     0.110
+league_epa                     0.039     0.018  -0.022     0.079
+
+spread sign check (4060 games): corr(spread_line, home margin at last dropback) = +0.428 (positive => + means home favoured, as assumed)
+checked: a QB's first game in the data has zero prior dropbacks in every FORM sum (no same-game leakage)

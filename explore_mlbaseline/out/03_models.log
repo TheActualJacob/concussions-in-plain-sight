@@ -1,0 +1,47 @@
+V2(iv) FORM features constant within every QB-game: OK
+eligible dropbacks: 278384 of 299607 (excluded game_ids: 293; 21221 dropbacks); eligible frame post-window dropbacks: 121766
+Leave-one-season-out (15 folds). All metrics are out-of-fold, on eligible dropbacks only.
+
+Reference models
+  R0 constant (training-fold mean)       OOF MSE 2.49955  RMSE 1.5810  R2 -0.00002 | frame post-window R2 -0.00007 | game-level R2 -0.0009 | calib slope -13.708 / -13.613
+  R1 OLS on nflverse ep                  OOF MSE 2.49927  RMSE 1.5809  R2 +0.00009 | frame post-window R2 +0.00003 | game-level R2 +0.0105 | calib slope 0.884 / 0.805
+  R3 OLS QB prior form + opponent        OOF MSE 2.48931  RMSE 1.5778  R2 +0.00407 | frame post-window R2 +0.00387 | game-level R2 +0.0668 | calib slope 0.981 / 0.963
+
+Ridge grid (all features)
+  Ridge alpha=1                          OOF MSE 2.47715  RMSE 1.5739  R2 +0.00894 | frame post-window R2 +0.00886 | game-level R2 +0.1173 | calib slope 0.978 / 0.942
+  Ridge alpha=100                        OOF MSE 2.47714  RMSE 1.5739  R2 +0.00894 | frame post-window R2 +0.00887 | game-level R2 +0.1173 | calib slope 0.980 / 0.944
+  Ridge alpha=10000                      OOF MSE 2.47764  RMSE 1.5741  R2 +0.00874 | frame post-window R2 +0.00872 | game-level R2 +0.1163 | calib slope 1.018 / 0.990
+  [4s]
+
+GBM grid (all features)
+  GBM leaf=7 msl=200 iter=100            OOF MSE 2.47512  RMSE 1.5733  R2 +0.00975 | frame post-window R2 +0.01025 | game-level R2 +0.1030 | calib slope 1.188 / 1.175
+  GBM leaf=7 msl=200 iter=300            OOF MSE 2.47263  RMSE 1.5725  R2 +0.01075 | frame post-window R2 +0.01104 | game-level R2 +0.1068 | calib slope 1.070 / 1.042
+  GBM leaf=7 msl=200 iter=600            OOF MSE 2.47191  RMSE 1.5722  R2 +0.01104 | frame post-window R2 +0.01133 | game-level R2 +0.1037 | calib slope 1.005 / 0.980
+  GBM leaf=7 msl=2000 iter=100           OOF MSE 2.47669  RMSE 1.5737  R2 +0.00913 | frame post-window R2 +0.00923 | game-level R2 +0.1031 | calib slope 1.152 / 1.134
+  GBM leaf=7 msl=2000 iter=300           OOF MSE 2.47333  RMSE 1.5727  R2 +0.01047 | frame post-window R2 +0.01057 | game-level R2 +0.1092 | calib slope 1.055 / 1.034
+  GBM leaf=7 msl=2000 iter=600           OOF MSE 2.47271  RMSE 1.5725  R2 +0.01072 | frame post-window R2 +0.01077 | game-level R2 +0.1053 | calib slope 0.990 / 0.966
+  [167s]
+  GBM leaf=31 msl=200 iter=100           OOF MSE 2.47277  RMSE 1.5725  R2 +0.01069 | frame post-window R2 +0.01125 | game-level R2 +0.1076 | calib slope 1.062 / 1.052
+  GBM leaf=31 msl=200 iter=300           OOF MSE 2.47431  RMSE 1.5730  R2 +0.01008 | frame post-window R2 +0.01042 | game-level R2 +0.0980 | calib slope 0.907 / 0.895
+  GBM leaf=31 msl=200 iter=600           OOF MSE 2.47821  RMSE 1.5742  R2 +0.00852 | frame post-window R2 +0.00866 | game-level R2 +0.0817 | calib slope 0.787 / 0.776
+  GBM leaf=31 msl=2000 iter=100          OOF MSE 2.47417  RMSE 1.5729  R2 +0.01013 | frame post-window R2 +0.01028 | game-level R2 +0.1069 | calib slope 1.033 / 1.022
+  GBM leaf=31 msl=2000 iter=300          OOF MSE 2.47471  RMSE 1.5731  R2 +0.00992 | frame post-window R2 +0.01001 | game-level R2 +0.0958 | calib slope 0.895 / 0.878
+  GBM leaf=31 msl=2000 iter=600          OOF MSE 2.47920  RMSE 1.5745  R2 +0.00812 | frame post-window R2 +0.00839 | game-level R2 +0.0718 | calib slope 0.771 / 0.765
+  [481s]
+
+SELECTION (pooled OOF MSE, eligible dropbacks): Ridge* alpha=100 MSE 2.477142; GBM* leaf=7 msl=200 iter=600 MSE 2.471908
+  -> PRIMARY baseline = gbm_star (GBM* MSE lower than Ridge* by 0.005234, 0.211% of Ridge* MSE)
+
+Reference models using the GBM* settings
+  R2 GBM* settings, CTX only (EP context) OOF MSE 2.48112  RMSE 1.5752  R2 +0.00735 | frame post-window R2 +0.00732 | game-level R2 +0.0760 | calib slope 0.956 / 0.897
+  R6 GBM* settings, GAME+FORM (pre-game) OOF MSE 2.49017  RMSE 1.5780  R2 +0.00373 | frame post-window R2 +0.00343 | game-level R2 +0.0611 | calib slope 0.806 / 0.785
+  R4 Ridge* (all features)               OOF MSE 2.47714  RMSE 1.5739  R2 +0.00894 | frame post-window R2 +0.00887 | game-level R2 +0.1173 | calib slope 0.980 / 0.944
+  R5 GBM* (all features)                 OOF MSE 2.47191  RMSE 1.5722  R2 +0.01104 | frame post-window R2 +0.01133 | game-level R2 +0.1037 | calib slope 1.005 / 0.980
+
+V3 predictive value: primary OOF R2 +0.01104 vs constant -0.00002 -> PASS
+V4 calibration slope (eligible dropbacks) 1.005 -> PASS; eligible frame post-window dropbacks 0.980 -> PASS (band 0.6-1.4)
+V5 mean OOF residual by season (eligible dropbacks): 2009: +0.019, 2010: +0.023, 2011: +0.008, 2012: +0.006, 2013: -0.005, 2014: +0.000, 2015: -0.003, 2016: +0.009, 2017: -0.017, 2018: -0.012, 2019: +0.017, 2020: +0.026, 2021: -0.007, 2022: -0.020, 2023: -0.037
+   max |season mean| = 0.037 -> no flag (threshold 0.05)
+V2 (i)-(iii) asserted inside every fold: PASS
+
+wrote preds.parquet, 03_model_fit.csv, 03_selection.json [554s]

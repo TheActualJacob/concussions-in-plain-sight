@@ -1,0 +1,111 @@
+primary baseline = gbm_star (Ridge* alpha 100.0, GBM* {'max_iter': 600, 'max_leaf_nodes': 7, 'min_samples_leaf': 200}); V3 True, V4 True, V4-frame True, V5 no-flag True
+
+frame 5720 QB-games; expanded frame 7078. Raw window means equal the change-score frame's (1e-12).
+
+===================== (a) pre-registered =====================
+change score (existing)   DIAG-STAY -0.334 (SE 0.1056; CI -0.541 to -0.127; p 0.0016; n 35 vs 5561)
+P model-based post-only   DIAG-STAY -0.252 (SE 0.0545; CI -0.359 to -0.145; p 0.0000; n 35 vs 5561)
+V7 SE ratio P / change score = 0.516
+V6 pre-hit placebo        DIAG-STAY +0.091 (SE 0.0957; CI -0.097 to +0.278; p 0.3438; n 35 vs 5561); MDD(80%) 0.268; |placebo|/|P| = 0.36 -> PASS
+   group means: pre_res DIAG +0.176 STAY +0.086 | post_res DIAG -0.248 STAY +0.004 | raw pre DIAG +0.176 STAY +0.133 | raw post DIAG -0.259 STAY +0.032
+S1 residual change score             -0.343 (SE 0.1058; CI -0.550 to -0.135; p 0.0012; n 35 vs 5561)
+S2 ANCOVA (model residuals)          -0.254 (SE 0.0551; CI -0.362 to -0.146; p 0.0000; n 35 vs 5561); beta(pre) +0.025
+S2b ANCOVA (raw, no model)           -0.295 (SE 0.0515; CI -0.395 to -0.194; p 0.0000; n 35 vs 5561); beta(pre) +0.075
+S3 other all-feature baseline        -0.260 (SE 0.0550; CI -0.368 to -0.152; p 0.0000; n 35 vs 5561)
+S4 pre-game-only baseline            -0.245 (SE 0.0562; CI -0.355 to -0.135; p 0.0000; n 35 vs 5561)
+S5 expanded frame (>=3 post only)    -0.231 (SE 0.0492; CI -0.328 to -0.135; p 0.0000; n 51 vs 6874)
+S6 season-centred residuals          -0.247 (SE 0.0542; CI -0.353 to -0.140; p 0.0000; n 35 vs 5561)
+S7 no model (raw post-only)          -0.291 (SE 0.0507; CI -0.391 to -0.192; p 0.0000; n 35 vs 5561)
+I1-I3 P             Welch p 0.0000 | perm p 0.0000 | QB-cluster SE 0.0595 (p 0.0000; 226 QBs) | QB-cluster bootstrap SE 0.0583, 95% CI -0.362 to -0.133 | largest p 0.0000
+I1-I3 change score  Welch p 0.0016 | perm p 0.0030 | QB-cluster SE 0.1052 (p 0.0015; 226 QBs) | QB-cluster bootstrap SE 0.1075, 95% CI -0.552 to -0.121 | largest p 0.0030
+P DIAG-LOWER              -0.184 (SE 0.0676; CI -0.317 to -0.052; p 0.0064; n 35 vs 124)   [change score: -0.268, p 0.027]
+P era 2009-2012 DIAG-STAY   -0.314 (SE 0.2113; CI -0.728 to +0.100; p 0.1371; n 5 vs 1422)   [change score: -0.258, p 0.263]
+P era 2009-2012 DIAG-LOWER  -0.334 (SE 0.2173; CI -0.760 to +0.092; p 0.1246; n 5 vs 46)   [change score: -0.173, p 0.476]
+P era 2013-2023 DIAG-STAY   -0.239 (SE 0.0550; CI -0.347 to -0.131; p 0.0000; n 30 vs 4139)   [change score: -0.341, p 0.004]
+P era 2013-2023 DIAG-LOWER  -0.116 (SE 0.0778; CI -0.268 to +0.037; p 0.1371; n 30 vs 78)   [change score: -0.278, p 0.055]
+LOO change score full -0.334; range -0.366 (without 2019_04_NE_BUF) to -0.292 (without 2022_16_GB_MIA); largest p 0.0036; max |shift| 0.042
+LOO P            full -0.252; range -0.271 (without 2013_03_OAK_DEN) to -0.233 (without 2010_14_GB_DET); largest p 0.0000; max |shift| 0.019
+LOO S1           full -0.343; range -0.373 (without 2019_04_NE_BUF) to -0.299 (without 2022_16_GB_MIA); largest p 0.0028; max |shift| 0.044
+LOO S2           full -0.254; range -0.274 (without 2013_03_OAK_DEN) to -0.235 (without 2010_14_GB_DET); largest p 0.0000; max |shift| 0.019
+
+===================== (b+fixes) main =====================
+change score (existing)   DIAG-STAY -0.257 (SE 0.1140; CI -0.480 to -0.034; p 0.0241; n 43 vs 5553)
+P model-based post-only   DIAG-STAY -0.241 (SE 0.0564; CI -0.352 to -0.131; p 0.0000; n 43 vs 5553)
+V7 SE ratio P / change score = 0.495
+V6 pre-hit placebo        DIAG-STAY +0.021 (SE 0.0998; CI -0.175 to +0.216; p 0.8339; n 43 vs 5553); MDD(80%) 0.279; |placebo|/|P| = 0.09 -> PASS  [pass/fail set]
+   group means: pre_res DIAG +0.107 STAY +0.086 | post_res DIAG -0.237 STAY +0.004 | raw pre DIAG +0.105 STAY +0.134 | raw post DIAG -0.253 STAY +0.033
+S1 residual change score             -0.262 (SE 0.1130; CI -0.484 to -0.041; p 0.0203; n 43 vs 5553)
+S2 ANCOVA (model residuals)          -0.242 (SE 0.0570; CI -0.354 to -0.130; p 0.0000; n 43 vs 5553); beta(pre) +0.025
+S2b ANCOVA (raw, no model)           -0.283 (SE 0.0596; CI -0.400 to -0.167; p 0.0000; n 43 vs 5553); beta(pre) +0.074
+S3 other all-feature baseline        -0.249 (SE 0.0567; CI -0.360 to -0.138; p 0.0000; n 43 vs 5553)
+S4 pre-game-only baseline            -0.238 (SE 0.0577; CI -0.351 to -0.125; p 0.0000; n 43 vs 5553)
+S5 expanded frame (>=3 post only)    -0.234 (SE 0.0480; CI -0.328 to -0.140; p 0.0000; n 62 vs 6863)
+S6 season-centred residuals          -0.238 (SE 0.0563; CI -0.348 to -0.128; p 0.0000; n 43 vs 5553)
+S7 no model (raw post-only)          -0.285 (SE 0.0592; CI -0.401 to -0.169; p 0.0000; n 43 vs 5553)
+I1-I3 P             Welch p 0.0000 | perm p 0.0000 | QB-cluster SE 0.0593 (p 0.0000; 226 QBs) | QB-cluster bootstrap SE 0.0591, 95% CI -0.351 to -0.122 | largest p 0.0000
+I1-I3 change score  Welch p 0.0241 | perm p 0.0301 | QB-cluster SE 0.1013 (p 0.0112; 226 QBs) | QB-cluster bootstrap SE 0.1024, 95% CI -0.456 to -0.055 | largest p 0.0301
+P DIAG-LOWER              -0.173 (SE 0.0691; CI -0.309 to -0.038; p 0.0122; n 43 vs 124)   [change score: -0.191, p 0.138]
+P era 2009-2012 DIAG-STAY   -0.274 (SE 0.1654; CI -0.598 to +0.050; p 0.0980; n 11 vs 1416)   [change score: -0.040, p 0.892]
+P era 2009-2012 DIAG-LOWER  -0.292 (SE 0.1731; CI -0.632 to +0.047; p 0.0911; n 11 vs 46)   [change score: +0.044, p 0.885]
+P era 2013-2023 DIAG-STAY   -0.230 (SE 0.0524; CI -0.333 to -0.127; p 0.0000; n 32 vs 4137)   [change score: -0.332, p 0.004]
+P era 2013-2023 DIAG-LOWER  -0.107 (SE 0.0760; CI -0.256 to +0.042; p 0.1595; n 32 vs 78)   [change score: -0.268, p 0.058]
+LOO change score full -0.257; range -0.322 (without 2012_12_PIT_CLE) to -0.221 (without 2022_16_GB_MIA); largest p 0.0459; max |shift| 0.065; without 2012_12_PIT_CLE: -0.322 (shift -0.065)
+LOO P            full -0.241; range -0.268 (without 2009_11_ARI_STL) to -0.225 (without 2010_14_GB_DET); largest p 0.0000; max |shift| 0.027; without 2012_12_PIT_CLE: -0.248 (shift -0.007)
+LOO S1           full -0.262; range -0.327 (without 2012_12_PIT_CLE) to -0.225 (without 2022_16_GB_MIA); largest p 0.0395; max |shift| 0.064; without 2012_12_PIT_CLE: -0.327 (shift -0.064)
+LOO S2           full -0.242; range -0.269 (without 2009_11_ARI_STL) to -0.226 (without 2010_13_STL_ARI); largest p 0.0001; max |shift| 0.027; without 2012_12_PIT_CLE: -0.250 (shift -0.008)
+
+===================== (m) = (b+fixes)+split =====================
+change score (existing)   DIAG-STAY -0.160 (SE 0.1471; CI -0.449 to +0.128; p 0.2761; n 44 vs 5552)
+P model-based post-only   DIAG-STAY -0.214 (SE 0.0613; CI -0.334 to -0.094; p 0.0005; n 44 vs 5552)
+V7 SE ratio P / change score = 0.417
+V6 pre-hit placebo        DIAG-STAY -0.049 (SE 0.1198; CI -0.284 to +0.186; p 0.6809; n 44 vs 5552); MDD(80%) 0.335; |placebo|/|P| = 0.23 -> PASS
+   group means: pre_res DIAG +0.037 STAY +0.087 | post_res DIAG -0.210 STAY +0.004 | raw pre DIAG +0.036 STAY +0.134 | raw post DIAG -0.226 STAY +0.033
+S1 residual change score             -0.165 (SE 0.1467; CI -0.452 to +0.123; p 0.2611; n 44 vs 5552)
+S2 ANCOVA (model residuals)          -0.213 (SE 0.0628; CI -0.336 to -0.090; p 0.0007; n 44 vs 5552); beta(pre) +0.024
+S2b ANCOVA (raw, no model)           -0.251 (SE 0.0667; CI -0.382 to -0.120; p 0.0002; n 44 vs 5552); beta(pre) +0.074
+S3 other all-feature baseline        -0.222 (SE 0.0616; CI -0.343 to -0.101; p 0.0003; n 44 vs 5552)
+S4 pre-game-only baseline            -0.212 (SE 0.0622; CI -0.334 to -0.090; p 0.0006; n 44 vs 5552)
+S5 expanded frame (>=3 post only)    -0.215 (SE 0.0508; CI -0.314 to -0.115; p 0.0000; n 63 vs 6862)
+S6 season-centred residuals          -0.210 (SE 0.0616; CI -0.331 to -0.089; p 0.0007; n 44 vs 5552)
+S7 no model (raw post-only)          -0.258 (SE 0.0639; CI -0.383 to -0.133; p 0.0001; n 44 vs 5552)
+I1-I3 P             Welch p 0.0005 | perm p 0.0005 | QB-cluster SE 0.0665 (p 0.0013; 226 QBs) | QB-cluster bootstrap SE 0.0661, 95% CI -0.337 to -0.075 | largest p 0.0013
+I1-I3 change score  Welch p 0.2761 | perm p 0.2850 | QB-cluster SE 0.1456 (p 0.2712; 226 QBs) | QB-cluster bootstrap SE 0.1457, 95% CI -0.427 to +0.137 | largest p 0.2850
+P DIAG-LOWER              -0.146 (SE 0.0732; CI -0.290 to -0.003; p 0.0457; n 44 vs 124)   [change score: -0.095, p 0.551]
+P era 2009-2012 DIAG-STAY   -0.274 (SE 0.1654; CI -0.598 to +0.050; p 0.0980; n 11 vs 1416)   [change score: -0.040, p 0.892]
+P era 2009-2012 DIAG-LOWER  -0.292 (SE 0.1731; CI -0.632 to +0.047; p 0.0911; n 11 vs 46)   [change score: +0.044, p 0.885]
+P era 2013-2023 DIAG-STAY   -0.194 (SE 0.0622; CI -0.316 to -0.072; p 0.0018; n 33 vs 4136)   [change score: -0.200, p 0.243]
+P era 2013-2023 DIAG-LOWER  -0.071 (SE 0.0830; CI -0.234 to +0.092; p 0.3918; n 33 vs 78)   [change score: -0.137, p 0.471]
+LOO change score full -0.160; range -0.256 (without 2023_13_DET_NO) to -0.123 (without 2022_16_GB_MIA); largest p 0.3991; max |shift| 0.096; without 2023_13_DET_NO: -0.256 (shift -0.096); without 2012_12_PIT_CLE: -0.222 (shift -0.061)
+LOO P            full -0.214; range -0.241 (without 2023_13_DET_NO) to -0.198 (without 2010_14_GB_DET); largest p 0.0011; max |shift| 0.027; without 2023_13_DET_NO: -0.241 (shift -0.027); without 2012_12_PIT_CLE: -0.220 (shift -0.006)
+LOO S1           full -0.165; range -0.261 (without 2023_13_DET_NO) to -0.126 (without 2022_16_GB_MIA); largest p 0.3841; max |shift| 0.097; without 2023_13_DET_NO: -0.261 (shift -0.097); without 2012_12_PIT_CLE: -0.225 (shift -0.061)
+LOO S2           full -0.213; range -0.242 (without 2023_13_DET_NO) to -0.197 (without 2010_13_STL_ARI); largest p 0.0015; max |shift| 0.029; without 2023_13_DET_NO: -0.242 (shift -0.029); without 2012_12_PIT_CLE: -0.220 (shift -0.007)
+
+===================== (d-fix) broader screen =====================
+change score (existing)   DIAG-STAY -0.162 (SE 0.1414; CI -0.439 to +0.115; p 0.2511; n 46 vs 5550)
+P model-based post-only   DIAG-STAY -0.217 (SE 0.0588; CI -0.333 to -0.102; p 0.0002; n 46 vs 5550)
+V7 SE ratio P / change score = 0.416
+V6 pre-hit placebo        DIAG-STAY -0.049 (SE 0.1157; CI -0.276 to +0.178; p 0.6741; n 46 vs 5550); MDD(80%) 0.324; |placebo|/|P| = 0.22 -> PASS
+   group means: pre_res DIAG +0.038 STAY +0.087 | post_res DIAG -0.213 STAY +0.004 | raw pre DIAG +0.029 STAY +0.134 | raw post DIAG -0.234 STAY +0.033
+S1 residual change score             -0.169 (SE 0.1410; CI -0.445 to +0.108; p 0.2314; n 46 vs 5550)
+S2 ANCOVA (model residuals)          -0.216 (SE 0.0602; CI -0.334 to -0.098; p 0.0003; n 46 vs 5550); beta(pre) +0.024
+S2b ANCOVA (raw, no model)           -0.259 (SE 0.0640; CI -0.385 to -0.134; p 0.0001; n 46 vs 5550); beta(pre) +0.074
+S3 other all-feature baseline        -0.225 (SE 0.0590; CI -0.341 to -0.109; p 0.0001; n 46 vs 5550)
+S4 pre-game-only baseline            -0.212 (SE 0.0595; CI -0.329 to -0.096; p 0.0004; n 46 vs 5550)
+S5 expanded frame (>=3 post only)    -0.222 (SE 0.0478; CI -0.315 to -0.128; p 0.0000; n 68 vs 6857)
+S6 season-centred residuals          -0.214 (SE 0.0591; CI -0.329 to -0.098; p 0.0003; n 46 vs 5550)
+S7 no model (raw post-only)          -0.267 (SE 0.0615; CI -0.388 to -0.147; p 0.0000; n 46 vs 5550)
+I1-I3 P             Welch p 0.0002 | perm p 0.0002 | QB-cluster SE 0.0637 (p 0.0006; 226 QBs) | QB-cluster bootstrap SE 0.0633, 95% CI -0.336 to -0.086 | largest p 0.0006
+I1-I3 change score  Welch p 0.2511 | perm p 0.2594 | QB-cluster SE 0.1389 (p 0.2426; 226 QBs) | QB-cluster bootstrap SE 0.1392, 95% CI -0.418 to +0.119 | largest p 0.2594
+P DIAG-LOWER              -0.149 (SE 0.0711; CI -0.289 to -0.010; p 0.0356; n 46 vs 124)   [change score: -0.097, p 0.529]
+P era 2009-2012 DIAG-STAY   -0.284 (SE 0.1514; CI -0.581 to +0.012; p 0.0603; n 12 vs 1415)   [change score: -0.017, p 0.949]
+P era 2009-2012 DIAG-LOWER  -0.303 (SE 0.1598; CI -0.616 to +0.010; p 0.0580; n 12 vs 46)   [change score: +0.066, p 0.814]
+P era 2013-2023 DIAG-STAY   -0.194 (SE 0.0603; CI -0.312 to -0.076; p 0.0013; n 34 vs 4135)   [change score: -0.214, p 0.200]
+P era 2013-2023 DIAG-LOWER  -0.071 (SE 0.0817; CI -0.231 to +0.089; p 0.3859; n 34 vs 78)   [change score: -0.151, p 0.418]
+LOO change score full -0.162; range -0.254 (without 2023_13_DET_NO) to -0.127 (without 2022_16_GB_MIA); largest p 0.3656; max |shift| 0.092; without 2023_13_DET_NO: -0.254 (shift -0.092); without 2012_12_PIT_CLE: -0.221 (shift -0.059)
+LOO P            full -0.217; range -0.243 (without 2023_13_DET_NO) to -0.202 (without 2010_14_GB_DET); largest p 0.0005; max |shift| 0.026; without 2023_13_DET_NO: -0.243 (shift -0.026); without 2012_12_PIT_CLE: -0.223 (shift -0.006)
+LOO S1           full -0.169; range -0.261 (without 2023_13_DET_NO) to -0.132 (without 2022_16_GB_MIA); largest p 0.3437; max |shift| 0.092; without 2023_13_DET_NO: -0.261 (shift -0.092); without 2012_12_PIT_CLE: -0.227 (shift -0.058)
+LOO S2           full -0.216; range -0.244 (without 2023_13_DET_NO) to -0.201 (without 2010_13_STL_ARI); largest p 0.0007; max |shift| 0.028; without 2023_13_DET_NO: -0.244 (shift -0.028); without 2012_12_PIT_CLE: -0.223 (shift -0.007)
+
+STAY games under (b+fixes): corr(pre_res, post_res) = +0.032; mean pre_res +0.086 (pre-window holds no sacks by construction), mean post_res +0.004; SD of post_res 0.417 vs SD of delta 0.668
+
+wrote 04_main.csv, 04_secondary.csv, 04_placebo.csv, 04_inference.csv, 04_loo.csv, 04_lower_era.csv, 04_diag_games.csv

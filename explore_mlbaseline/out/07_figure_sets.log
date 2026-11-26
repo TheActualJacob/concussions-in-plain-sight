@@ -1,0 +1,6 @@
+a        labelled  80 | in frame 35 vs 5561 | P -0.2520 (95% CI -0.3589 to -0.1452; p 0.000004)
+b        labelled  94 | in frame 41 vs 5555 | P -0.2479 (95% CI -0.3629 to -0.1329; p 0.000024)
+b_fixes  labelled  95 | in frame 43 vs 5553 | P -0.2413 (95% CI -0.3518 to -0.1308; p 0.000019)
+m        labelled  96 | in frame 44 vs 5552 | P -0.2141 (95% CI -0.3344 to -0.0939; p 0.000482)
+d_fix    labelled 103 | in frame 46 vs 5550 | P -0.2174 (95% CI -0.3326 to -0.1021; p 0.000218)
+reproduces 04_main.csv for a, b_fixes, m, d_fix: OK

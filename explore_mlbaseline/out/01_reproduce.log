@@ -1,0 +1,13 @@
+S3 frame: 5720 QB-games (asserted 5,720). Expanded frame (>=3 post only): 7078
+a        change score DIAG-STAY -0.334 (SE 0.1056; CI -0.541 to -0.127; p 0.0016; n 35 vs 5561) | DIAG-LOWER -0.268 (p 0.027; n LOWER 124)
+b_fixes  change score DIAG-STAY -0.257 (SE 0.1140; CI -0.480 to -0.034; p 0.0241; n 43 vs 5553) | DIAG-LOWER -0.191 (p 0.138; n LOWER 124)
+m        change score DIAG-STAY -0.160 (SE 0.1471; CI -0.449 to +0.128; p 0.2761; n 44 vs 5552) | DIAG-LOWER -0.095 (p 0.551; n LOWER 124)
+d        change score DIAG-STAY -0.162 (SE 0.1414; CI -0.439 to +0.115; p 0.2511; n 46 vs 5550) | DIAG-LOWER -0.097 (p 0.529; n LOWER 124)
+d_fix    change score DIAG-STAY -0.162 (SE 0.1414; CI -0.439 to +0.115; p 0.2511; n 46 vs 5550) | DIAG-LOWER -0.097 (p 0.529; n LOWER 124)
+
+REPRODUCTION CHECK PASSED: frame 5,720; (b+fixes) -0.257, n 43 vs 5553; R0, era, DIAG-LOWER and leave-one-out min/max for (a), (b+fixes), (m), (d), (d-fix) equal r2_s3_robustness.csv to 1e-9.
+
+training exclusion: 111 diagnosed keys (union of ['a', 'b_fixes', 'd', 'd_fix', 'd_split', 'e', 'e_fix', 'm'] and ['a', 'b', 'b_fixes', 'c', 'c_fixes', 'head_all', 'head_all_fixes']), 253 LOWER keys (57 LOWER keys have no QB-game); 293 game_ids excluded
+sizes of the label sets: {'a': 80, 'b_fixes': 95, 'd': 102, 'd_fix': 103, 'd_split': 102, 'e': 108, 'e_fix': 110, 'm': 96}
+wrote dropbacks.parquet (299607 rows, seasons 2009-2023) and frame.parquet (7543 QB-games with a violent dropback)
+qb_epa missing on 2 dropbacks
