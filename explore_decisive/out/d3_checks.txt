@@ -1,0 +1,23 @@
+non-QB primary W5 cell rates (independent):
+           mean             size       
+per        post       pre   post    pre
+g                                      
+conc   0.017094  0.022013    234    318
+other  0.006864  0.009820   4516   5601
+uninj  0.002689  0.003998  48345  58778
+at-risk player-games: {'conc': 54, 'other': 984, 'uninj': 10255}
+  conc_vs_uninj: independent DiD -0.00360947  engine -0.00360947  match True
+  conc_vs_other: independent DiD -0.00196337  engine -0.00196337  match True
+
+QB primary W5 (starters) cell rates (independent):
+               mean            size      
+per            post       pre  post   pre
+diagnosed                                
+0          0.002335  0.001766  5996  7360
+1          0.000000  0.093023    33    43
+  diag_vs_undiag_starters: independent DiD -0.09359184  engine -0.09359184  match True
+  at-risk QB-games: {0: 2134, 1: 14}
+
+forward-crossing causes 2016-2023: {'other': 1516, 'score': 403, 'turnover': 210, 'none': 40, 'score_seq': 22}
+forward-crossing causes 2009-2023: {'other': 2711, 'score': 814, 'turnover': 418, 'none': 67, 'score_seq': 50}
+primary event quarter (2016-2023): {1: 52, 2: 238, 3: 172, 4: 172, 5: 1}

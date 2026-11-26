@@ -1,0 +1,98 @@
+m1_build — PLAN.md 2026-11-02T18:08:18Z. Non-QB 2016-2023, QB 2009-2023.
+
+pg_dev (POOLED v2 cache) player-games 2016-2023: 200,004; eligible 163,751; evaluation-only removed (eligible otherwise): 5
+player-play rows with a note flag (non-QB and QB rows): 6,936
+  note rows without a team_plays row: 0
+noted player-games (first note) all positions: 6,763; matched to pg_dev on team: 6,762
+  of which eligible non-QB player-games (in_part, side O/D, not dq, grp in SKILL/OL/FRONT/DB): 6,383 (dropped 379: QBs, ST-only, EXCL positions, dq)
+  group check (UNCLASSIFIED must be 0): {'MINOR': 3996, 'OTHER': 1897, 'CONC': 376, 'HEADOTHER': 114}
+  note text parsed for status/head wording: 6373/6383
+
+QB-games (explore_allplays nfl_g, 2009-2023): 10,112; missing name 250, missing jersey 260
+QB 'was injured' matches (row x QB): 384; by name 384, by jersey only 0
+  current-QB check passed: 374/384 (failures dropped)
+  noted QB-games: 366; own DQ/ejection excluded: 0
+  label check: frozen diag 36, injury_episodes HEAD key 37, HEAD key but diag=0: 1, diag=1 but no HEAD key: 0
+  QB-games excluded as HEAD_NOTFROZEN: 1
+  noted concussed QBs 2016-2023 whose next-week listing is evaluation-only (frozen label kept): 0/23
+
+player-games noted as both non-QB and QB: 0 (QB version kept)
+wp: filled from an earlier play 0; still missing (dropped from band analyses) 0
+
+=== noted player-games (first note), all ===
+band                 CLOSE  DECIDED   MID   All
+pos_class grp4                                 
+NONQB     CONC         155      128    93   376
+          HEADOTHER     39       37    38   114
+          MINOR       1500     1495  1001  3996
+          OTHER        800      612   485  1897
+QB        CONC          11       12    13    36
+          HEADOTHER     11        6     0    17
+          MINOR         68       69    42   179
+          OTHER         56       51    26   133
+All                   2640     2410  1698  6748
+
+ineligible (fewer than k+1 side plays after the note): k=1: 121  k=2: 210
+
+=== ELIGIBLE (k=1) noted player-games by group x band ===
+band       CLOSE  DECIDED   MID   All
+grp4                                 
+CONC         165      136   105   406
+HEADOTHER     50       42    38   130
+MINOR       1550     1515  1032  4097
+OTHER        848      641   505  1994
+All         2613     2334  1680  6627
+
+by pos_class x group x band:
+band                 CLOSE  DECIDED  MID
+pos_class grp4                          
+NONQB     CONC         154      124   93
+          HEADOTHER     39       36   38
+          MINOR       1484     1456  991
+          OTHER        793      593  479
+QB        CONC          11       12   12
+          HEADOTHER     11        6    0
+          MINOR         66       59   41
+          OTHER         55       48   26
+
+by era x group (eligible k=1, all bands):
+grp4     CONC  HEADOTHER  MINOR  OTHER   All
+era                                         
+2009-10     4          3     26     16    49
+2011-12     4          4     13     16    37
+2013-15     5          1     35     26    67
+2016-21   285         87   2921   1384  4677
+2022-23   108         35   1102    552  1797
+All       406        130   4097   1994  6627
+
+by position group x group:
+grp4   CONC  HEADOTHER  MINOR  OTHER   All
+posg                                      
+DB      146         36   1200    455  1837
+FRONT    56         46   1291    606  1999
+OL       40         14    606    414  1074
+QB       35         17    166    129   347
+SKILL   129         17    834    390  1370
+All     406        130   4097   1994  6627
+
+notes per player-game > 1: 171
+
+head wording (eligible k=1) by group: {'CONC': {'sum': 19, 'size': 406}, 'HEADOTHER': {'sum': 1, 'size': 130}, 'MINOR': {'sum': 25, 'size': 4097}, 'OTHER': {'sum': 6, 'size': 1994}}
+note status by group:
+status     Doubtful  Out  Probable  Questionable  none  unparsed
+grp4                                                            
+CONC              7   98        14            62   225         0
+HEADOTHER         1   17         5            33    74         0
+MINOR            50  207       353           752  2726         9
+OTHER            34  145       137           532  1146         0
+
+=== POWER GATE (PLAN §6) ===
+GATE [POOLED k=1]: CONCUSSED CLOSE 165, DECIDED 136 -> smaller 136 -> PASS
+GATE [NON-QB k=1]: CONCUSSED CLOSE 154, DECIDED 124 -> smaller 124 -> PASS
+GATE [QB k=1]: CONCUSSED CLOSE 11, DECIDED 12 -> smaller 11 -> FAIL (uninformative)
+GATE [POOLED S1 k=2]: CONCUSSED CLOSE 165, DECIDED 132 -> smaller 132 -> PASS
+GATE [POOLED S2 no late/OT]: CONCUSSED CLOSE 158, DECIDED 114 -> smaller 114 -> PASS
+GATE [POOLED S3 head wording]: CONCUSSED CLOSE 9, DECIDED 3 -> smaller 3 -> FAIL (uninformative)
+GATE [NON-QB S1 k=2]: CONCUSSED CLOSE 154, DECIDED 122 -> smaller 122 -> PASS
+GATE [NON-QB S2 no late/OT]: CONCUSSED CLOSE 147, DECIDED 104 -> smaller 104 -> PASS
+GATE [NON-QB S3 head wording]: CONCUSSED CLOSE 8, DECIDED 2 -> smaller 2 -> FAIL (uninformative)

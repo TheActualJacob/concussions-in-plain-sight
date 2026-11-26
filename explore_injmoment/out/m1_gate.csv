@@ -1,0 +1,10 @@
+sample,conc_close,conc_decided,gate
+POOLED k=1,165,136,True
+NON-QB k=1,154,124,True
+QB k=1,11,12,False
+POOLED S1 k=2,165,132,True
+POOLED S2 no late/OT,158,114,True
+POOLED S3 head wording,9,3,False
+NON-QB S1 k=2,154,122,True
+NON-QB S2 no late/OT,147,104,True
+NON-QB S3 head wording,8,2,False

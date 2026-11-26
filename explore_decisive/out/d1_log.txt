@@ -1,0 +1,22 @@
+sequence rows 697,394; unmatched to pbp flags 0
+missing t 5; missing wp 1
+games 4,060; ever DECIDED 0.983
+forward-crossing cause:
+fw_cause
+other        2711
+score         814
+turnover      418
+none           67
+score_seq      50
+reverse-crossing cause:
+rv_cause
+other        2515
+none         1020
+score         276
+turnover      157
+score_seq      92
+close-keeping score found in 3528 games
+fw event elapsed minutes: n 3993, quartiles [14.1 21.  30.4 45.6 56. ]
+rv event elapsed minutes: n 3040, quartiles [15.3 22.5 31.7 45.  54.6]
+cs event elapsed minutes: n 3528, quartiles [ 5.4 11.7 23.8 36.9 48.4]
+done 1s

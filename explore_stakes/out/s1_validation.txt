@@ -1,0 +1,36 @@
+games: 4060 (REG 3887, POST 173), seasons 2009-2023; spread_line missing 0
+REG games per team-season: {16: 386, 17: 94}
+last REG week by season: {2009: 17, 2010: 17, 2011: 17, 2012: 17, 2013: 17, 2014: 17, 2015: 17, 2016: 17, 2017: 17, 2018: 17, 2019: 17, 2020: 17, 2021: 18, 2022: 18, 2023: 18}
+
+=== Measure 1 validation (REG weeks >= 10) ===
+m1 high: team-games 2352, share in team-seasons that made the postseason 0.617 (1451); distinct team-seasons 372
+m1 low : team-games 623, share in team-seasons that made the postseason 0.000 (0); distinct team-seasons 171
+m1 excluded (middle): 809 team-games, made_post share 0.036
+credibility: (i) out-of-contention in postseason < 5%: True; (ii) contending in postseason >= 50%: True
+m1 by season (high / low team-games): {2009: '151/52', 2010: '157/48', 2011: '148/49', 2012: '130/47', 2013: '157/45', 2014: '161/44', 2015: '154/42', 2016: '144/36', 2017: '159/44', 2018: '139/35', 2019: '128/54', 2020: '157/40', 2021: '200/31', 2022: '172/26', 2023: '195/30'}
+
+=== Clinch / elimination flags vs actual postseason (all REG team-games) ===
+team-games flagged clinched: 156; of teams that missed the postseason: 0
+team-games flagged eliminated: 523; of teams that reached the postseason: 0
+flags credible (zero violations): True
+eliminated-at-final-week vs actual: of non-postseason team-seasons, share flagged eliminated before their final REG game: 0.729; of postseason team-seasons, share flagged clinched before their final REG game: 0.431
+
+=== Final REG week (measure 4) ===
+final-week team-games: 480; clinched 81 (0.169), eliminated 213 (0.444), unsettled 186 (0.388)
+final-week games: 240; with >= 1 team settled: 0.833; both settled 0.392
+2022 final week clinched: BUF CIN DAL KC MIN PHI SF
+2022 final week eliminated: ARI ATL CAR CHI DEN HOU IND LA LV
+2022 final week unsettled: BAL CLE DET GB JAX LAC MIA NE NO NYG NYJ PIT SEA TB TEN WAS
+2022 postseason teams: BAL BUF CIN DAL JAX KC LAC MIA MIN NYG PHI SEA SF TB
+2023 final week clinched: BAL DAL DET KC PHI SF
+2023 final week eliminated: ARI CAR LAC LV NE NYG NYJ TEN WAS
+2023 final week unsettled: ATL BUF CHI CIN CLE DEN GB HOU IND JAX LA MIA MIN NO PIT SEA TB
+2023 postseason teams: BAL BUF CLE DAL DET GB HOU KC LA MIA PHI PIT SF TB
+
+=== Measure 2 / 3 ===
+POST team-games 346, of which not season-final 158
+m3: high (|spread| <= 3) 2954, low (>= 10) 1080, missing spread 0
+m3 vs m1 overlap (REG wk>=10): share high-m3 among m1 high 0.355, among m1 low 0.260
+season-final team-games: 480 (REG 292, POST 188)
+
+saved out/team_games.parquet (8120 team-games); measure-1 credible: True; flags credible: True

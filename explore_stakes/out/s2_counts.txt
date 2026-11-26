@@ -1,0 +1,16 @@
+POOLED v2 player-games 200,004; concussed regulars 326, uninjured 40971, other-injury 4112
+season-final games: concussed regulars 0 (of 326); uninjured 2684; other-injury 0
+  (for scale: share of uninjured-regular player-games that are season-final 0.066)
+
+=== Counts per stakes cell (concussed / uninjured / other-injury regular player-games), season-final excluded ===
+m1   Playoff contention (wk>=10): contending vs out     high:   89 /  12059 /  1194 | low:   23 /   1907 /   216 | informative (>=40): False
+m2   Postseason vs regular season (all weeks)           high:    5 /    917 /    82 | low:  321 /  37370 /  4030 | informative (>=40): False
+m2s  Postseason vs regular season wk>=10                high:    5 /    917 /    82 | low:  153 /  17895 /  1802 | informative (>=40): False
+m3   Expected closeness |spread|<=3 vs >=10             high:  136 /  14401 /  1605 | low:   32 /   4972 /   513 | informative (>=40): False
+m4   Final REG week: own team unsettled vs settled      high:    1 /    526 /    52 | low:    1 /    432 /    17 | informative (>=40): False
+m4b  Final REG week: neither settled vs both settled    high:    1 /    214 /    22 | low:    1 /    275 /     9 | informative (>=40): False
+
+QB-games 2009-2023: 9866; diagnosed 80; diagnosed in season-final games 0
+QB diagnosed counts per cell (season-final excluded): {'m1': {'high': 22, 'low': 11}, 'm2': {'high': 1, 'low': 79}, 'm2s': {'high': 1, 'low': 40}, 'm3': {'high': 35, 'low': 15}, 'm4': {'high': 1, 'low': 0}, 'm4b': {'high': 1, 'low': 0}}
+
+stage 'counts' done; no outcome computed.

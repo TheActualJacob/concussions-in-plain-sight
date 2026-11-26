@@ -1,0 +1,63 @@
+=== NON-QB (v2 POOLED frames, regular starters, 2016-2023) ===
+regular player-games: concussed 326, uninjured 40971, other-injury 4112
+frame rows (3 groups) 2,854,074; missing t 0; (0s)
+side sequences 8,764; pid monotone in pos: 1.0000
+frame rows whose side sequence team != pg.team: 1974 rows, 30 player-games (sequence taken from the play, as a2_frames.py)
+frame pos <-> paths pos: consistent
+rebuilt side sequence == cached paths: OK
+
+[POWER] games with a primary (score/turnover) decisive event: 635 of 2191
+[POWER] concussed regular player-games in a game with a primary event: 90; on field in the 5-min pre-window (at risk): 54  (threshold ~60)
+  [nonqb | primary_W5 | conc_vs_uninj] events 635, at-risk pg1 54 / pg0 10391, est -0.0036 [-0.0256, +0.0184] p 0.748; null mean +0.0007 -> trend-corr -0.0043 perm p 0.750; bin +0.0021 (p 0.876); rd -0.0424 (p 0.118) [48s]
+  [nonqb | primary_W5 | conc_vs_other] events 635, at-risk pg1 54 / pg0 996, est -0.0020 [-0.0244, +0.0204] p 0.864; null mean +0.0005 -> trend-corr -0.0024 perm p 0.852; bin +0.0020 (p 0.885); rd -0.0438 (p 0.110) [48s]
+  [nonqb | primary_W5 | uninj_vs_other] events 635, at-risk pg1 10391 / pg0 996, est +0.0016 [-0.0020, +0.0053] p 0.375; null mean -0.0002 -> trend-corr +0.0019 perm p 0.325; bin +0.0020 (p 0.294); rd -0.0015 (p 0.694) [48s]
+  [nonqb | W3 | conc_vs_uninj] events 635, at-risk pg1 48 / pg0 8723, est -0.0178 [-0.0524, +0.0168] p 0.312; null mean +0.0013 -> trend-corr -0.0192 perm p 0.314; bin -0.0096 (p 0.672); rd -0.0456 (p 0.227) [46s]
+  [nonqb | W3 | conc_vs_other] events 635, at-risk pg1 48 / pg0 834, est -0.0178 [-0.0531, +0.0175] p 0.323; null mean +0.0010 -> trend-corr -0.0188 perm p 0.321; bin -0.0117 (p 0.610); rd -0.0479 (p 0.210) [46s]
+  [nonqb | W3 | uninj_vs_other] events 635, at-risk pg1 8723 / pg0 834, est +0.0000 [-0.0051, +0.0052] p 0.985; null mean -0.0004 -> trend-corr +0.0004 perm p 0.863; bin +0.0008 (p 0.771); rd -0.0023 (p 0.669) [46s]
+  [nonqb | W8 | conc_vs_uninj] events 635, at-risk pg1 59 / pg0 11484, est +0.0076 [-0.0115, +0.0266] p 0.438; null mean +0.0024 -> trend-corr +0.0052 perm p 0.623; bin +0.0087 (p 0.426); rd -0.0223 (p 0.281) [52s]
+  [nonqb | W8 | conc_vs_other] events 635, at-risk pg1 59 / pg0 1122, est +0.0079 [-0.0113, +0.0271] p 0.419; null mean +0.0020 -> trend-corr +0.0059 perm p 0.583; bin +0.0086 (p 0.433); rd -0.0210 (p 0.316) [52s]
+  [nonqb | W8 | uninj_vs_other] events 635, at-risk pg1 11484 / pg0 1122, est +0.0003 [-0.0023, +0.0030] p 0.803; null mean -0.0003 -> trend-corr +0.0007 perm p 0.638; bin +0.0008 (p 0.595); rd +0.0013 (p 0.652) [52s]
+  [nonqb | k6 | conc_vs_uninj] events 635, at-risk pg1 60 / pg0 11591, est -0.0129 [-0.0361, +0.0102] p 0.274; null mean -0.0029 -> trend-corr -0.0100 perm p 0.428; bin -0.0125 (p 0.323); rd -0.0048 (p 0.827) [59s]
+  [nonqb | k6 | conc_vs_other] events 635, at-risk pg1 60 / pg0 1121, est -0.0121 [-0.0357, +0.0115] p 0.315; null mean -0.0022 -> trend-corr -0.0099 perm p 0.449; bin -0.0127 (p 0.325); rd -0.0042 (p 0.851) [59s]
+  [nonqb | k6 | uninj_vs_other] events 635, at-risk pg1 11591 / pg0 1121, est +0.0008 [-0.0026, +0.0043] p 0.636; null mean +0.0007 -> trend-corr +0.0001 perm p 0.934; bin +0.0016 (p 0.371); rd +0.0006 (p 0.835) [59s]
+  [nonqb | allcross_W5 | conc_vs_uninj] events 2151, at-risk pg1 208 / pg0 36838, est +0.0028 [-0.0100, +0.0155] p 0.670; null mean +0.0025 -> trend-corr +0.0003 perm p 0.966; bin +0.0013 (p 0.848); rd -0.0194 (p 0.145) [73s]
+  [nonqb | allcross_W5 | conc_vs_other] events 2151, at-risk pg1 208 / pg0 3357, est +0.0048 [-0.0082, +0.0177] p 0.471; null mean +0.0023 -> trend-corr +0.0024 perm p 0.730; bin +0.0031 (p 0.647); rd -0.0183 (p 0.175) [73s]
+  [nonqb | allcross_W5 | uninj_vs_other] events 2151, at-risk pg1 36838 / pg0 3357, est +0.0020 [+0.0000, +0.0040] p 0.049; null mean -0.0002 -> trend-corr +0.0021 perm p 0.044; bin +0.0020 (p 0.055); rd +0.0011 (p 0.598) [73s]
+  [nonqb | horizonclean_W8 | conc_vs_uninj] events 635, at-risk pg1 22 / pg0 4022, est -0.0009 [-0.0442, +0.0424] p 0.969; null mean +0.0018 -> trend-corr -0.0027 perm p 0.903; bin +0.0420 (p 0.068); rd -0.0697 (p 0.092) [45s]
+  [nonqb | horizonclean_W8 | conc_vs_other] events 635, at-risk pg1 22 / pg0 427, est -0.0025 [-0.0459, +0.0409] p 0.910; null mean +0.0040 -> trend-corr -0.0065 perm p 0.766; bin +0.0411 (p 0.077); rd -0.0719 (p 0.083) [45s]
+  [nonqb | horizonclean_W8 | uninj_vs_other] events 635, at-risk pg1 4022 / pg0 427, est -0.0016 [-0.0067, +0.0034] p 0.525; null mean +0.0021 -> trend-corr -0.0038 perm p 0.167; bin -0.0009 (p 0.767); rd -0.0022 (p 0.731) [45s]
+  [nonqb | placebo_closescore_W5 | conc_vs_uninj] events 1942, at-risk pg1 182 / pg0 28392, est +0.0092 [-0.0029, +0.0212] p 0.138; null mean +0.0021 -> trend-corr +0.0071 perm p 0.260; bin +0.0061 (p 0.392); rd +0.0001 (p 0.992) [70s]
+  [nonqb | placebo_closescore_W5 | conc_vs_other] events 1942, at-risk pg1 182 / pg0 2692, est +0.0081 [-0.0041, +0.0203] p 0.194; null mean +0.0019 -> trend-corr +0.0062 perm p 0.321; bin +0.0050 (p 0.490); rd -0.0006 (p 0.955) [70s]
+  [nonqb | placebo_closescore_W5 | uninj_vs_other] events 1942, at-risk pg1 28392 / pg0 2692, est -0.0011 [-0.0030, +0.0009] p 0.285; null mean -0.0002 -> trend-corr -0.0009 perm p 0.384; bin -0.0012 (p 0.241); rd -0.0008 (p 0.706) [70s]
+  [nonqb | placebo_reverse_all_W5 | conc_vs_uninj] events 1622, at-risk pg1 157 / pg0 27885, est -0.0090 [-0.0239, +0.0058] p 0.232; null mean +0.0021 -> trend-corr -0.0111 perm p 0.158; bin -0.0110 (p 0.167); rd -0.0209 (p 0.118) [65s]
+  [nonqb | placebo_reverse_all_W5 | conc_vs_other] events 1622, at-risk pg1 157 / pg0 2534, est -0.0072 [-0.0222, +0.0078] p 0.346; null mean +0.0020 -> trend-corr -0.0092 perm p 0.254; bin -0.0090 (p 0.266); rd -0.0191 (p 0.161) [65s]
+  [nonqb | placebo_reverse_all_W5 | uninj_vs_other] events 1622, at-risk pg1 27885 / pg0 2534, est +0.0018 [-0.0002, +0.0039] p 0.082; null mean -0.0001 -> trend-corr +0.0019 perm p 0.112; bin +0.0017 (p 0.112); rd +0.0018 (p 0.417) [65s]
+  [nonqb | placebo_reverse_scoreTO_W5 | conc_vs_uninj] events 261, at-risk pg1 19 / pg0 4162, est -0.0237 [-0.0517, +0.0044] p 0.098; null mean -0.0008 -> trend-corr -0.0229 perm p 0.277; bin -0.0365 (p 0.077); rd -0.0006 (p 0.949) [43s]
+  [nonqb | placebo_reverse_scoreTO_W5 | conc_vs_other] events 261, at-risk pg1 19 / pg0 388, est -0.0229 [-0.0517, +0.0059] p 0.119; null mean -0.0008 -> trend-corr -0.0221 perm p 0.300; bin -0.0324 (p 0.126); rd +0.0015 (p 0.892) [43s]
+  [nonqb | placebo_reverse_scoreTO_W5 | uninj_vs_other] events 261, at-risk pg1 4162 / pg0 388, est +0.0008 [-0.0046, +0.0062] p 0.773; null mean -0.0000 -> trend-corr +0.0008 perm p 0.784; bin +0.0012 (p 0.683); rd +0.0021 (p 0.732) [43s]
+[timing] primary event elapsed min, at-risk concussed: median 28.1 IQR 19.2-35.3; uninjured: median 31.9 IQR 22.5-46.2
+
+=== QB (frozen dropback frame, 2009-2023) ===
+qb_games rows split by name variants merged: 7
+dropbacks 299,606; missing t 0; censored miss 0.054
+QB-games: 9859; diagnosed 108 (starters 104); starter QB-games 8120
+
+[POWER-QB] games with a primary event: 1282 of 4060; diagnosed starter QB-games in such a game: 22; at risk (dropback in 5-min pre-window): 14 (threshold ~60)
+  [qb | primary_W5 | diag_vs_undiag_starters] events 1282, at-risk pg1 14 / pg0 2182, est -0.0936 [-0.1739, -0.0133] p 0.022; null mean -0.0000 -> trend-corr -0.0936 perm p 0.013; bin -0.1233 (p 0.120); rd -0.0025 (p 0.981) [5s]
+  [qb | primary_W5 | diag_vs_undiag_allqb] events 1282, at-risk pg1 14 / pg0 2259, est -0.0906 [-0.1709, -0.0103] p 0.027; null mean +0.0009 -> trend-corr -0.0915 perm p 0.014; bin -0.1210 (p 0.127); rd +0.0003 (p 0.998) [5s]
+  [qb | W3 | diag_vs_undiag_starters] events 1282, at-risk pg1 10 / pg0 1784, est -0.0701 [-0.1549, +0.0148] p 0.105; null mean +0.0040 -> trend-corr -0.0741 perm p 0.143; bin -0.0239 (p 0.315); rd -0.0431 (p 0.555) [4s]
+  [qb | W3 | diag_vs_undiag_allqb] events 1282, at-risk pg1 10 / pg0 1844, est -0.0673 [-0.1521, +0.0176] p 0.120; null mean +0.0048 -> trend-corr -0.0720 perm p 0.160; bin -0.0214 (p 0.379); rd -0.0412 (p 0.572) [4s]
+  [qb | W8 | diag_vs_undiag_starters] events 1282, at-risk pg1 17 / pg0 2452, est -0.0539 [-0.1149, +0.0071] p 0.083; null mean +0.0043 -> trend-corr -0.0582 perm p 0.045; bin -0.0529 (p 0.319); rd -0.0779 (p 0.156) [5s]
+  [qb | W8 | diag_vs_undiag_allqb] events 1282, at-risk pg1 17 / pg0 2554, est -0.0507 [-0.1117, +0.0103] p 0.103; null mean +0.0052 -> trend-corr -0.0559 perm p 0.058; bin -0.0502 (p 0.345); rd -0.0754 (p 0.170) [5s]
+  [qb | k6 | diag_vs_undiag_starters] events 1282, at-risk pg1 18 / pg0 2505, est -0.0645 [-0.1127, -0.0162] p 0.009; null mean -0.0002 -> trend-corr -0.0643 perm p 0.013; bin -0.0847 (p 0.023); rd -0.0697 (p 0.252) [7s]
+  [qb | k6 | diag_vs_undiag_allqb] events 1282, at-risk pg1 18 / pg0 2624, est -0.0607 [-0.1089, -0.0124] p 0.014; null mean +0.0012 -> trend-corr -0.0619 perm p 0.019; bin -0.0809 (p 0.030); rd -0.0678 (p 0.266) [7s]
+  [qb | allcross_W5 | diag_vs_undiag_starters] events 3993, at-risk pg1 68 / pg0 6947, est -0.0034 [-0.0361, +0.0294] p 0.841; null mean +0.0010 -> trend-corr -0.0044 perm p 0.780; bin -0.0085 (p 0.656); rd +0.0113 (p 0.695) [7s]
+  [qb | allcross_W5 | diag_vs_undiag_allqb] events 3993, at-risk pg1 70 / pg0 7201, est -0.0008 [-0.0330, +0.0315] p 0.964; null mean +0.0036 -> trend-corr -0.0043 perm p 0.786; bin -0.0064 (p 0.739); rd +0.0129 (p 0.650) [7s]
+  [qb | placebo_closescore_W5 | diag_vs_undiag_starters] events 3528, at-risk pg1 52 / pg0 5301, est -0.0017 [-0.0291, +0.0257] p 0.902; null mean +0.0018 -> trend-corr -0.0035 perm p 0.812; bin -0.0024 (p 0.900); rd -0.0351 (p 0.158) [7s]
+  [qb | placebo_closescore_W5 | diag_vs_undiag_allqb] events 3528, at-risk pg1 54 / pg0 5478, est -0.0038 [-0.0322, +0.0245] p 0.792; null mean +0.0043 -> trend-corr -0.0081 perm p 0.591; bin -0.0033 (p 0.865); rd -0.0292 (p 0.231) [7s]
+  [qb | placebo_reverse_all_W5 | diag_vs_undiag_starters] events 3040, at-risk pg1 57 / pg0 5272, est +0.0156 [-0.0212, +0.0524] p 0.405; null mean +0.0004 -> trend-corr +0.0152 perm p 0.383; bin +0.0201 (p 0.294); rd +0.0636 (p 0.084) [7s]
+  [qb | placebo_reverse_all_W5 | diag_vs_undiag_allqb] events 3040, at-risk pg1 59 / pg0 5472, est +0.0176 [-0.0181, +0.0532] p 0.334; null mean +0.0034 -> trend-corr +0.0142 perm p 0.405; bin +0.0190 (p 0.309); rd +0.0665 (p 0.068) [7s]
+  [qb | placebo_reverse_scoreTO_W5 | diag_vs_undiag_starters] events 525, at-risk pg1 5 / pg0 871, est +0.0004 [-0.0013, +0.0021] p 0.614; null mean +0.0013 -> trend-corr -0.0008 perm p 0.895; bin -0.0001 (p 0.937); rd +0.0025 (p 0.223) [4s]
+  [qb | placebo_reverse_scoreTO_W5 | diag_vs_undiag_allqb] events 525, at-risk pg1 6 / pg0 909, est +0.0028 [-0.0000, +0.0056] p 0.050; null mean +0.0030 -> trend-corr -0.0002 perm p 0.978; bin -0.0001 (p 0.947); rd +0.0037 (p 0.255) [4s]
+
+wrote d2_results_all.csv (43 rows); total 548s

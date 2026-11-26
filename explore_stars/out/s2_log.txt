@@ -1,0 +1,113 @@
+[repro] full-sample D1 reg -0.002654 (explore_timing A5 all: -0.0027), strat -0.000542 (explore_timing: -0.0005), unadj +0.010498 (official +0.010498)
+[repro] PASS
+
+DESIGN 1 (pp per play; CR1 game; reg = primary estimator)
+
+  PRIMARY contract top-20%: star conc pg 84, non-star 241; bins kept star 11 (dropped [0, 12]), non-star 12 (dropped [12])
+    reg   star -0.45 [-2.28, +1.39] p=0.635 | non-star -0.20 [-1.27, +0.87] p=0.714 | TRIPLE -0.24 [-2.37, +1.88] p=0.821 (player p 0.827)
+    strat star -0.76 [-2.04, +0.53] p=0.248 | non-star -0.00 [-0.91, +0.91] | TRIPLE -0.76 [-2.33, +0.82] p=0.347
+    UNADJ (timing-confounded) star +0.77 [-0.57, +2.11] p=0.260 | non-star +1.15 [+0.31, +1.99] p=0.008 | TRIPLE -0.38 [-1.97, +1.21] p=0.639
+
+  contract signed <= season-1: star conc pg 76, non-star 250; bins kept star 11 (dropped [11, 12]), non-star 12 (dropped [12])
+    reg   star +0.15 [-2.15, +2.46] p=0.896 | non-star -0.41 [-1.42, +0.60] p=0.424 | TRIPLE +0.56 [-1.94, +3.07] p=0.659 (player p 0.657)
+    strat star +0.97 [-1.33, +3.27] p=0.408 | non-star -0.32 [-1.15, +0.50] | TRIPLE +1.29 [-1.16, +3.74] p=0.301
+    UNADJ (timing-confounded) star +1.63 [+0.02, +3.23] p=0.047 | non-star +0.91 [+0.12, +1.69] p=0.024 | TRIPLE +0.72 [-1.05, +2.49] p=0.426
+
+  contract, unmatched dropped: star conc pg 82, non-star 240; bins kept star 11 (dropped [0, 12]), non-star 12 (dropped [12])
+    reg   star -0.46 [-2.33, +1.41] p=0.629 | non-star -0.23 [-1.29, +0.83] p=0.671 | TRIPLE -0.23 [-2.37, +1.91] p=0.832 (player p 0.837)
+    strat star -0.77 [-2.10, +0.56] p=0.258 | non-star -0.02 [-0.93, +0.88] | TRIPLE -0.75 [-2.35, +0.86] p=0.364
+    UNADJ (timing-confounded) star +0.84 [-0.53, +2.22] p=0.230 | non-star +1.08 [+0.25, +1.91] p=0.010 | TRIPLE -0.24 [-1.85, +1.37] p=0.773
+
+  first-round pick: star conc pg 91, non-star 233; bins kept star 11 (dropped [0, 12]), non-star 12 (dropped [12])
+    reg   star -0.76 [-2.74, +1.22] p=0.451 | non-star -0.13 [-1.15, +0.89] p=0.804 | TRIPLE -0.63 [-2.84, +1.57] p=0.575 (player p 0.575)
+    strat star +0.16 [-2.51, +2.84] p=0.904 | non-star -0.06 [-0.89, +0.77] | TRIPLE +0.23 [-2.58, +3.03] p=0.874
+    UNADJ (timing-confounded) star +0.95 [-0.52, +2.42] p=0.205 | non-star +1.10 [+0.31, +1.89] p=0.007 | TRIPLE -0.14 [-1.78, +1.50] p=0.863
+
+  prior-season snaps >= 0.90: star conc pg 128, non-star 196; bins kept star 11 (dropped [0, 12]), non-star 12 (dropped [12])
+    reg   star -0.81 [-2.08, +0.47] p=0.213 | non-star +0.06 [-1.25, +1.36] p=0.934 | TRIPLE -0.86 [-2.68, +0.95] p=0.350 (player p 0.371)
+    strat star -0.74 [-1.80, +0.32] p=0.172 | non-star +0.19 [-0.90, +1.28] | TRIPLE -0.93 [-2.45, +0.59] p=0.231
+    UNADJ (timing-confounded) star +0.55 [-0.38, +1.48] p=0.249 | non-star +1.43 [+0.41, +2.46] p=0.006 | TRIPLE -0.89 [-2.28, +0.51] p=0.212
+
+DESIGN 2 (pp per play; (post-pre) x (conc-uninj); CR1 game)
+
+  PRIMARY contract top-20% / forward crossing: at-risk conc pg star 55, non-star 152; G 2126
+    star +2.68 [+0.20, +5.17] p=0.035 | non-star -0.78 [-2.22, +0.67] p=0.291 | TRIPLE +3.46 [+0.58, +6.34] p=0.019 (player p 0.017)
+    rates star: conc pre 0.0122 (n 329) post 0.0394 (n 279); un pre 0.0024 post 0.0028
+    rates non: conc pre 0.0226 (n 798) post 0.0144 (n 624); un pre 0.0034 post 0.0031
+    concussed exits (miss=1 rows) star pre/post 4/11; non-star 18/9
+
+  PRIMARY contract top-20% / placebo score change: at-risk conc pg star 52, non-star 144; G 2082
+    star +1.12 [-1.46, +3.71] p=0.393 | non-star +0.44 [-0.99, +1.88] p=0.545 | TRIPLE +0.68 [-2.28, +3.63] p=0.652 (player p 0.629)
+    rates star: conc pre 0.0147 (n 341) post 0.0255 (n 196); un pre 0.0021 post 0.0017
+    rates non: conc pre 0.0186 (n 858) post 0.0225 (n 578); un pre 0.0027 post 0.0021
+    concussed exits (miss=1 rows) star pre/post 5/5; non-star 16/13
+
+  contract signed <= season-1 / forward crossing: at-risk conc pg star 49, non-star 158; G 2126
+    star +2.35 [-0.15, +4.85] p=0.065 | non-star -0.45 [-1.92, +1.02] p=0.545 | TRIPLE +2.80 [-0.09, +5.70] p=0.058 (player p 0.061)
+    rates star: conc pre 0.0103 (n 291) post 0.0338 (n 237); un pre 0.0028 post 0.0028
+    rates non: conc pre 0.0227 (n 836) post 0.0180 (n 666); un pre 0.0032 post 0.0031
+    concussed exits (miss=1 rows) star pre/post 3/8; non-star 19/12
+
+  contract signed <= season-1 / placebo score change: at-risk conc pg star 47, non-star 149; G 2082
+    star +0.38 [-1.89, +2.64] p=0.745 | non-star +0.69 [-0.79, +2.17] p=0.361 | TRIPLE -0.31 [-3.02, +2.39] p=0.820 (player p 0.802)
+    rates star: conc pre 0.0130 (n 307) post 0.0166 (n 181); un pre 0.0022 post 0.0019
+    rates non: conc pre 0.0191 (n 892) post 0.0253 (n 593); un pre 0.0026 post 0.0020
+    concussed exits (miss=1 rows) star pre/post 4/3; non-star 17/15
+
+  contract, unmatched dropped / forward crossing: at-risk conc pg star 54, non-star 152; G 2126
+    star +2.71 [+0.19, +5.24] p=0.035 | non-star -0.77 [-2.21, +0.67] p=0.295 | TRIPLE +3.48 [+0.57, +6.40] p=0.019 (player p 0.018)
+    rates star: conc pre 0.0124 (n 323) post 0.0400 (n 275); un pre 0.0024 post 0.0029
+    rates non: conc pre 0.0225 (n 801) post 0.0144 (n 625); un pre 0.0034 post 0.0030
+    concussed exits (miss=1 rows) star pre/post 4/11; non-star 18/9
+
+  contract, unmatched dropped / placebo score change: at-risk conc pg star 51, non-star 143; G 2082
+    star +1.41 [-1.11, +3.93] p=0.272 | non-star +0.44 [-1.01, +1.90] p=0.551 | TRIPLE +0.97 [-1.94, +3.88] p=0.513 (player p 0.527)
+    rates star: conc pre 0.0118 (n 340) post 0.0255 (n 196); un pre 0.0021 post 0.0017
+    rates non: conc pre 0.0188 (n 850) post 0.0226 (n 574); un pre 0.0027 post 0.0021
+    concussed exits (miss=1 rows) star pre/post 4/5; non-star 16/13
+
+  first-round pick / forward crossing: at-risk conc pg star 56, non-star 151; G 2126
+    star +0.93 [-1.20, +3.07] p=0.390 | non-star -0.02 [-1.55, +1.51] p=0.979 | TRIPLE +0.95 [-1.60, +3.51] p=0.463 (player p 0.476)
+    rates star: conc pre 0.0140 (n 356) post 0.0233 (n 258); un pre 0.0035 post 0.0033
+    rates non: conc pre 0.0220 (n 771) post 0.0217 (n 645); un pre 0.0030 post 0.0029
+    concussed exits (miss=1 rows) star pre/post 5/6; non-star 17/14
+
+  first-round pick / placebo score change: at-risk conc pg star 55, non-star 141; G 2082
+    star +0.19 [-1.94, +2.33] p=0.858 | non-star +0.79 [-0.74, +2.32] p=0.310 | TRIPLE -0.60 [-3.22, +2.03] p=0.655 (player p 0.647)
+    rates star: conc pre 0.0169 (n 355) post 0.0188 (n 213); un pre 0.0025 post 0.0024
+    rates non: conc pre 0.0178 (n 844) post 0.0250 (n 561); un pre 0.0025 post 0.0018
+    concussed exits (miss=1 rows) star pre/post 6/4; non-star 15/14
+
+  prior-season snaps >= 0.90 / forward crossing: at-risk conc pg star 86, non-star 121; G 2126
+    star -0.03 [-1.88, +1.82] p=0.974 | non-star +0.49 [-1.25, +2.24] p=0.580 | TRIPLE -0.52 [-3.07, +2.03] p=0.688 (player p 0.685)
+    rates star: conc pre 0.0191 (n 471) post 0.0187 (n 374); un pre 0.0016 post 0.0015
+    rates non: conc pre 0.0198 (n 656) post 0.0246 (n 529); un pre 0.0045 post 0.0043
+    concussed exits (miss=1 rows) star pre/post 9/7; non-star 13/13
+
+  prior-season snaps >= 0.90 / placebo score change: at-risk conc pg star 75, non-star 121; G 2082
+    star +0.56 [-1.45, +2.57] p=0.587 | non-star +0.69 [-0.91, +2.30] p=0.397 | TRIPLE -0.14 [-2.71, +2.44] p=0.917 (player p 0.913)
+    rates star: conc pre 0.0184 (n 488) post 0.0240 (n 292); un pre 0.0011 post 0.0011
+    rates non: conc pre 0.0169 (n 711) post 0.0228 (n 482); un pre 0.0037 post 0.0027
+    concussed exits (miss=1 rows) star pre/post 9/7; non-star 12/11
+
+DESIGN 3 — time to exit, concussed regulars with >= 5 team side plays after their last on-field play
+  frame rows = his non-ST on-field plays on his side; median rows per concussed pg 40
+  exited: 260 of 326 (star 71 of 85; non-star 189 of 241)
+    star   state   n  median  q25  q75
+non-star   CLOSE  83    29.3 16.6 39.2
+non-star DECIDED  61    41.3 32.6 47.1
+non-star     MID  45    26.1 20.4 34.0
+    star   CLOSE  28    24.9 13.8 38.7
+    star DECIDED  21    36.2 28.8 47.3
+    star     MID  22    32.9 28.1 51.2
+non-star     all 189    29.9 21.5 43.1
+    star     all  71    29.8 23.2 45.3
+  state-at-exit shares:
+ state     CLOSE  DECIDED    MID
+star                           
+non-star  0.439    0.323  0.238
+star      0.394    0.296  0.310
+  exit share: {'non-star': 0.784, 'star': 0.835}
+
+VERDICT (primary): SUGGESTIVE  [D1 triple -0.0024 p 0.821; D2 triple +0.0346 p 0.019]
+done 6s

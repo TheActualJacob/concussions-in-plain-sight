@@ -1,0 +1,71 @@
+contract rows: file 53,581; used (0 < year_signed <= 2023) 38,938; link source {'gsis': 35954, 'none': 2968, 'otc': 16}
+implied cap by signing year ($M): {2008: 116.1, 2009: 122.9, 2010: 128.9, 2011: 120.6, 2012: 120.7, 2013: 122.8, 2014: 133.0, 2015: 143.0, 2016: 155.4, 2017: 166.7, 2018: 177.2, 2019: 188.0, 2020: 198.4, 2021: 182.5, 2022: 208.3, 2023: 225.0}
+DB player-games resolved by contract-position fallback: 1071
+
+base regular player-games 45,564; concussed 326; uninjured 40,971
+
+Contract match (contract in force, year_signed <= season), ranking-pool player-seasons: 0.989 (4,891/4,945)
+  by season: {2016: 0.974, 2017: 0.982, 2018: 0.987, 2019: 0.984, 2020: 0.993, 2021: 0.997, 2022: 0.995, 2023: 1.0}
+  by group: {'CB': 0.991, 'DL': 1.0, 'LB': 0.997, 'OL': 0.975, 'RB': 1.0, 'S': 1.0, 'TE': 0.995, 'WR': 0.995}
+  concussed player-games with a contract: 0.991 (323/326)
+  concussed player-games whose player has ANY contract row (<= 2023): 0.991
+  concussed: years since contract signed: median 1, share >= 4 yrs 0.037
+
+Ranking pools: 64 group-seasons, size median 79 (min 5, max 218)
+  star_c: share of ranking-pool player-seasons 0.207
+  star_c_lag1: share of ranking-pool player-seasons 0.206
+  star_c_drop: share of ranking-pool player-seasons 0.205
+  star_r1: share of ranking-pool player-seasons 0.268
+  star_snap: share of ranking-pool player-seasons 0.325
+
+Counts of player-games (before any outcome):
+ definition  conc_star  conc_nonstar  uninj_star  uninj_nonstar
+     star_c         85           241       10794          30177
+star_c_lag1         76           250       10104          30867
+star_c_drop         83           240       10706          29905
+    star_r1         93           233       11922          29049
+  star_snap        130           196       18464          22507
+
+Concussed player-games by group x primary star:
+star_c   False  True  All
+rgrp_ps                  
+CB          50    23   73
+DL           4     0    4
+LB          21    12   33
+OL          81    31  112
+RB           1     0    1
+S           54     8   62
+TE           5     6   11
+WR          25     5   30
+All        241    85  326
+
+Overlap among concussed (primary vs secondary):
+star_r1   False       True       
+star_snap False True  False True 
+star_c                           
+False       119    64    37    21
+True         23    27    17    18
+
+Events: games 2,191; forward crossings 2,151; placebo score changes 2,087
+  forward event time (min): median 31.0, IQR 21.5-45.6
+  placebo event time (min): median 23.2, IQR 13.2-36.9
+
+Power (pre-outcome). D1: rows_close/rows_dec = concussed CLOSE/DECIDED rows in retained bins; D2: = concussed pre/post rows. SE/MDE in probability units per play.
+ definition         design  star_conc_pg  nonstar_conc_pg  star_smaller_cell_pg  star_rows_close  star_rows_dec  star_bins_kept            star_bins_dropped  se_star  se_nonstar  se_triple  mde_star  mde_triple  informative
+     star_c  D1 same-clock            84              241                    44             1330            658         11.0000  [np.int64(0), np.int64(12)]   0.0093      0.0055     0.0108    0.0259      0.0301         True
+     star_c D2 event study            55              152                    48              329            279             NaN                                0.0183      0.0120     0.0219    0.0513      0.0614         True
+     star_c     D2 placebo            52              144                    43              341            196             NaN                                0.0202      0.0121     0.0235    0.0565      0.0659         True
+star_c_lag1  D1 same-clock            76              250                    38             1583            514         11.0000 [np.int64(11), np.int64(12)]   0.0097      0.0054     0.0111    0.0273      0.0311        False
+star_c_lag1 D2 event study            49              158                    40              291            237             NaN                                0.0197      0.0117     0.0229    0.0552      0.0642         True
+star_c_lag1     D2 placebo            47              149                    39              307            181             NaN                                0.0211      0.0119     0.0242    0.0591      0.0679        False
+star_c_drop  D1 same-clock            82              240                    43             1288            643         11.0000  [np.int64(0), np.int64(12)]   0.0094      0.0055     0.0109    0.0262      0.0304         True
+star_c_drop D2 event study            54              152                    47              323            275             NaN                                0.0185      0.0120     0.0220    0.0517      0.0617         True
+star_c_drop     D2 placebo            51              143                    43              340            196             NaN                                0.0202      0.0122     0.0236    0.0565      0.0660         True
+    star_r1  D1 same-clock            91              233                    47             1415            692         11.0000  [np.int64(0), np.int64(12)]   0.0089      0.0056     0.0105    0.0249      0.0294         True
+    star_r1 D2 event study            56              151                    48              356            258             NaN                                0.0184      0.0120     0.0220    0.0516      0.0616         True
+    star_r1     D2 placebo            55              141                    44              355            213             NaN                                0.0195      0.0123     0.0231    0.0546      0.0645         True
+  star_snap  D1 same-clock           128              196                    71             2084           1135         11.0000  [np.int64(0), np.int64(12)]   0.0075      0.0061     0.0096    0.0210      0.0270         True
+  star_snap D2 event study            86              121                    69              471            374             NaN                                0.0156      0.0132     0.0204    0.0437      0.0571         True
+  star_snap     D2 placebo            75              121                    63              488            292             NaN                                0.0167      0.0133     0.0213    0.0466      0.0597         True
+
+done 7s

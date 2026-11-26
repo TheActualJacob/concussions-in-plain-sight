@@ -1,0 +1,136 @@
+=== Return after a noted injury (k=1), eligible noted player-games, POOLED ===
+                group    n          returned         ret_close          ret_mid      ret_decided            ret_k2                 min_out               plays_out       min_left_nonreturners
+            Concussed  406     39/406 (9.6%)    19/165 (11.5%)   12/105 (11.4%)     8/136 (5.9%)     39/399 (9.8%) 3.2 [1.5–5.4], mean 4.5 2.0 [1.0–4.0], mean 4.0 27.5 [14.0–37.5], mean 26.9
+         Other injury 1994  939/1994 (47.1%)   436/848 (51.4%)  260/505 (51.5%)  243/641 (37.9%)  925/1969 (47.0%) 4.0 [1.7–7.2], mean 5.5 3.0 [1.0–6.0], mean 5.0 23.6 [10.1–38.0], mean 24.9
+          Minor knock 4097 2838/4097 (69.3%) 1076/1550 (69.4%) 782/1032 (75.8%) 980/1515 (64.7%) 2813/4046 (69.5%) 2.8 [1.3–5.7], mean 4.1 2.0 [1.0–5.0], mean 3.8  21.0 [7.0–37.4], mean 23.5
+Head-other (no conc.)  130    57/130 (43.8%)     22/50 (44.0%)    20/38 (52.6%)    15/42 (35.7%)    57/124 (46.0%) 3.3 [2.2–8.7], mean 5.8 3.0 [1.0–7.0], mean 5.2 21.9 [12.0–35.3], mean 23.6
+
+--- NONQB ---
+                group    n          returned         ret_close         ret_mid      ret_decided                 min_out
+            Concussed  371    37/371 (10.0%)    18/154 (11.7%)   11/93 (11.8%)     8/124 (6.5%) 3.2 [1.6–5.0], mean 4.3
+         Other injury 1865  882/1865 (47.3%)   411/793 (51.8%) 248/479 (51.8%)  223/593 (37.6%) 4.0 [1.7–7.2], mean 5.5
+          Minor knock 3931 2733/3931 (69.5%) 1027/1484 (69.2%) 756/991 (76.3%) 950/1456 (65.2%) 2.8 [1.2–5.7], mean 4.1
+Head-other (no conc.)  113    51/113 (45.1%)     17/39 (43.6%)   20/38 (52.6%)    14/36 (38.9%) 3.1 [2.0–8.6], mean 5.5
+
+--- QB ---
+                group   n        returned     ret_close       ret_mid   ret_decided                  min_out
+            Concussed  35     2/35 (5.7%)   1/11 (9.1%)   1/12 (8.3%)   0/12 (0.0%) 7.9 [4.5–11.2], mean 7.9
+         Other injury 129  57/129 (44.2%) 25/55 (45.5%) 12/26 (46.2%) 20/48 (41.7%)  3.9 [2.5–6.8], mean 5.6
+          Minor knock 166 105/166 (63.3%) 49/66 (74.2%) 26/41 (63.4%) 30/59 (50.8%)  2.9 [1.7–5.4], mean 4.7
+Head-other (no conc.)  17    6/17 (35.3%)  5/11 (45.5%)             —   1/6 (16.7%)  5.6 [4.5–8.7], mean 8.3
+
+=== Return rate by era x group (k=1) ===
+              Concussed      Other injury        Minor knock Head-other (no conc.)
+2009-10      0/4 (0.0%)      5/16 (31.2%)      16/26 (61.5%)            0/3 (0.0%)
+2011-12      0/4 (0.0%)      8/16 (50.0%)       7/13 (53.8%)           1/4 (25.0%)
+2013-15     1/5 (20.0%)     12/26 (46.2%)      21/35 (60.0%)          1/1 (100.0%)
+2016-21  30/285 (10.5%)  645/1384 (46.6%)  2010/2921 (68.8%)         43/87 (49.4%)
+2022-23    8/108 (7.4%)   269/552 (48.7%)   784/1102 (71.1%)         12/35 (34.3%)
+
+=== CONCUSSED players who returned after a noted in-game injury (k=1) ===
+                                          subset       returned             k2
+                                    All (pooled)  39/406 (9.6%)  39/399 (9.8%)
+                                              QB    2/35 (5.7%)    2/31 (6.5%)
+                                           NONQB 37/371 (10.0%) 37/368 (10.1%)
+                                      2009-10 QB     0/4 (0.0%)     0/3 (0.0%)
+                                  2009-10 pooled     0/4 (0.0%)     0/3 (0.0%)
+                                      2011-12 QB     0/4 (0.0%)     0/3 (0.0%)
+                                  2011-12 pooled     0/4 (0.0%)     0/3 (0.0%)
+                                      2013-15 QB    1/5 (20.0%)    1/5 (20.0%)
+                                  2013-15 pooled    1/5 (20.0%)    1/5 (20.0%)
+                                      2016-21 QB    1/15 (6.7%)    1/13 (7.7%)
+                                   2016-21 NONQB 29/270 (10.7%) 29/268 (10.8%)
+                                  2016-21 pooled 30/285 (10.5%) 30/281 (10.7%)
+                                      2022-23 QB     0/7 (0.0%)     0/7 (0.0%)
+                                   2022-23 NONQB   8/101 (7.9%)   8/100 (8.0%)
+                                  2022-23 pooled   8/108 (7.4%)   8/107 (7.5%)
+                                      band CLOSE 19/165 (11.5%) 19/165 (11.5%)
+                                        band MID 12/105 (11.4%) 12/102 (11.8%)
+                                    band DECIDED   8/136 (5.9%)   8/132 (6.1%)
+                           note says 'He is Out'    1/98 (1.0%)               
+                         head/concussion wording    0/19 (0.0%)               
+                  excluding Q4<5:00 and OT notes  36/369 (9.8%)               
+regular starters (non-QB, share4>=0.80, started) 19/144 (13.2%)               
+
+Concussed returners: minutes out 3.2 [1.5–5.4], mean 4.5 | side plays out 2.0 [1.0–4.0], mean 4.0
+Concussed returners by position group: {'DB': 20, 'FRONT': 9, 'SKILL': 7, 'QB': 2, 'OL': 1} | noted by position group: {'DB': 146, 'SKILL': 129, 'FRONT': 56, 'OL': 40, 'QB': 35}
+Concussed returners, quarter of note: {1.0: 10, 2.0: 10, 3.0: 11, 4.0: 8}
+
+=== Return rate by note status x group (k=1) ===
+                   Concussed      Other injury        Minor knock Head-other (no conc.)
+Out              1/98 (1.0%)      6/145 (4.1%)       8/207 (3.9%)           0/17 (0.0%)
+Doubtful          0/7 (0.0%)      6/34 (17.6%)       5/50 (10.0%)            0/1 (0.0%)
+Questionable    7/62 (11.3%)   233/532 (43.8%)    486/752 (64.6%)         16/33 (48.5%)
+Probable        2/14 (14.3%)   103/137 (75.2%)    303/353 (85.8%)          5/5 (100.0%)
+none          29/225 (12.9%)  591/1146 (51.6%)  2027/2726 (74.4%)         36/74 (48.6%)
+
+status 'none' by era (share of notes with no status text): {'2009-10': '35%', '2011-12': '38%', '2013-15': '33%', '2016-21': '60%', '2022-23': '73%'}
+
+=== Minutes out among returners, by group x band (k=1) ===
+                       Concussed             Other injury              Minor knock     Head-other (no conc.)
+CLOSE    3.4 [2.5–5.8], mean 5.5  4.7 [2.2–7.6], mean 6.3  3.1 [1.4–6.0], mean 4.5   4.1 [2.6–9.5], mean 6.7
+MID      4.1 [1.1–6.0], mean 4.4  4.1 [1.7–7.4], mean 5.6  2.6 [1.2–5.5], mean 4.1   2.0 [1.3–3.9], mean 2.9
+DECIDED  2.1 [0.9–3.2], mean 2.2  2.8 [1.3–6.0], mean 4.0  2.6 [1.2–5.3], mean 3.8  8.0 [2.8–12.2], mean 8.4
+
+Note clock: mean elapsed minutes at note by group x band:
+band       CLOSE  DECIDED   MID
+grp4                           
+CONC        23.5     42.7  33.0
+HEADOTHER   28.4     41.3  36.8
+MINOR       26.9     43.4  34.0
+OTHER       24.7     43.3  31.5
+
+=== Return rate by clock bin x group (k=1; bins 0-11 = 5-min regulation, 12 = OT) ===
+       Concussed     Other injury      Minor knock
+0   5/21 (23.8%)   65/119 (54.6%)  115/181 (63.5%)
+1    0/23 (0.0%)   49/104 (47.1%)  121/185 (65.4%)
+2   5/26 (19.2%)   55/120 (45.8%)  175/248 (70.6%)
+3   5/24 (20.8%)   95/168 (56.5%)  183/267 (68.5%)
+4    2/36 (5.6%)  110/182 (60.4%)  199/278 (71.6%)
+5    3/53 (5.7%)  114/216 (52.8%)  305/412 (74.0%)
+6   5/43 (11.6%)   86/181 (47.5%)  270/364 (74.2%)
+7    1/37 (2.7%)   91/172 (52.9%)  306/399 (76.7%)
+8   5/35 (14.3%)   73/170 (42.9%)  306/399 (76.7%)
+9   5/45 (11.1%)   89/205 (43.4%)  313/435 (72.0%)
+10   0/26 (0.0%)   48/170 (28.2%)  315/494 (63.8%)
+11   3/34 (8.8%)   60/176 (34.1%)  215/407 (52.8%)
+12    0/3 (0.0%)     4/11 (36.4%)    15/28 (53.6%)
+
+=== MODELS: theta = (CLOSE - DECIDED) x (CONCUSSED - OTHER-INJURY), return probability; CR1 by game ===
+PRIMARY                            POOLED  n=4855 G=1971 theta=-0.077 [-0.157, +0.003] p=0.059 (Suggestive) | gaps C-D: conc +0.037 (p 0.25), other +0.114 (p 0.00), minor +0.031 (p 0.10) | theta vs minor +0.006 (p 0.87) | raw DiD -0.079
+PRIMARY                            NON-QB  n=4604 G=1845 theta=-0.083 [-0.168, +0.001] p=0.054 (Suggestive) | gaps C-D: conc +0.037 (p 0.28), other +0.121 (p 0.00), minor +0.023 (p 0.23) | theta vs minor +0.015 (p 0.71) | raw DiD -0.090
+S1 forced absence k=2              POOLED  n=4787 G=1959 theta=-0.077 [-0.158, +0.003] p=0.060 (Suggestive) | gaps C-D: conc +0.039 (p 0.23), other +0.116 (p 0.00), minor +0.026 (p 0.17) | theta vs minor +0.013 (p 0.72) | raw DiD -0.083
+S1 forced absence k=2              NON-QB  n=4541 G=1836 theta=-0.086 [-0.170, -0.001] p=0.048 (Supported) | gaps C-D: conc +0.038 (p 0.27), other +0.124 (p 0.00), minor +0.020 (p 0.31) | theta vs minor +0.018 (p 0.63) | raw DiD -0.093
+S2 excl. Q4<5:00 and OT            POOLED  n=4318 G=1888 theta=-0.040 [-0.123, +0.044] p=0.351 (Not detected) | gaps C-D: conc +0.064 (p 0.06), other +0.104 (p 0.00), minor +0.016 (p 0.43) | theta vs minor +0.049 (p 0.20) | raw DiD -0.049
+S2 excl. Q4<5:00 and OT            NON-QB  n=4087 G=1768 theta=-0.044 [-0.132, +0.044] p=0.328 (Not detected) | gaps C-D: conc +0.067 (p 0.06), other +0.111 (p 0.00), minor +0.010 (p 0.64) | theta vs minor +0.058 (p 0.15) | raw DiD -0.057
+S3 concussed: head wording only    POOLED  n=4566 gate FAIL (3) -> uninformative
+S3 concussed: head wording only    NON-QB  n=4336 gate FAIL (2) -> uninformative
+S4 group x clock-bin FE            POOLED  n=4855 G=1971 theta=-0.043 [-0.136, +0.050] p=0.363 (Not detected) | gaps C-D: conc +0.022 (p 0.52), other +0.065 (p 0.04), minor +0.050 (p 0.01) | theta vs minor -0.028 (p 0.48) | raw DiD -0.079
+S4 group x clock-bin FE            NON-QB  n=4604 G=1845 theta=-0.058 [-0.155, +0.039] p=0.243 (Not detected) | gaps C-D: conc +0.016 (p 0.66), other +0.074 (p 0.03), minor +0.041 (p 0.04) | theta vs minor -0.025 (p 0.55) | raw DiD -0.090
+S5 + era FE                        POOLED  n=4855 G=1971 theta=-0.075 [-0.155, +0.006] p=0.069 (Suggestive) | gaps C-D: conc +0.038 (p 0.25), other +0.112 (p 0.00), minor +0.030 (p 0.11) | theta vs minor +0.008 (p 0.83) | raw DiD -0.079
+S5 + era FE                        NON-QB  n=4604 G=1845 theta=-0.081 [-0.166, +0.004] p=0.061 (Suggestive) | gaps C-D: conc +0.038 (p 0.27), other +0.119 (p 0.00), minor +0.022 (p 0.26) | theta vs minor +0.016 (p 0.67) | raw DiD -0.090
+
+cell return rates, POOLED (CLOSE / DECIDED):
+  Concussed      CLOSE 19/165 (11.5%)  DECIDED 8/136 (5.9%)
+  Other injury   CLOSE 436/848 (51.4%)  DECIDED 243/641 (37.9%)
+  Minor knock    CLOSE 1076/1550 (69.4%)  DECIDED 980/1515 (64.7%)
+
+cell return rates, NON-QB (CLOSE / DECIDED):
+  Concussed      CLOSE 18/154 (11.7%)  DECIDED 8/124 (6.5%)
+  Other injury   CLOSE 411/793 (51.8%)  DECIDED 223/593 (37.6%)
+  Minor knock    CLOSE 1027/1484 (69.2%)  DECIDED 950/1456 (65.2%)
+
+=== SECONDARY: minutes out among returners (conditional on return; selected sample) ===
+POOLED: gate FAIL (8)
+NON-QB: gate FAIL (8)
+
+=== QB-only (descriptive; gate failed) return by group x band ===
+           Concussed   Other injury    Minor knock Head-other (no conc.)
+CLOSE    1/11 (9.1%)  25/55 (45.5%)  49/66 (74.2%)          5/11 (45.5%)
+MID      1/12 (8.3%)  12/26 (46.2%)  26/41 (63.4%)                     —
+DECIDED  0/12 (0.0%)  20/48 (41.7%)  30/59 (50.8%)           1/6 (16.7%)
+
+=== ADDED (descriptive): crude CLOSE/DECIDED return-rate ratio by group ===
+  POOLED: Concussed 0.115/0.059 = 1.96 | Other injury 0.514/0.379 = 1.36 | Minor knock 0.694/0.647 = 1.07
+  NON-QB: Concussed 0.117/0.065 = 1.81 | Other injury 0.518/0.376 = 1.38 | Minor knock 0.692/0.652 = 1.06
+  POOLED S2: Concussed 0.120/0.053 = 2.28 | Other injury 0.519/0.402 = 1.29 | Minor knock 0.702/0.683 = 1.03

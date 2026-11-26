@@ -1,0 +1,4 @@
+QB frame rows with missing clock: 0
+QB 2016-2023 cross-check (frame vs participation, k=1): n=194, agree 194, frame=1/part=0 0, frame=0/part=1 0
+present on the forced-absence play (k=1), eligible: 409/6627
+wrote out/work/notes_out.parquet

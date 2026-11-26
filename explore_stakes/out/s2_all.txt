@@ -1,0 +1,122 @@
+POOLED v2 player-games 200,004; concussed regulars 326, uninjured 40971, other-injury 4112
+season-final games: concussed regulars 0 (of 326); uninjured 2684; other-injury 0
+  (for scale: share of uninjured-regular player-games that are season-final 0.066)
+
+=== Counts per stakes cell (concussed / uninjured / other-injury regular player-games), season-final excluded ===
+m1   Playoff contention (wk>=10): contending vs out     high:   89 /  12059 /  1194 | low:   23 /   1907 /   216 | informative (>=40): False
+m2   Postseason vs regular season (all weeks)           high:    5 /    917 /    82 | low:  321 /  37370 /  4030 | informative (>=40): False
+m2s  Postseason vs regular season wk>=10                high:    5 /    917 /    82 | low:  153 /  17895 /  1802 | informative (>=40): False
+m3   Expected closeness |spread|<=3 vs >=10             high:  136 /  14401 /  1605 | low:   32 /   4972 /   513 | informative (>=40): False
+m4   Final REG week: own team unsettled vs settled      high:    1 /    526 /    52 | low:    1 /    432 /    17 | informative (>=40): False
+m4b  Final REG week: neither settled vs both settled    high:    1 /    214 /    22 | low:    1 /    275 /     9 | informative (>=40): False
+
+QB-games 2009-2023: 9866; diagnosed 80; diagnosed in season-final games 0
+QB diagnosed counts per cell (season-final excluded): {'m1': {'high': 22, 'low': 11}, 'm2': {'high': 1, 'low': 79}, 'm2s': {'high': 1, 'low': 40}, 'm3': {'high': 35, 'low': 15}, 'm4': {'high': 1, 'low': 0}, 'm4b': {'high': 1, 'low': 0}}
+reproduction A1 POOLED-4 diagnosed regulars: mine n 326 k(not returned) 264 | official n 326 k 264 -> PASS
+reproduction A1 POOLED-4 undiagnosed regulars: mine n 40971 k(not returned) 3881 | official n 40971 k 3881 -> PASS
+minute outcome: player-games without a frame row / clock: 0 of 42725 (concussed 0)
+
+=== Finished share: (high - low) x (concussed - comparison), LPM, CR1 by game ===
+
+[m1] Playoff contention (wk>=10): contending vs out (PRIMARY)
+  vs uninjured    raw: conc high 0.169 (n 89) low 0.130 (n 23) | comp high 0.885 (n 12059) low 0.923 (n 1907) | DiD +0.0761 [-0.0765, +0.2286] p 0.328 G 922  -> uninformative (<40 concussed in smaller cell)
+  vs uninjured    FE : conc high 0.169 (n 89) low 0.130 (n 23) | comp high 0.885 (n 12059) low 0.923 (n 1907) | DiD +0.0678 [-0.0907, +0.2262] p 0.402 G 922
+  vs uninjured    player-clustered: DiD +0.0761 [-0.0840, +0.2361] p 0.352 G 1351
+  vs other-injury raw: conc high 0.169 (n 89) low 0.130 (n 23) | comp high 0.668 (n 1194) low 0.722 (n 216) | DiD +0.0928 [-0.0696, +0.2552] p 0.263 G 700  -> uninformative (<40 concussed in smaller cell)
+  vs other-injury FE : conc high 0.169 (n 89) low 0.130 (n 23) | comp high 0.668 (n 1194) low 0.722 (n 216) | DiD +0.0974 [-0.0665, +0.2613] p 0.244 G 700
+  vs other-injury player-clustered: DiD +0.0928 [-0.0794, +0.2651] p 0.291 G 782
+
+[m2] Postseason vs regular season (all weeks) 
+  vs uninjured    raw: conc high 0.000 (n 5) low 0.193 (n 321) | comp high 0.896 (n 917) low 0.906 (n 37370) | DiD -0.1832 [-0.2412, -0.1251] p 0.000 G 2144  -> uninformative (<40 concussed in smaller cell)
+  vs uninjured    FE : conc high 0.000 (n 5) low 0.193 (n 321) | comp high 0.896 (n 917) low 0.906 (n 37370) | DiD -0.1477 [-0.2100, -0.0854] p 0.000 G 2144
+  vs other-injury raw: conc high 0.000 (n 5) low 0.193 (n 321) | comp high 0.695 (n 82) low 0.685 (n 4030) | DiD -0.2034 [-0.3075, -0.0993] p 0.000 G 1825  -> uninformative (<40 concussed in smaller cell)
+  vs other-injury FE : conc high 0.000 (n 5) low 0.193 (n 321) | comp high 0.695 (n 82) low 0.685 (n 4030) | DiD -0.1692 [-0.2776, -0.0609] p 0.002 G 1825
+
+[m2s] Postseason vs regular season wk>=10 (sensitivity)
+  vs uninjured    raw: conc high 0.000 (n 5) low 0.176 (n 153) | comp high 0.896 (n 917) low 0.898 (n 17895) | DiD -0.1746 [-0.2456, -0.1035] p 0.000 G 1069  -> uninformative (<40 concussed in smaller cell)
+  vs uninjured    FE : conc high 0.000 (n 5) low 0.176 (n 153) | comp high 0.896 (n 917) low 0.898 (n 17895) | DiD -0.1364 [-0.2126, -0.0602] p 0.000 G 1069
+  vs other-injury raw: conc high 0.000 (n 5) low 0.176 (n 153) | comp high 0.695 (n 82) low 0.679 (n 1802) | DiD -0.1929 [-0.3063, -0.0795] p 0.001 G 889  -> uninformative (<40 concussed in smaller cell)
+  vs other-injury FE : conc high 0.000 (n 5) low 0.176 (n 153) | comp high 0.695 (n 82) low 0.679 (n 1802) | DiD -0.1626 [-0.2800, -0.0452] p 0.007 G 889
+
+[m3] Expected closeness |spread|<=3 vs >=10 (secondary)
+  vs uninjured    raw: conc high 0.199 (n 136) low 0.062 (n 32) | comp high 0.922 (n 14401) low 0.860 (n 4972) | DiD +0.0740 [-0.0336, +0.1815] p 0.178 G 1083  -> uninformative (<40 concussed in smaller cell)
+  vs uninjured    FE : conc high 0.199 (n 136) low 0.062 (n 32) | comp high 0.922 (n 14401) low 0.860 (n 4972) | DiD +0.0630 [-0.0466, +0.1727] p 0.260 G 1083
+  vs other-injury raw: conc high 0.199 (n 136) low 0.062 (n 32) | comp high 0.711 (n 1605) low 0.610 (n 513) | DiD +0.0353 [-0.0823, +0.1529] p 0.557 G 918  -> uninformative (<40 concussed in smaller cell)
+  vs other-injury FE : conc high 0.199 (n 136) low 0.062 (n 32) | comp high 0.711 (n 1605) low 0.610 (n 513) | DiD +0.0346 [-0.0844, +0.1536] p 0.568 G 918
+
+[m4] Final REG week: own team unsettled vs settled 
+  vs uninjured    raw: conc high 0.000 (n 1) low 0.000 (n 1) | comp high 0.827 (n 526) low 0.664 (n 432) | DiD -0.1626 [-0.2623, -0.0630] p 0.001 G 89  -> uninformative (<40 concussed in smaller cell)
+  vs uninjured    FE : conc high 0.000 (n 1) low 0.000 (n 1) | comp high 0.827 (n 526) low 0.664 (n 432) | DiD -0.1304 [-0.3270, +0.0663] p 0.194 G 89
+  vs other-injury raw: conc high 0.000 (n 1) low 0.000 (n 1) | comp high 0.596 (n 52) low 0.353 (n 17) | DiD -0.2432 [-0.4933, +0.0069] p 0.057 G 41  -> uninformative (<40 concussed in smaller cell)
+  vs other-injury FE : conc high 0.000 (n 1) low 0.000 (n 1) | comp high 0.596 (n 52) low 0.353 (n 17) | DiD -0.5890 [-1.3667, +0.1886] p 0.138 G 41
+
+[m4b] Final REG week: neither settled vs both settled (sensitivity)
+  vs uninjured    raw: conc high 0.000 (n 1) low 0.000 (n 1) | comp high 0.911 (n 214) low 0.647 (n 275) | DiD -0.2639 [-0.3865, -0.1414] p 0.000 G 47  -> uninformative (<40 concussed in smaller cell)
+  vs uninjured    FE : conc high 0.000 (n 1) low 0.000 (n 1) | comp high 0.911 (n 214) low 0.647 (n 275) | DiD -0.2506 [-0.4611, -0.0401] p 0.020 G 47
+  vs other-injury raw: conc high 0.000 (n 1) low 0.000 (n 1) | comp high 0.545 (n 22) low 0.333 (n 9) | DiD -0.2121 [-0.5920, +0.1678] p 0.274 G 18  -> uninformative (<40 concussed in smaller cell)
+  vs other-injury FE : conc high 0.000 (n 1) low 0.000 (n 1) | comp high 0.545 (n 22) low 0.333 (n 9) | DiD -0.7324 [-1.7199, +0.2550] p 0.146 G 18
+
+=== Minute of last on-field side play: (high - low) x (concussed - comparison) ===
+[m1] vs uninjured    raw: conc high 36.5 low 31.4 | comp high 57.7 low 58.1 | DiD +5.58 min [-1.30, +12.47] p 0.112
+[m1] vs uninjured    FE : conc high 36.5 low 31.4 | comp high 57.7 low 58.1 | DiD +5.48 min [-1.43, +12.39] p 0.120
+[m1] vs other-injury raw: conc high 36.5 low 31.4 | comp high 51.3 low 52.9 | DiD +6.78 min [-0.30, +13.85] p 0.060
+[m1] vs other-injury FE : conc high 36.5 low 31.4 | comp high 51.3 low 52.9 | DiD +6.77 min [-0.41, +13.95] p 0.065
+[m2] vs uninjured    raw: conc high 30.6 low 37.8 | comp high 58.1 low 57.9 | DiD -7.29 min [-21.25, +6.66] p 0.305
+[m2] vs uninjured    FE : conc high 30.6 low 37.8 | comp high 58.1 low 57.9 | DiD -6.95 min [-20.87, +6.97] p 0.328
+[m2] vs other-injury raw: conc high 30.6 low 37.8 | comp high 51.7 low 51.9 | DiD -6.93 min [-21.30, +7.44] p 0.344
+[m2] vs other-injury FE : conc high 30.6 low 37.8 | comp high 51.7 low 51.9 | DiD -6.41 min [-20.50, +7.68] p 0.373
+[m2s] vs uninjured    raw: conc high 30.6 low 36.4 | comp high 58.1 low 57.8 | DiD -6.10 min [-20.18, +7.97] p 0.395
+[m2s] vs uninjured    FE : conc high 30.6 low 36.4 | comp high 58.1 low 57.8 | DiD -5.84 min [-19.87, +8.19] p 0.415
+[m2s] vs other-injury raw: conc high 30.6 low 36.4 | comp high 51.7 low 51.6 | DiD -5.92 min [-20.43, +8.58] p 0.424
+[m2s] vs other-injury FE : conc high 30.6 low 36.4 | comp high 51.7 low 51.6 | DiD -5.47 min [-19.67, +8.74] p 0.451
+[m3] vs uninjured    raw: conc high 37.0 low 35.1 | comp high 58.1 low 57.3 | DiD +1.11 min [-4.40, +6.63] p 0.692
+[m3] vs uninjured    FE : conc high 37.0 low 35.1 | comp high 58.1 low 57.3 | DiD +1.05 min [-4.48, +6.58] p 0.709
+[m3] vs other-injury raw: conc high 37.0 low 35.1 | comp high 52.0 low 51.1 | DiD +0.96 min [-4.73, +6.65] p 0.741
+[m3] vs other-injury FE : conc high 37.0 low 35.1 | comp high 52.0 low 51.1 | DiD +1.16 min [-4.49, +6.81] p 0.687
+[m4] vs uninjured    raw: conc high 59.5 low 13.8 | comp high 56.3 low 52.5 | DiD +41.95 min [+38.97, +44.93] p 0.000
+[m4] vs uninjured    FE : conc high 59.5 low 13.8 | comp high 56.3 low 52.5 | DiD +40.94 min [+33.95, +47.93] p 0.000
+[m4] vs other-injury raw: conc high 59.5 low 13.8 | comp high 47.6 low 43.4 | DiD +41.59 min [+31.53, +51.64] p 0.000
+[m4] vs other-injury FE : conc high 59.5 low 13.8 | comp high 47.6 low 43.4 | DiD +30.60 min [+5.10, +56.10] p 0.019
+[m4b] vs uninjured    raw: conc high 59.5 low 13.8 | comp high 59.3 low 53.1 | DiD +39.56 min [+36.08, +43.04] p 0.000
+[m4b] vs uninjured    FE : conc high 59.5 low 13.8 | comp high 59.3 low 53.1 | DiD +36.71 min [+28.96, +44.46] p 0.000
+[m4b] vs other-injury raw: conc high 59.5 low 13.8 | comp high 48.7 low 44.1 | DiD +41.18 min [+24.05, +58.31] p 0.000
+[m4b] vs other-injury FE : conc high 59.5 low 13.8 | comp high 48.7 low 44.1 | DiD +27.67 min [-7.04, +62.38] p 0.118
+
+=== Concussed regulars: last-play minute by cell (median, IQR) ===
+[m1] high: n 89, median 34.1, IQR 25.3-51.4, share last play in Q1-Q2 0.427
+[m1] low : n 23, median 28.6, IQR 20.5-40.1, share last play in Q1-Q2 0.565
+[m2] high: n 5, median 28.7, IQR 28.5-43.5, share last play in Q1-Q2 0.600
+[m2] low : n 321, median 37.8, IQR 25.8-54.5, share last play in Q1-Q2 0.402
+[m2s] high: n 5, median 28.7, IQR 28.5-43.5, share last play in Q1-Q2 0.600
+[m2s] low : n 153, median 34.6, IQR 24.0-53.1, share last play in Q1-Q2 0.444
+[m3] high: n 136, median 35.9, IQR 24.3-55.4, share last play in Q1-Q2 0.456
+[m3] low : n 32, median 37.2, IQR 28.5-42.6, share last play in Q1-Q2 0.406
+[m4] high: n 1, median 59.5, IQR 59.5-59.5, share last play in Q1-Q2 0.000
+[m4] low : n 1, median 13.8, IQR 13.8-13.8, share last play in Q1-Q2 1.000
+[m4b] high: n 1, median 59.5, IQR 59.5-59.5, share last play in Q1-Q2 0.000
+[m4b] low : n 1, median 13.8, IQR 13.8-13.8, share last play in Q1-Q2 1.000
+
+=== Composition, primary measure (m1): concussed by position group and season-type ===
+m1     high  low
+grp             
+DB       40    9
+FRONT     9    2
+OL       29    8
+SKILL    11    4
+QB audit join: 80/80 diagnosed QB-games matched on (game_id, team) with the same passer; S1 finished 19, audited finished 17
+
+=== QBs 2009-2023 (descriptive): finished share by stakes cell, season-final excluded ===
+[m1] high: diagnosed  22, finished S1 6 / audited 6 (0.27, Wilson 0.13-0.48); median last-snap minute 39.4 | undiagnosed starters 2242: finished 0.886
+[m1] low : diagnosed  11, finished S1 2 / audited 2 (0.18, Wilson 0.05-0.48); median last-snap minute 47.7 | undiagnosed starters 468: finished 0.891
+[m2] high: diagnosed   1, finished S1 0 / audited 0 (0.00, Wilson 0.00-0.79); median last-snap minute 37.3 | undiagnosed starters 157: finished 0.994
+[m2] low : diagnosed  79, finished S1 19 / audited 17 (0.22, Wilson 0.14-0.32); median last-snap minute 39.6 | undiagnosed starters 7405: finished 0.907
+[m2s] high: diagnosed   1, finished S1 0 / audited 0 (0.00, Wilson 0.00-0.79); median last-snap minute 37.3 | undiagnosed starters 157: finished 0.994
+[m2s] low : diagnosed  40, finished S1 11 / audited 11 (0.28, Wilson 0.16-0.43); median last-snap minute 42.1 | undiagnosed starters 3453: finished 0.893
+[m3] high: diagnosed  35, finished S1 9 / audited 7 (0.20, Wilson 0.10-0.36); median last-snap minute 37.3 | undiagnosed starters 2775: finished 0.914
+[m3] low : diagnosed  15, finished S1 2 / audited 2 (0.13, Wilson 0.04-0.38); median last-snap minute 45.1 | undiagnosed starters 995: finished 0.871
+[m4] high: diagnosed   1, finished S1 0 / audited 0 (0.00, Wilson 0.00-0.79); median last-snap minute 29.6 | undiagnosed starters 106: finished 0.868
+[m4] low : diagnosed   0, finished S1 0 / audited 0 (nan, Wilson nan-nan); median last-snap minute nan | undiagnosed starters 81: finished 0.605
+[m4b] high: diagnosed   1, finished S1 0 / audited 0 (0.00, Wilson 0.00-0.79); median last-snap minute 29.6 | undiagnosed starters 43: finished 0.930
+[m4b] low : diagnosed   0, finished S1 0 / audited 0 (nan, Wilson nan-nan); median last-snap minute nan | undiagnosed starters 53: finished 0.547
+
+done.

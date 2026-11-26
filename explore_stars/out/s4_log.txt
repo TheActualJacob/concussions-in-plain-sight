@@ -1,0 +1,24 @@
+primary D2 triple +0.0346 (se 0.0147); star DiD +0.0268
+
+(a) exits (miss = 1 rows) per at-risk concussed player-game
+  star: at-risk pg 55; pg with an exit row pre 4, post 11; distinct games with a post exit 11
+  non-star: at-risk pg 152; pg with an exit row pre 18, post 9; distinct games with a post exit 8
+
+(b) star-label permutation (5000 draws, seed 20261102; 55 star of 207 at-risk concussed pg): obs +0.0346, null mean -0.0005, null 95% [-0.0291, +0.0274], two-sided p 0.0148; one-sided P(null >= obs) 0.0070
+
+(c) window sensitivity (forward crossing / placebo), triple and star-only DiD, CR1 game
+  W=3 forward  triple +4.65 pp (p 0.012); star +3.03 pp (p 0.061)
+  W=3 placebo  triple -0.45 pp (p 0.693); star -1.24 pp (p 0.119)
+  W=5 forward  triple +3.46 pp (p 0.019); star +2.68 pp (p 0.035)
+  W=5 placebo  triple +0.68 pp (p 0.652); star +1.12 pp (p 0.393)
+  W=8 forward  triple +1.52 pp (p 0.212); star +1.62 pp (p 0.128)
+  W=8 placebo  triple +0.91 pp (p 0.413); star +1.43 pp (p 0.135)
+
+(d) leave-one-season-out, primary D2 triple (pp)
+  -2016: +3.36 (p 0.051); -2017: +3.11 (p 0.028); -2018: +3.60 (p 0.022); -2019: +3.71 (p 0.014); -2020: +3.93 (p 0.019); -2021: +3.08 (p 0.038); -2022: +4.07 (p 0.013); -2023: +2.81 (p 0.069)
+
+(e) unsplit event-study DiD (all concussed regulars): +0.28 pp [-1.00, +1.55], p 0.670
+
+(f) relative-time trend control (group-specific linear slope in minutes, per stratum): star DiD +1.71 pp (p 0.397); non-star -3.67 (p 0.032); triple +5.37 pp [+0.20, +10.55], p 0.042
+
+done 18s

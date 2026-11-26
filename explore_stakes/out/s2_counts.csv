@@ -1,0 +1,7 @@
+measure,label,conc_high,uninj_high,oth_high,conc_low,uninj_low,oth_low,min_conc,informative
+m1,Playoff contention (wk>=10): contending vs out,89,12059,1194,23,1907,216,23,False
+m2,Postseason vs regular season (all weeks),5,917,82,321,37370,4030,5,False
+m2s,Postseason vs regular season wk>=10,5,917,82,153,17895,1802,5,False
+m3,Expected closeness |spread|<=3 vs >=10,136,14401,1605,32,4972,513,32,False
+m4,Final REG week: own team unsettled vs settled,1,526,52,1,432,17,1,False
+m4b,Final REG week: neither settled vs both settled,1,214,22,1,275,9,1,False

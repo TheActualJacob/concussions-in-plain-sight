@@ -1,0 +1,6 @@
+definition,conc_star,conc_nonstar,uninj_star,uninj_nonstar
+star_c,85,241,10794,30177
+star_c_lag1,76,250,10104,30867
+star_c_drop,83,240,10706,29905
+star_r1,93,233,11922,29049
+star_snap,130,196,18464,22507

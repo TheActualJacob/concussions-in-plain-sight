@@ -1,0 +1,5 @@
+# Name-bearing check files (player names): never committed
+out/private/
+# Unit-level intermediates (player ids)
+out/work/
+__pycache__/
