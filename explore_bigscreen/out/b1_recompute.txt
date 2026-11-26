@@ -1,0 +1,50 @@
+additions to (b+fixes):
+  2009_17_SF_STL     LA   screen:confirmed         next-week listing: N
+  2009_17_PIT_MIA    MIA  enum:confirmed           next-week listing: N
+  2010_08_MIN_NE     MIN  screen:unclear/probable  next-week listing: Y
+  2013_12_NYJ_BAL    NYJ  screen:unclear/probable  next-week listing: N
+  2017_18_BUF_JAX    BUF  enum:confirmed           next-week listing: N
+  2018_17_DET_GB     GB   screen:confirmed         next-week listing: N
+  2019_18_SEA_PHI    PHI  screen:confirmed         next-week listing: N
+  2020_19_BAL_BUF    BAL  screen:confirmed         next-week listing: N
+  2021_18_NO_ATL     NO   screen:unclear/probable  next-week listing: N
+  2022_03_BUF_MIA    MIA  enum:unclear/probable    next-week listing: Y
+  2022_18_ARI_SF     ARI  screen:unclear/probable  next-week listing: N
+  2023_13_DET_NO     NO   screen:confirmed         next-week listing: Y
+{'a': 80, 'b_fixes': 95, 'd': 102, 'e': 108, 'd_listed': 96}
+
+=== S4 (DEV) ===
+[(a) paper labels | 2009-2023] DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+[(a) paper labels | 2009-2012] DiD +7.0 pp | indep p 0.552 | game-cl p 0.492 (G=17) | cells n/k DECIDED-V:9/1, DECIDED-Q:60/1, CLOSE-V:19/1, CLOSE-Q:175/5
+[(a) paper labels | 2013-2023] DiD +19.4 pp | indep p 0.054 | game-cl p 0.049 (G=61) | cells n/k DECIDED-V:22/6, DECIDED-Q:251/9, CLOSE-V:62/4, CLOSE-Q:741/16
+[(b+fixes) Head check | 2009-2023] DiD +7.0 pp | indep p 0.308 | game-cl p 0.279 (G=93) | cells n/k DECIDED-V:39/7, DECIDED-Q:357/13, CLOSE-V:106/10, CLOSE-Q:1090/23
+[(b+fixes) Head check | 2009-2012] DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7
+[(b+fixes) Head check | 2013-2023] DiD +13.5 pp | indep p 0.144 | game-cl p 0.126 (G=62) | cells n/k DECIDED-V:23/5, DECIDED-Q:263/10, CLOSE-V:61/4, CLOSE-Q:748/16
+[(d) + screen + enumeration (primary) | 2009-2023] DiD +6.4 pp | indep p 0.326 | game-cl p 0.300 (G=99) | cells n/k DECIDED-V:41/7, DECIDED-Q:379/16, CLOSE-V:115/10, CLOSE-Q:1151/26
+[(d) + screen + enumeration (primary) | 2009-2012] DiD -0.7 pp | indep p 0.944 | game-cl p 0.939 (G=32) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:49/6, CLOSE-Q:355/8
+[(d) + screen + enumeration (primary) | 2013-2023] DiD +11.6 pp | indep p 0.177 | game-cl p 0.161 (G=67) | cells n/k DECIDED-V:25/5, DECIDED-Q:285/13, CLOSE-V:66/4, CLOSE-Q:796/18
+[(e) + unclear/probable | 2009-2023] DiD +7.7 pp | indep p 0.249 | game-cl p 0.229 (G=105) | cells n/k DECIDED-V:42/8, DECIDED-Q:391/17, CLOSE-V:118/11, CLOSE-Q:1228/29
+[(e) + unclear/probable | 2009-2012] DiD -1.5 pp | indep p 0.874 | game-cl p 0.863 (G=33) | cells n/k DECIDED-V:16/2, DECIDED-Q:102/4, CLOSE-V:49/6, CLOSE-Q:377/8
+[(e) + unclear/probable | 2013-2023] DiD +13.8 pp | indep p 0.122 | game-cl p 0.115 (G=72) | cells n/k DECIDED-V:26/6, DECIDED-Q:289/13, CLOSE-V:69/5, CLOSE-Q:851/21
+[(d-listed) additions with a next-week listing only | 2009-2023] DiD +6.0 pp | indep p 0.365 | game-cl p 0.340 (G=94) | cells n/k DECIDED-V:41/7, DECIDED-Q:373/14, CLOSE-V:106/10, CLOSE-Q:1091/23
+[(d-listed) additions with a next-week listing only | 2009-2012] DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7
+[(d-listed) additions with a next-week listing only | 2013-2023] DiD +11.6 pp | indep p 0.181 | game-cl p 0.168 (G=63) | cells n/k DECIDED-V:25/5, DECIDED-Q:279/11, CLOSE-V:61/4, CLOSE-Q:749/16
+
+=== S3 (DEV): DIAG-STAY and DIAG-LOWER ===
+[(a) paper labels | 2009-2023] DIAG-STAY -0.334 (p 0.0016, n 35) | DIAG-LOWER -0.268 (p 0.027)
+[(a) paper labels | 2013-2023] DIAG-STAY -0.341 (p 0.0039, n 30) | DIAG-LOWER -0.278 (p 0.055)
+[(b+fixes) Head check | 2009-2023] DIAG-STAY -0.257 (p 0.0241, n 43) | DIAG-LOWER -0.191 (p 0.138)
+[(b+fixes) Head check | 2013-2023] DIAG-STAY -0.332 (p 0.0037, n 32) | DIAG-LOWER -0.268 (p 0.058)
+[(d) + screen + enumeration (primary) | 2009-2023] DIAG-STAY -0.162 (p 0.2511, n 46) | DIAG-LOWER -0.097 (p 0.529)
+[(d) + screen + enumeration (primary) | 2013-2023] DIAG-STAY -0.214 (p 0.2000, n 34) | DIAG-LOWER -0.151 (p 0.418)
+[(e) + unclear/probable | 2009-2023] DIAG-STAY -0.200 (p 0.1536, n 48) | DIAG-LOWER -0.134 (p 0.379)
+[(e) + unclear/probable | 2013-2023] DIAG-STAY -0.261 (p 0.1122, n 36) | DIAG-LOWER -0.197 (p 0.283)
+[(d-listed) additions with a next-week listing only | 2009-2023] DIAG-STAY -0.160 (p 0.2761, n 44) | DIAG-LOWER -0.095 (p 0.551)
+[(d-listed) additions with a next-week listing only | 2013-2023] DIAG-STAY -0.200 (p 0.2430, n 33) | DIAG-LOWER -0.137 (p 0.471)
+
+=== Finishing (news) ===
+[(a) paper labels] 17/80 finished (21.2%); unknown 0
+[(b+fixes) Head check] 19/95 finished (20.0%); unknown 0
+[(d) + screen + enumeration (primary)] 19/102 finished (18.6%); unknown 0
+[(e) + unclear/probable] 20/108 finished (18.5%); unknown 1
+[(d-listed) additions with a next-week listing only] 19/96 finished (19.8%); unknown 0

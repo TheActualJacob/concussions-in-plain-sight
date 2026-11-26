@@ -1,0 +1,58 @@
+=== H4: S3 (extra EPA/dropback change after first violent hit, DIAG - STAY) under label sets (DEV) ===
+[(a) paper labels | 2009-2023] DIAG n= 35 | DIAG-STAY -0.3339 p 0.0016 (STAY n=5561) | DIAG-LOWER -0.2675 p 0.0275 | LOWER-STAY -0.0664 p 0.2767 | DIAG-allundiag -0.3325 p 0.0016
+[(a) paper labels | 2009-2012] DIAG n=  5 | DIAG-STAY -0.2581 p 0.2633 (STAY n=1422) | DIAG-LOWER -0.1735 p 0.4761 | LOWER-STAY -0.0846 p 0.3011 | DIAG-allundiag -0.2554 p 0.2682
+[(a) paper labels | 2013-2023] DIAG n= 30 | DIAG-STAY -0.3410 p 0.0039 (STAY n=4139) | DIAG-LOWER -0.2776 p 0.0550 | LOWER-STAY -0.0634 p 0.4539 | DIAG-allundiag -0.3398 p 0.0040
+
+[(b) + confirmed (primary) | 2009-2023] DIAG n= 41 | DIAG-STAY -0.2597 p 0.0273 (STAY n=5555) | DIAG-LOWER -0.1935 p 0.1425 | LOWER-STAY -0.0662 p 0.2780 | DIAG-allundiag -0.2582 p 0.0281
+[(b) + confirmed (primary) | 2009-2012] DIAG n= 11 | DIAG-STAY -0.0399 p 0.8925 (STAY n=1416) | DIAG-LOWER +0.0441 p 0.8852 | LOWER-STAY -0.0840 p 0.3045 | DIAG-allundiag -0.0373 p 0.8996
+[(b) + confirmed (primary) | 2013-2023] DIAG n= 30 | DIAG-STAY -0.3410 p 0.0039 (STAY n=4139) | DIAG-LOWER -0.2776 p 0.0550 | LOWER-STAY -0.0634 p 0.4539 | DIAG-allundiag -0.3398 p 0.0040
+
+[(c) + confirmed + UNCLEAR | 2009-2023] DIAG n= 42 | DIAG-STAY -0.2589 p 0.0241 (STAY n=5554) | DIAG-LOWER -0.1926 p 0.1366 | LOWER-STAY -0.0663 p 0.2777 | DIAG-allundiag -0.2574 p 0.0249
+[(c) + confirmed + UNCLEAR | 2009-2012] DIAG n= 11 | DIAG-STAY -0.0399 p 0.8925 (STAY n=1416) | DIAG-LOWER +0.0441 p 0.8852 | LOWER-STAY -0.0840 p 0.3045 | DIAG-allundiag -0.0373 p 0.8996
+[(c) + confirmed + UNCLEAR | 2013-2023] DIAG n= 31 | DIAG-STAY -0.3370 p 0.0032 (STAY n=4138) | DIAG-LOWER -0.2735 p 0.0533 | LOWER-STAY -0.0635 p 0.4535 | DIAG-allundiag -0.3358 p 0.0033
+
+[(b+fixes) primary + eval drop + bye | 2009-2023] DIAG n= 43 | DIAG-STAY -0.2570 p 0.0241 (STAY n=5553) | DIAG-LOWER -0.1908 p 0.1382 | LOWER-STAY -0.0663 p 0.2775 | DIAG-allundiag -0.2556 p 0.0249
+[(b+fixes) primary + eval drop + bye | 2009-2012] DIAG n= 11 | DIAG-STAY -0.0399 p 0.8925 (STAY n=1416) | DIAG-LOWER +0.0441 p 0.8852 | LOWER-STAY -0.0840 p 0.3045 | DIAG-allundiag -0.0373 p 0.8996
+[(b+fixes) primary + eval drop + bye | 2013-2023] DIAG n= 32 | DIAG-STAY -0.3317 p 0.0037 (STAY n=4137) | DIAG-LOWER -0.2682 p 0.0579 | LOWER-STAY -0.0635 p 0.4533 | DIAG-allundiag -0.3305 p 0.0038
+
+[(c+fixes) | 2009-2023] DIAG n= 44 | DIAG-STAY -0.2564 p 0.0213 (STAY n=5552) | DIAG-LOWER -0.1900 p 0.1326 | LOWER-STAY -0.0663 p 0.2772 | DIAG-allundiag -0.2549 p 0.0221
+[(c+fixes) | 2009-2012] DIAG n= 11 | DIAG-STAY -0.0399 p 0.8925 (STAY n=1416) | DIAG-LOWER +0.0441 p 0.8852 | LOWER-STAY -0.0840 p 0.3045 | DIAG-allundiag -0.0373 p 0.8996
+[(c+fixes) | 2013-2023] DIAG n= 33 | DIAG-STAY -0.3282 p 0.0031 (STAY n=4136) | DIAG-LOWER -0.2647 p 0.0563 | LOWER-STAY -0.0636 p 0.4529 | DIAG-allundiag -0.3271 p 0.0032
+
+[ref: + all 'Head' (audit M1) | 2009-2023] DIAG n= 42 | DIAG-STAY -0.2589 p 0.0241 (STAY n=5554) | DIAG-LOWER -0.1926 p 0.1366 | LOWER-STAY -0.0663 p 0.2777 | DIAG-allundiag -0.2574 p 0.0249
+[ref: + all 'Head' (audit M1) | 2009-2012] DIAG n= 11 | DIAG-STAY -0.0399 p 0.8925 (STAY n=1416) | DIAG-LOWER +0.0441 p 0.8852 | LOWER-STAY -0.0840 p 0.3045 | DIAG-allundiag -0.0373 p 0.8996
+[ref: + all 'Head' (audit M1) | 2013-2023] DIAG n= 31 | DIAG-STAY -0.3370 p 0.0032 (STAY n=4138) | DIAG-LOWER -0.2735 p 0.0533 | LOWER-STAY -0.0635 p 0.4535 | DIAG-allundiag -0.3358 p 0.0033
+
+[ref: + all 'Head' + eval + bye | 2009-2023] DIAG n= 44 | DIAG-STAY -0.2564 p 0.0213 (STAY n=5552) | DIAG-LOWER -0.1900 p 0.1326 | LOWER-STAY -0.0663 p 0.2772 | DIAG-allundiag -0.2549 p 0.0221
+[ref: + all 'Head' + eval + bye | 2009-2012] DIAG n= 11 | DIAG-STAY -0.0399 p 0.8925 (STAY n=1416) | DIAG-LOWER +0.0441 p 0.8852 | LOWER-STAY -0.0840 p 0.3045 | DIAG-allundiag -0.0373 p 0.8996
+[ref: + all 'Head' + eval + bye | 2013-2023] DIAG n= 33 | DIAG-STAY -0.3282 p 0.0031 (STAY n=4136) | DIAG-LOWER -0.2647 p 0.0563 | LOWER-STAY -0.0636 p 0.4529 | DIAG-allundiag -0.3271 p 0.0032
+
+reproduction check vs make_fig1 / audit a5 U0 strict (-0.3339, p 0.0016, n 35; DIAG-LOWER -0.2675) and a8 (-0.3325 vs all undiagnosed): OK
+
+The 15 'Head' QB-games in the S3 frame (eligible = first violent hit with >=3 dropbacks each side):
+  2009_06_BUF_NYJ    CONCUSSION_THIS_GAME   not eligible (no first violent hit with >=3 dropbacks either side)
+  2009_11_ARI_STL    CONCUSSION_THIS_GAME   group under (a) STAY  pre +0.538 (n 6) post +1.111 (n 13) delta +0.573
+  2009_11_PIT_KC     CONCUSSION_THIS_GAME   group under (a) STAY  pre +0.342 (n 38) post -0.144 (n 6) delta -0.486
+  2010_04_CHI_NYG    CONCUSSION_THIS_GAME   not eligible (no first violent hit with >=3 dropbacks either side)
+  2010_07_ARI_SEA    CONCUSSION_THIS_GAME   group under (a) STAY  pre -0.783 (n 11) post -0.924 (n 6) delta -0.141
+  2010_08_SEA_OAK    CONCUSSION_THIS_GAME   not eligible (no first violent hit with >=3 dropbacks either side)
+  2010_13_STL_ARI    CONCUSSION_THIS_GAME   group under (a) STAY  pre +0.028 (n 12) post -1.113 (n 8) delta -1.140
+  2011_03_PIT_IND    CONCUSSION_THIS_GAME   not eligible (no first violent hit with >=3 dropbacks either side)
+  2011_14_CLE_PIT    CONCUSSION_THIS_GAME   group under (a) STAY  pre +0.389 (n 12) post -0.364 (n 25) delta -0.753
+  2011_14_SF_ARI     CONCUSSION_THIS_GAME   not eligible (no first violent hit with >=3 dropbacks either side)
+  2011_14_PHI_MIA    CONCUSSION_THIS_GAME   not eligible (no first violent hit with >=3 dropbacks either side)
+  2012_05_ATL_WAS    CONCUSSION_THIS_GAME   not eligible (no first violent hit with >=3 dropbacks either side)
+  2012_08_OAK_KC     CONCUSSION_THIS_GAME   not eligible (no first violent hit with >=3 dropbacks either side)
+  2012_12_PIT_CLE    CONCUSSION_THIS_GAME   group under (a) STAY  pre -2.513 (n 3) post -0.136 (n 26) delta +2.377
+  2016_08_KC_IND     UNCLEAR                group under (a) STAY  pre +0.648 (n 6) post +0.321 (n 13) delta -0.326
+
+Primary (b): leave-one-out over the added (newly DIAG) eligible games:
+  without 2009_11_ARI_STL   : S3 -0.2830 p 0.0166 (DIAG n=40)
+  without 2009_11_PIT_KC    : S3 -0.2565 p 0.0333 (DIAG n=40)
+  without 2010_07_ARI_SEA   : S3 -0.2652 p 0.0277 (DIAG n=40)
+  without 2010_13_STL_ARI   : S3 -0.2402 p 0.0434 (DIAG n=40)
+  without 2011_14_CLE_PIT   : S3 -0.2498 p 0.0376 (DIAG n=40)
+  without 2012_12_PIT_CLE   : S3 -0.3281 p 0.0008 (DIAG n=40)
+  (b) DIAG median delta -0.4191 vs STAY median -0.1037; (a) DIAG median -0.4191 -- medians are descriptive only
+
+saved explore_headlabels/out/h4_s3.csv, h4_s3_head_games.csv, h4_s3_loo_added_b.csv

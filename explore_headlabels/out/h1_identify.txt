@@ -1,0 +1,69 @@
+=== H1: QB-games added by 'Head' listings (DEV) === added 15, removed 0
+
+2011_03_PIT_IND  gsis 00-0003292  team IND  name K.Collins  (listing week 4)
+    wk3 IND QB status=Questionable rep1=Shoulder rep2=None pr1=Shoulder pr2=None practice=Full Participation in Practice
+    wk4 IND QB status=Questionable rep1=Head rep2=None pr1=Head pr2=None practice=Did Not Participate In Practice
+    wk5 IND QB status=Questionable rep1=Concussion rep2=None pr1=Concussion pr2=None practice=Limited Participation in Practice
+    wk6 IND QB status=Questionable rep1=Concussion rep2=None pr1=Concussion pr2=None practice=Limited Participation in Practice
+
+2010_08_SEA_OAK  gsis 00-0007091  team SEA  name M.Hasselbeck  (listing week 9)
+    wk9 SEA QB status=Out rep1=Head rep2=None pr1=Head pr2=None practice=Out (Definitely Will Not Play)
+    wk11 SEA QB status=Probable rep1=left Wrist rep2=None pr1=left Wrist pr2=None practice=Full Participation in Practice
+
+2009_11_ARI_STL  gsis 00-0017200  team ARI  name K.Warner  (listing week 12)
+    wk12 ARI QB status=Questionable rep1=Head rep2=None pr1=Head pr2=None practice=Full Participation in Practice
+    wk13 ARI QB status=Questionable rep1=Head rep2=None pr1=Head pr2=None practice=Full Participation in Practice
+
+2009_11_PIT_KC  gsis 00-0022924  team PIT  name B.Roethlisberger  (listing week 12)
+    wk12 PIT QB status=Questionable rep1=Head rep2=None pr1=Head pr2=None practice=Full Participation in Practice
+    wk13 PIT QB status=Probable rep1=Head rep2=None pr1=Head pr2=None practice=Full Participation in Practice
+
+2016_08_KC_IND  gsis 00-0023436  team KC  name A.Smith  (listing week 9)
+    wk9 KC QB status=Out rep1=Head rep2=Ear pr1=Head pr2=Ear practice=Limited Participation in Practice
+    wk10 KC QB status=None rep1=None rep2=None pr1=Head pr2=Ear practice=Full Participation in Practice
+
+2010_13_STL_ARI  gsis 00-0023645  team ARI  name D.Anderson  (listing week 14)
+    wk14 ARI QB status=Doubtful rep1=Head rep2=None pr1=Head pr2=None practice=Did Not Participate In Practice
+    wk15 ARI QB status=Doubtful rep1=Head rep2=None pr1=Head pr2=None practice=Did Not Participate In Practice
+    wk16 ARI QB status=Probable rep1=Head rep2=Illness pr1=Head pr2=Illness practice=Full Participation in Practice
+
+2010_04_CHI_NYG  gsis 00-0024226  team CHI  name J.Cutler  (listing week 5)
+    wk5 CHI QB status=Out rep1=Head rep2=None pr1=Head pr2=None practice=Limited Participation in Practice
+    wk6 CHI QB status=None rep1=None rep2=None pr1=Head pr2=None practice=Full Participation in Practice
+
+2012_08_OAK_KC  gsis 00-0025409  team KC  name B.Quinn  (listing week 9)
+    wk9 KC QB status=Out rep1=Head rep2=None pr1=Head pr2=None practice=Out (Definitely Will Not Play)
+    wk10 KC QB status=Out rep1=Head rep2=None pr1=Head pr2=None practice=Out (Definitely Will Not Play)
+    wk11 KC QB status=Questionable rep1=Head rep2=None pr1=Head pr2=None practice=Full Participation in Practice
+
+2011_14_SF_ARI  gsis 00-0025423  team ARI  name K.Kolb  (listing week 15)
+    wk13 ARI QB status=Probable rep1=Toe rep2=None pr1=Toe pr2=None practice=Full Participation in Practice
+    wk15 ARI QB status=Questionable rep1=Head rep2=None pr1=Head pr2=None practice=Limited Participation in Practice
+    wk16 ARI QB status=Questionable rep1=Head rep2=None pr1=Head pr2=None practice=Limited Participation in Practice
+    wk17 ARI QB status=Questionable rep1=Head rep2=None pr1=Head pr2=None practice=Limited Participation in Practice
+
+2009_06_BUF_NYJ  gsis 00-0025479  team BUF  name T.Edwards  (listing week 7)
+    wk7 BUF QB status=Out rep1=Head rep2=None pr1=Head pr2=None practice=Did Not Participate In Practice
+    wk8 BUF QB status=Out rep1=Head rep2=None pr1=Head pr2=None practice=Limited Participation in Practice
+
+2011_14_PHI_MIA  gsis 00-0025708  team MIA  name M.Moore  (listing week 15)
+    wk15 MIA QB status=Questionable rep1=Head rep2=Neck pr1=Head pr2=Neck practice=Limited Participation in Practice
+
+2010_07_ARI_SEA  gsis 00-0027347  team ARI  name M.Hall  (listing week 8)
+    wk8 ARI QB status=Probable rep1=Head rep2=None pr1=Head pr2=None practice=Full Participation in Practice
+
+2011_14_CLE_PIT  gsis 00-0027688  team CLE  name C.McCoy  (listing week 15)
+    wk13 CLE QB status=Probable rep1=right Elbow rep2=None pr1=right Elbow pr2=None practice=Full Participation in Practice
+    wk14 CLE QB status=Probable rep1=Knee rep2=None pr1=Knee pr2=None practice=Full Participation in Practice
+    wk15 CLE QB status=Out rep1=Head rep2=left Hand pr1=Head pr2=left Hand practice=Did Not Participate In Practice
+    wk16 CLE QB status=Out rep1=Head rep2=None pr1=Head pr2=None practice=Did Not Participate In Practice
+    wk17 CLE QB status=Out rep1=Head rep2=None pr1=Head pr2=None practice=Did Not Participate In Practice
+
+2012_05_ATL_WAS  gsis 00-0029665  team WAS  name R.Griffin  (listing week 6)
+    wk6 WAS QB status=Questionable rep1=Head rep2=None pr1=Head pr2=None practice=Full Participation in Practice
+
+2012_12_PIT_CLE  gsis 00-0029677  team CLE  name B.Weeden  (listing week 13)
+    wk11 CLE QB status=Probable rep1=Groin rep2=Thigh pr1=Groin pr2=Thigh practice=Full Participation in Practice
+    wk13 CLE QB status=Probable rep1=Head rep2=None pr1=Head pr2=None practice=Full Participation in Practice
+
+saved explore_headlabels/out/h1_head_qbgames.csv

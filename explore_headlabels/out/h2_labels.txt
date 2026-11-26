@@ -1,0 +1,31 @@
+=== H2: label sets (DEV 2009-2023) ===
+pbp seasons 2009-2023; injury seasons 2009-2023
+  (a) paper labels                           QB-games  80 | 2009-12  17 | 2013-23  63
+  (b) + confirmed (primary)                  QB-games  94 | 2009-12  31 | 2013-23  63
+  (c) + confirmed + UNCLEAR                  QB-games  95 | 2009-12  31 | 2013-23  64
+  (b+fixes) primary + eval drop + bye        QB-games  95 | 2009-12  31 | 2013-23  64
+  (c+fixes)                                  QB-games  96 | 2009-12  31 | 2013-23  65
+  ref: + all 'Head' (audit M1)               QB-games  95 | 2009-12  31 | 2013-23  64
+  ref: + all 'Head' + eval + bye             QB-games  96 | 2009-12  31 | 2013-23  65
+
+'Head'-listed QB-games (strict W-1) and news class:
+  2009_06_BUF_NYJ    BUF  00-0025479  CONCUSSION_THIS_GAME
+  2009_11_PIT_KC     PIT  00-0022924  CONCUSSION_THIS_GAME
+  2009_11_ARI_STL    ARI  00-0017200  CONCUSSION_THIS_GAME
+  2010_04_CHI_NYG    CHI  00-0024226  CONCUSSION_THIS_GAME
+  2010_07_ARI_SEA    ARI  00-0027347  CONCUSSION_THIS_GAME
+  2010_08_SEA_OAK    SEA  00-0007091  CONCUSSION_THIS_GAME
+  2010_13_STL_ARI    ARI  00-0023645  CONCUSSION_THIS_GAME
+  2011_03_PIT_IND    IND  00-0003292  CONCUSSION_THIS_GAME
+  2011_14_SF_ARI     ARI  00-0025423  CONCUSSION_THIS_GAME
+  2011_14_CLE_PIT    CLE  00-0027688  CONCUSSION_THIS_GAME
+  2011_14_PHI_MIA    MIA  00-0025708  CONCUSSION_THIS_GAME
+  2012_05_ATL_WAS    WAS  00-0029665  CONCUSSION_THIS_GAME
+  2012_08_OAK_KC     KC   00-0025409  CONCUSSION_THIS_GAME
+  2012_12_PIT_CLE    CLE  00-0029677  CONCUSSION_THIS_GAME
+  2016_08_KC_IND     KC   00-0023436  UNCLEAR
+
+fix: keys dropped from (a) by the evaluation-only fix: ['2023_08_ATL_TEN']
+fix: keys added by the bye-week W-2 attribution: ['2023_10_NO_MIN', '2017_10_PIT_IND']
+
+saved explore_headlabels/out/h2_label_sets.csv

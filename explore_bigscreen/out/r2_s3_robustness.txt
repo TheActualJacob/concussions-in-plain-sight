@@ -1,0 +1,84 @@
+S3 frame: 5720 QB-games with a first violent hit and >=3 dropbacks each side; 4708 with >=5 each side
+winsorization cut-offs (1st/99th percentile of all 5720 deltas): -1.724 / +1.561
+
+===== (a) pre-registered | 80 diagnosed QB-games, 35 in the S3 frame =====
+R0 base            DIAG-STAY -0.334 (p 0.0016; 95% CI -0.541 to -0.127; n 35 vs 5561) | DIAG-LOWER -0.268 (p 0.027; LOWER n 124)
+R0 era 2009-2012    DIAG-STAY -0.258 (p 0.2633; n 5) | DIAG-LOWER -0.173 (p 0.476)
+R0 era 2013-2023    DIAG-STAY -0.341 (p 0.0039; n 30) | DIAG-LOWER -0.278 (p 0.055)
+R1 leave-one-out   DIAG-STAY range -0.366 to -0.292; largest p 0.0036 | DIAG-LOWER range -0.299 to -0.225, largest p 0.053
+                   most negative without 2019_04_NE_BUF (-0.366, p 0.0004); least negative without 2022_16_GB_MIA (-0.292, p 0.0034)
+R2 median diff     DIAG-STAY -0.315 (95% CI -0.569 to +0.022; rank-sum p 0.0057) | DIAG-LOWER -0.255 (CI -0.551 to +0.123; p 0.054) [medians: DIAG -0.419, STAY -0.104, LOWER -0.164]
+R3 winsorized      DIAG-STAY -0.328 (p 0.0016) | DIAG-LOWER -0.262 (p 0.028) [1 DIAG deltas clipped]
+R4 windows >=5     DIAG-STAY -0.299 (p 0.0090; n 31) | DIAG-LOWER -0.228 (p 0.081; LOWER n 94)
+
+===== (b+fixes) Head check | 95 diagnosed QB-games, 43 in the S3 frame =====
+R0 base            DIAG-STAY -0.257 (p 0.0241; 95% CI -0.480 to -0.034; n 43 vs 5553) | DIAG-LOWER -0.191 (p 0.138; LOWER n 124)
+R0 era 2009-2012    DIAG-STAY -0.040 (p 0.8925; n 11) | DIAG-LOWER +0.044 (p 0.885)
+R0 era 2013-2023    DIAG-STAY -0.332 (p 0.0037; n 32) | DIAG-LOWER -0.268 (p 0.058)
+R1 leave-one-out   DIAG-STAY range -0.322 to -0.221; largest p 0.0459 | DIAG-LOWER range -0.256 to -0.155, largest p 0.219
+                   most negative without 2012_12_PIT_CLE (-0.322, p 0.0008); least negative without 2022_16_GB_MIA (-0.221, p 0.0459)
+R2 median diff     DIAG-STAY -0.315 (95% CI -0.560 to +0.017; rank-sum p 0.0075) | DIAG-LOWER -0.255 (CI -0.543 to +0.119; p 0.075) [medians: DIAG -0.419, STAY -0.104, LOWER -0.164]
+R3 winsorized      DIAG-STAY -0.271 (p 0.0085) | DIAG-LOWER -0.205 (p 0.084) [2 DIAG deltas clipped]
+R4 windows >=5     DIAG-STAY -0.292 (p 0.0042; n 38) | DIAG-LOWER -0.221 (p 0.065; LOWER n 94)
+
+===== (m) main = (b+fixes)+split | 96 diagnosed QB-games, 44 in the S3 frame =====
+R0 base            DIAG-STAY -0.160 (p 0.2761; 95% CI -0.449 to +0.128; n 44 vs 5552) | DIAG-LOWER -0.095 (p 0.551; LOWER n 124)
+R0 era 2009-2012    DIAG-STAY -0.040 (p 0.8925; n 11) | DIAG-LOWER +0.044 (p 0.885)
+R0 era 2013-2023    DIAG-STAY -0.200 (p 0.2430; n 33) | DIAG-LOWER -0.137 (p 0.471)
+R1 leave-one-out   DIAG-STAY range -0.256 to -0.123; largest p 0.3991 | DIAG-LOWER range -0.191 to -0.057, largest p 0.716
+                   most negative without 2023_13_DET_NO (-0.256, p 0.0245); least negative without 2022_16_GB_MIA (-0.123, p 0.3991)
+R2 median diff     DIAG-STAY -0.280 (95% CI -0.548 to +0.030; rank-sum p 0.0173) | DIAG-LOWER -0.219 (CI -0.522 to +0.138; p 0.126) [medians: DIAG -0.383, STAY -0.104, LOWER -0.164]
+R3 winsorized      DIAG-STAY -0.227 (p 0.0389) | DIAG-LOWER -0.161 (p 0.196) [3 DIAG deltas clipped]
+R4 windows >=5     DIAG-STAY -0.292 (p 0.0042; n 38) | DIAG-LOWER -0.221 (p 0.065; LOWER n 94)
+
+===== (d) broader screen | 102 diagnosed QB-games, 46 in the S3 frame =====
+R0 base            DIAG-STAY -0.162 (p 0.2511; 95% CI -0.439 to +0.115; n 46 vs 5550) | DIAG-LOWER -0.097 (p 0.529; LOWER n 124)
+R0 era 2009-2012    DIAG-STAY -0.017 (p 0.9486; n 12) | DIAG-LOWER +0.066 (p 0.814)
+R0 era 2013-2023    DIAG-STAY -0.214 (p 0.2000; n 34) | DIAG-LOWER -0.151 (p 0.418)
+R1 leave-one-out   DIAG-STAY range -0.254 to -0.127; largest p 0.3656 | DIAG-LOWER range -0.189 to -0.061, largest p 0.689
+                   most negative without 2023_13_DET_NO (-0.254, p 0.0207); least negative without 2022_16_GB_MIA (-0.127, p 0.3656)
+R2 median diff     DIAG-STAY -0.280 (95% CI -0.553 to +0.033; rank-sum p 0.0153) | DIAG-LOWER -0.219 (CI -0.527 to +0.145; p 0.121) [medians: DIAG -0.383, STAY -0.104, LOWER -0.164]
+R3 winsorized      DIAG-STAY -0.226 (p 0.0331) | DIAG-LOWER -0.160 (p 0.186) [3 DIAG deltas clipped]
+R4 windows >=5     DIAG-STAY -0.292 (p 0.0042; n 38) | DIAG-LOWER -0.221 (p 0.065; LOWER n 94)
+
+===== (d-fix) broader screen, retro filter fixed | 103 diagnosed QB-games, 46 in the S3 frame =====
+R0 base            DIAG-STAY -0.162 (p 0.2511; 95% CI -0.439 to +0.115; n 46 vs 5550) | DIAG-LOWER -0.097 (p 0.529; LOWER n 124)
+R0 era 2009-2012    DIAG-STAY -0.017 (p 0.9486; n 12) | DIAG-LOWER +0.066 (p 0.814)
+R0 era 2013-2023    DIAG-STAY -0.214 (p 0.2000; n 34) | DIAG-LOWER -0.151 (p 0.418)
+R1 leave-one-out   DIAG-STAY range -0.254 to -0.127; largest p 0.3656 | DIAG-LOWER range -0.189 to -0.061, largest p 0.689
+                   most negative without 2023_13_DET_NO (-0.254, p 0.0207); least negative without 2022_16_GB_MIA (-0.127, p 0.3656)
+R2 median diff     DIAG-STAY -0.280 (95% CI -0.553 to +0.033; rank-sum p 0.0153) | DIAG-LOWER -0.219 (CI -0.527 to +0.145; p 0.121) [medians: DIAG -0.383, STAY -0.104, LOWER -0.164]
+R3 winsorized      DIAG-STAY -0.226 (p 0.0331) | DIAG-LOWER -0.160 (p 0.186) [3 DIAG deltas clipped]
+R4 windows >=5     DIAG-STAY -0.292 (p 0.0042; n 38) | DIAG-LOWER -0.221 (p 0.065; LOWER n 94)
+
+reproduction check vs b1_s3.csv for (a), (b+fixes), (d), all years and 2013-2023: OK
+
+--- Decomposition of the moves between label sets (descriptive; not one of R1-R4) ---
+(a) pre-registered -> (b+fixes) Head check: +16 / -1 QB-games
+   + 2009_06_BUF_NYJ    BUF  not in the S3 frame
+   + 2009_11_PIT_KC     PIT  in frame: pre +0.342 (n 38) post -0.144 (n 6) delta -0.486
+   + 2009_11_ARI_STL    ARI  in frame: pre +0.538 (n 6) post +1.111 (n 13) delta +0.573
+   + 2010_04_CHI_NYG    CHI  not in the S3 frame
+   + 2010_07_ARI_SEA    ARI  in frame: pre -0.783 (n 11) post -0.924 (n 6) delta -0.141
+   + 2010_08_SEA_OAK    SEA  not in the S3 frame
+   + 2010_13_STL_ARI    ARI  in frame: pre +0.028 (n 12) post -1.113 (n 8) delta -1.140
+   + 2011_03_PIT_IND    IND  not in the S3 frame
+   + 2011_14_SF_ARI     ARI  not in the S3 frame
+   + 2011_14_PHI_MIA    MIA  not in the S3 frame
+   + 2011_14_CLE_PIT    CLE  in frame: pre +0.389 (n 12) post -0.364 (n 25) delta -0.753
+   + 2012_05_ATL_WAS    WAS  not in the S3 frame
+   + 2012_08_OAK_KC     KC   not in the S3 frame
+   + 2012_12_PIT_CLE    CLE  in frame: pre -2.513 (n 3) post -0.136 (n 26) delta +2.377
+   + 2017_10_PIT_IND    IND  in frame: pre +0.552 (n 13) post -0.360 (n 13) delta -0.913
+   - 2023_08_ATL_TEN    ATL  not in the S3 frame
+   + 2023_10_NO_MIN     NO   in frame: pre -0.176 (n 10) post +0.131 (n 9) delta +0.308
+(b+fixes) Head check -> (m) main = (b+fixes)+split: +1 / -0 QB-games
+   + 2023_13_DET_NO     NO   in frame: pre -2.932 (n 3) post +0.938 (n 20) delta +3.871
+(m) main = (b+fixes)+split -> (d) broader screen: +6 / -0 QB-games
+   + 2009_17_PIT_MIA    MIA  not in the S3 frame
+   + 2009_17_SF_STL     LA   in frame: pre -0.686 (n 4) post -0.528 (n 17) delta +0.158
+   + 2017_18_BUF_JAX    BUF  in frame: pre +0.449 (n 3) post -0.324 (n 35) delta -0.773
+   + 2018_17_DET_GB     GB   not in the S3 frame
+   + 2019_18_SEA_PHI    PHI  not in the S3 frame
+   + 2020_19_BAL_BUF    BAL  not in the S3 frame
+(d) without 2023_13_DET_NO, i.e. (b+fixes) + the 6 season-final games: DIAG-STAY -0.255 (p 0.0204, n 45)

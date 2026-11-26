@@ -1,0 +1,77 @@
+=== S4 (DEV): diagnosed-game DiD; p plays-independent / game-clustered; cells n/k ===
+[(a) pre-registered | 2009-2023] DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21 | 95% CI (game-cl) +0.9 to +30.1 pp
+[(a) pre-registered | 2009-2012] DiD +7.0 pp | indep p 0.552 | game-cl p 0.492 (G=17) | cells n/k DECIDED-V:9/1, DECIDED-Q:60/1, CLOSE-V:19/1, CLOSE-Q:175/5 | 95% CI (game-cl) -13.0 to +27.1 pp
+[(a) pre-registered | 2013-2023] DiD +19.4 pp | indep p 0.054 | game-cl p 0.049 (G=61) | cells n/k DECIDED-V:22/6, DECIDED-Q:251/9, CLOSE-V:62/4, CLOSE-Q:741/16 | 95% CI (game-cl) +0.1 to +38.7 pp
+[(b+fixes) Head check | 2009-2023] DiD +7.0 pp | indep p 0.308 | game-cl p 0.279 (G=93) | cells n/k DECIDED-V:39/7, DECIDED-Q:357/13, CLOSE-V:106/10, CLOSE-Q:1090/23 | 95% CI (game-cl) -5.7 to +19.6 pp
+[(b+fixes) Head check | 2009-2012] DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7 | 95% CI (game-cl) -19.6 to +15.7 pp
+[(b+fixes) Head check | 2013-2023] DiD +13.5 pp | indep p 0.144 | game-cl p 0.126 (G=62) | cells n/k DECIDED-V:23/5, DECIDED-Q:263/10, CLOSE-V:61/4, CLOSE-Q:748/16 | 95% CI (game-cl) -3.8 to +30.8 pp
+[(m) main = (b+fixes)+split | 2009-2023] DiD +6.0 pp | indep p 0.365 | game-cl p 0.340 (G=94) | cells n/k DECIDED-V:41/7, DECIDED-Q:373/14, CLOSE-V:106/10, CLOSE-Q:1091/23 | 95% CI (game-cl) -6.3 to +18.3 pp
+[(m) main = (b+fixes)+split | 2009-2012] DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7 | 95% CI (game-cl) -19.6 to +15.7 pp
+[(m) main = (b+fixes)+split | 2013-2023] DiD +11.6 pp | indep p 0.181 | game-cl p 0.168 (G=63) | cells n/k DECIDED-V:25/5, DECIDED-Q:279/11, CLOSE-V:61/4, CLOSE-Q:749/16 | 95% CI (game-cl) -4.9 to +28.2 pp
+[(d) broader screen | 2009-2023] DiD +6.4 pp | indep p 0.326 | game-cl p 0.300 (G=99) | cells n/k DECIDED-V:41/7, DECIDED-Q:379/16, CLOSE-V:115/10, CLOSE-Q:1151/26 | 95% CI (game-cl) -5.7 to +18.6 pp
+[(d) broader screen | 2009-2012] DiD -0.7 pp | indep p 0.944 | game-cl p 0.939 (G=32) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:49/6, CLOSE-Q:355/8 | 95% CI (game-cl) -18.2 to +16.8 pp
+[(d) broader screen | 2013-2023] DiD +11.6 pp | indep p 0.177 | game-cl p 0.161 (G=67) | cells n/k DECIDED-V:25/5, DECIDED-Q:285/13, CLOSE-V:66/4, CLOSE-Q:796/18 | 95% CI (game-cl) -4.6 to +27.9 pp
+[(d-fix) broader screen, retro filter fixed | 2009-2023] DiD +6.3 pp | indep p 0.336 | game-cl p 0.309 (G=100) | cells n/k DECIDED-V:41/7, DECIDED-Q:385/17, CLOSE-V:116/10, CLOSE-Q:1156/26 | 95% CI (game-cl) -5.8 to +18.4 pp
+[(d-fix) broader screen, retro filter fixed | 2009-2012] DiD -0.7 pp | indep p 0.944 | game-cl p 0.939 (G=32) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:49/6, CLOSE-Q:355/8 | 95% CI (game-cl) -18.2 to +16.8 pp
+[(d-fix) broader screen, retro filter fixed | 2013-2023] DiD +11.5 pp | indep p 0.183 | game-cl p 0.166 (G=68) | cells n/k DECIDED-V:25/5, DECIDED-Q:291/14, CLOSE-V:67/4, CLOSE-Q:801/18 | 95% CI (game-cl) -4.7 to +27.7 pp
+reproduction check vs b1_s4.csv for (a), (b+fixes), (d): OK
+
+(a) reproduction vs audit/a3: no own-dropback note 59/80 (a3: 59), no note on any play 44/80 (a3: 44), news finishers with any note 0 (a3: 0)
+
+=== S1 finishing and S2 injury notes (DEV) ===
+[(a) pre-registered] n 80 | finished (news) 17/80 (21.2%), unknown 0 | no note on own dropbacks 59/80 (73.8%) | no note on any play 44/80 (55.0%) | finishers with a note: own dropbacks 0, any play 0 of 17
+      2009-2012: finished 4/17; no note on any play 9/17
+      2013-2023: finished 13/63; no note on any play 35/63
+      exits with no note on any play: 27/63
+[(b+fixes) Head check] n 95 | finished (news) 19/95 (20.0%), unknown 0 | no note on own dropbacks 67/95 (70.5%) | no note on any play 52/95 (54.7%) | finishers with a note: own dropbacks 1, any play 1 of 19
+      2009-2012: finished 5/31; no note on any play 17/31
+      2013-2023: finished 14/64; no note on any play 35/64
+      exits with no note on any play: 34/76
+[(m) main = (b+fixes)+split] n 96 | finished (news) 19/96 (19.8%), unknown 0 | no note on own dropbacks 67/96 (69.8%) | no note on any play 52/96 (54.2%) | finishers with a note: own dropbacks 1, any play 1 of 19
+      2009-2012: finished 5/31; no note on any play 17/31
+      2013-2023: finished 14/65; no note on any play 35/65
+      exits with no note on any play: 34/77
+[(d) broader screen] n 102 | finished (news) 19/102 (18.6%), unknown 0 | no note on own dropbacks 71/102 (69.6%) | no note on any play 54/102 (52.9%) | finishers with a note: own dropbacks 1, any play 1 of 19
+      2009-2012: finished 5/33; no note on any play 18/33
+      2013-2023: finished 14/69; no note on any play 36/69
+      exits with no note on any play: 36/83
+[(d-fix) broader screen, retro filter fixed] n 103 | finished (news) 19/103 (18.4%), unknown 0 | no note on own dropbacks 71/103 (68.9%) | no note on any play 54/103 (52.4%) | finishers with a note: own dropbacks 1, any play 1 of 19
+      2009-2012: finished 5/33; no note on any play 18/33
+      2013-2023: finished 14/70; no note on any play 36/70
+      exits with no note on any play: 36/84
+reproduction check vs b1_finish.csv: OK
+
+Games whose labels differ from (a), with finish and note flags:
+        game_id team news_finished  note_own_dropbacks  note_any_play  in_a  in_b_fixes  in_m  in_d
+2009_06_BUF_NYJ  BUF             N                   1              1     0           1     1     1
+ 2009_11_PIT_KC  PIT             N                   1              1     0           1     1     1
+2009_11_ARI_STL  ARI             N                   0              0     0           1     1     1
+ 2009_17_SF_STL   LA             N                   0              0     0           0     0     1
+2009_17_PIT_MIA  MIA             N                   0              1     0           0     0     1
+2010_04_CHI_NYG  CHI             N                   0              0     0           1     1     1
+2010_07_ARI_SEA  ARI             N                   0              0     0           1     1     1
+2010_08_SEA_OAK  SEA             N                   0              0     0           1     1     1
+2010_13_STL_ARI  ARI             N                   0              0     0           1     1     1
+2011_03_PIT_IND  IND             N                   0              0     0           1     1     1
+2011_14_CLE_PIT  CLE             Y                   1              1     0           1     1     1
+ 2011_14_SF_ARI  ARI             N                   0              0     0           1     1     1
+2011_14_PHI_MIA  MIA             N                   1              1     0           1     1     1
+2012_05_ATL_WAS  WAS             N                   1              1     0           1     1     1
+ 2012_08_OAK_KC   KC             N                   1              1     0           1     1     1
+2012_12_PIT_CLE  CLE             N                   0              0     0           1     1     1
+2017_10_PIT_IND  IND             Y                   0              0     0           1     1     1
+2017_18_BUF_JAX  BUF             N                   0              1     0           0     0     1
+ 2018_17_DET_GB   GB             N                   0              0     0           0     0     1
+2019_18_SEA_PHI  PHI             N                   1              1     0           0     0     1
+2020_19_BAL_BUF  BAL             N                   1              1     0           0     0     1
+ 2022_21_SF_PHI   SF             N                   1              1     0           0     0     0
+2023_08_ATL_TEN  ATL             N                   0              0     1           0     0     0
+ 2023_10_NO_MIN   NO             N                   1              1     0           1     1     1
+ 2023_13_DET_NO   NO             N                   1              1     0           0     1     1
+
+=== News: injury recognised in game (exits) and when the concussion was identified (finishers) ===
+[(a) pre-registered] exits 63: recognised in game (news) 61, not 1, unknown/missing 1 | finishers 17: recognised in game 0; identified {'postgame': 11, 'later in week': 4, 'next day': 2}
+[(b+fixes) Head check] exits 76: recognised in game (news) 73, not 2, unknown/missing 1 | finishers 19: recognised in game 0; identified {'postgame': 13, 'later in week': 4, 'next day': 2}
+[(m) main = (b+fixes)+split] exits 77: recognised in game (news) 74, not 2, unknown/missing 1 | finishers 19: recognised in game 0; identified {'postgame': 13, 'later in week': 4, 'next day': 2}
+[(d) broader screen] exits 83: recognised in game (news) 79, not 2, unknown/missing 2 | finishers 19: recognised in game 0; identified {'postgame': 13, 'later in week': 4, 'next day': 2}
+[(d-fix) broader screen, retro filter fixed] exits 84: recognised in game (news) 79, not 2, unknown/missing 3 | finishers 19: recognised in game 0; identified {'postgame': 13, 'later in week': 4, 'next day': 2}

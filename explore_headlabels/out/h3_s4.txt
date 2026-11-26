@@ -1,0 +1,49 @@
+=== H3: S4 under head-label sets (DEV 2009-2023) ===
+[(a) paper labels | 2009-2023] QB-games 80: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21 | QB-cl p 0.036
+[(a) paper labels | 2009-2012] QB-games 17: DiD +7.0 pp | indep p 0.552 | game-cl p 0.492 (G=17) | cells n/k DECIDED-V:9/1, DECIDED-Q:60/1, CLOSE-V:19/1, CLOSE-Q:175/5 | QB-cl p 0.488
+[(a) paper labels | 2013-2023] QB-games 63: DiD +19.4 pp | indep p 0.054 | game-cl p 0.049 (G=61) | cells n/k DECIDED-V:22/6, DECIDED-Q:251/9, CLOSE-V:62/4, CLOSE-Q:741/16 | QB-cl p 0.050
+
+[(b) + confirmed (primary) | 2009-2023] QB-games 94: DiD +10.4 pp | indep p 0.154 | game-cl p 0.136 (G=92) | cells n/k DECIDED-V:38/8, DECIDED-Q:345/12, CLOSE-V:107/10, CLOSE-Q:1083/23 | QB-cl p 0.124
+[(b) + confirmed (primary) | 2009-2012] QB-games 31: DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7 | QB-cl p 0.806
+[(b) + confirmed (primary) | 2013-2023] QB-games 63: DiD +19.4 pp | indep p 0.054 | game-cl p 0.049 (G=61) | cells n/k DECIDED-V:22/6, DECIDED-Q:251/9, CLOSE-V:62/4, CLOSE-Q:741/16 | QB-cl p 0.050
+
+[(c) + confirmed + UNCLEAR | 2009-2023] QB-games 95: DiD +9.5 pp | indep p 0.194 | game-cl p 0.176 (G=93) | cells n/k DECIDED-V:38/8, DECIDED-Q:345/12, CLOSE-V:108/11, CLOSE-Q:1101/23 | QB-cl p 0.164
+[(c) + confirmed + UNCLEAR | 2009-2012] QB-games 31: DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7 | QB-cl p 0.806
+[(c) + confirmed + UNCLEAR | 2013-2023] QB-games 64: DiD +17.9 pp | indep p 0.079 | game-cl p 0.074 (G=62) | cells n/k DECIDED-V:22/6, DECIDED-Q:251/9, CLOSE-V:63/5, CLOSE-Q:759/16 | QB-cl p 0.076
+
+[(b+fixes) primary + eval drop + bye | 2009-2023] QB-games 95: DiD +7.0 pp | indep p 0.308 | game-cl p 0.279 (G=93) | cells n/k DECIDED-V:39/7, DECIDED-Q:357/13, CLOSE-V:106/10, CLOSE-Q:1090/23 | QB-cl p 0.259
+[(b+fixes) primary + eval drop + bye | 2009-2012] QB-games 31: DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7 | QB-cl p 0.806
+[(b+fixes) primary + eval drop + bye | 2013-2023] QB-games 64: DiD +13.5 pp | indep p 0.144 | game-cl p 0.126 (G=62) | cells n/k DECIDED-V:23/5, DECIDED-Q:263/10, CLOSE-V:61/4, CLOSE-Q:748/16 | QB-cl p 0.123
+
+[(c+fixes) | 2009-2023] QB-games 96: DiD +6.1 pp | indep p 0.376 | game-cl p 0.348 (G=94) | cells n/k DECIDED-V:39/7, DECIDED-Q:357/13, CLOSE-V:107/11, CLOSE-Q:1108/23 | QB-cl p 0.330
+[(c+fixes) | 2009-2012] QB-games 31: DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7 | QB-cl p 0.806
+[(c+fixes) | 2013-2023] QB-games 65: DiD +12.0 pp | indep p 0.201 | game-cl p 0.183 (G=63) | cells n/k DECIDED-V:23/5, DECIDED-Q:263/10, CLOSE-V:62/5, CLOSE-Q:766/16 | QB-cl p 0.180
+
+[ref: + all 'Head' (audit M1) | 2009-2023] QB-games 95: DiD +9.5 pp | indep p 0.194 | game-cl p 0.176 (G=93) | cells n/k DECIDED-V:38/8, DECIDED-Q:345/12, CLOSE-V:108/11, CLOSE-Q:1101/23 | QB-cl p 0.164
+[ref: + all 'Head' (audit M1) | 2009-2012] QB-games 31: DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7 | QB-cl p 0.806
+[ref: + all 'Head' (audit M1) | 2013-2023] QB-games 64: DiD +17.9 pp | indep p 0.079 | game-cl p 0.074 (G=62) | cells n/k DECIDED-V:22/6, DECIDED-Q:251/9, CLOSE-V:63/5, CLOSE-Q:759/16 | QB-cl p 0.076
+
+[ref: + all 'Head' + eval + bye | 2009-2023] QB-games 96: DiD +6.1 pp | indep p 0.376 | game-cl p 0.348 (G=94) | cells n/k DECIDED-V:39/7, DECIDED-Q:357/13, CLOSE-V:107/11, CLOSE-Q:1108/23 | QB-cl p 0.330
+[ref: + all 'Head' + eval + bye | 2009-2012] QB-games 31: DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7 | QB-cl p 0.806
+[ref: + all 'Head' + eval + bye | 2013-2023] QB-games 65: DiD +12.0 pp | indep p 0.201 | game-cl p 0.183 (G=63) | cells n/k DECIDED-V:23/5, DECIDED-Q:263/10, CLOSE-V:62/5, CLOSE-Q:766/16 | QB-cl p 0.180
+
+reproduction checks vs audit REPORT (a = +15.5/0.037; all-Head = +9.5/0.176; all-Head+fixes = +6.1/0.348): OK
+
+Per-game S4 rows of the 15 'Head' QB-games (analysable rows only, miss>=0, bands CLOSE/DECIDED):
+  2009_06_BUF_NYJ    CONCUSSION_THIS_GAME   DECIDED-V:0/0  DECIDED-Q:0/0  CLOSE-V:1/1  CLOSE-Q:5/0
+  2009_11_PIT_KC     CONCUSSION_THIS_GAME   DECIDED-V:0/0  DECIDED-Q:1/0  CLOSE-V:3/1  CLOSE-Q:29/0
+  2009_11_ARI_STL    CONCUSSION_THIS_GAME   DECIDED-V:0/0  DECIDED-Q:1/1  CLOSE-V:1/0  CLOSE-Q:13/0
+  2010_04_CHI_NYG    CONCUSSION_THIS_GAME   DECIDED-V:0/0  DECIDED-Q:0/0  CLOSE-V:8/1  CLOSE-Q:10/0
+  2010_07_ARI_SEA    CONCUSSION_THIS_GAME   DECIDED-V:1/1  DECIDED-Q:0/0  CLOSE-V:0/0  CLOSE-Q:10/0
+  2010_08_SEA_OAK    CONCUSSION_THIS_GAME   DECIDED-V:4/0  DECIDED-Q:13/0  CLOSE-V:3/0  CLOSE-Q:4/0
+  2010_13_STL_ARI    CONCUSSION_THIS_GAME   DECIDED-V:0/0  DECIDED-Q:0/0  CLOSE-V:1/0  CLOSE-Q:18/0
+  2011_03_PIT_IND    CONCUSSION_THIS_GAME   DECIDED-V:0/0  DECIDED-Q:0/0  CLOSE-V:0/0  CLOSE-Q:20/1
+  2011_14_SF_ARI     CONCUSSION_THIS_GAME   DECIDED-V:0/0  DECIDED-Q:0/0  CLOSE-V:1/1  CLOSE-Q:1/0
+  2011_14_CLE_PIT    CONCUSSION_THIS_GAME   DECIDED-V:0/0  DECIDED-Q:9/0  CLOSE-V:3/0  CLOSE-Q:18/0
+  2011_14_PHI_MIA    CONCUSSION_THIS_GAME   DECIDED-V:1/0  DECIDED-Q:8/1  CLOSE-V:1/0  CLOSE-Q:4/0
+  2012_05_ATL_WAS    CONCUSSION_THIS_GAME   DECIDED-V:0/0  DECIDED-Q:1/0  CLOSE-V:2/1  CLOSE-Q:12/0
+  2012_08_OAK_KC     CONCUSSION_THIS_GAME   DECIDED-V:0/0  DECIDED-Q:0/0  CLOSE-V:1/0  CLOSE-Q:4/1
+  2012_12_PIT_CLE    CONCUSSION_THIS_GAME   DECIDED-V:1/0  DECIDED-Q:1/0  CLOSE-V:1/0  CLOSE-Q:19/0
+  2016_08_KC_IND     UNCLEAR                DECIDED-V:0/0  DECIDED-Q:0/0  CLOSE-V:1/1  CLOSE-Q:18/0
+
+saved explore_headlabels/out/h3_s4.csv, h3_s4_head_games.csv

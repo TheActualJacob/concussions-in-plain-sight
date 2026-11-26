@@ -1,0 +1,56 @@
+port check: exited_v1 / exited_v2 / exited_part reproduce audit/out/a4_exit_allsnaps_dev.csv on all 80 games: OK
+
+=== H5: finishing (S1) under label sets (DEV 2009-2023) ===
+[(a) paper labels                          ] n  80 | finished: news 17 (21.2%) | v2 17 | v1 19 | news-vs-v2 disagreements 0 | news finishers recognised in-game 0
+[(b) + confirmed (primary)                 ] n  94 | finished: news 18 (19.1%) | v2 20 | v1 22 | news-vs-v2 disagreements 2 | news finishers recognised in-game 0
+      disagreement: 2010_08_SEA_OAK SEA news_finished=N exited_v2=0 exited_v1=0 part=nan
+      disagreement: 2012_12_PIT_CLE CLE news_finished=N exited_v2=0 exited_v1=0 part=nan
+[(c) + confirmed + UNCLEAR                 ] n  95 | finished: news 18 (18.9%) | v2 20 | v1 22 | news-vs-v2 disagreements 2 | news finishers recognised in-game 0
+      disagreement: 2010_08_SEA_OAK SEA news_finished=N exited_v2=0 exited_v1=0 part=nan
+      disagreement: 2012_12_PIT_CLE CLE news_finished=N exited_v2=0 exited_v1=0 part=nan
+[(b+fixes) primary + eval drop + bye       ] n  95 | finished: news 19 (20.0%) | v2 21 | v1 23 | news-vs-v2 disagreements 2 | news finishers recognised in-game 0
+      disagreement: 2010_08_SEA_OAK SEA news_finished=N exited_v2=0 exited_v1=0 part=nan
+      disagreement: 2012_12_PIT_CLE CLE news_finished=N exited_v2=0 exited_v1=0 part=nan
+[(c+fixes)                                 ] n  96 | finished: news 19 (19.8%) | v2 21 | v1 23 | news-vs-v2 disagreements 2 | news finishers recognised in-game 0
+      disagreement: 2010_08_SEA_OAK SEA news_finished=N exited_v2=0 exited_v1=0 part=nan
+      disagreement: 2012_12_PIT_CLE CLE news_finished=N exited_v2=0 exited_v1=0 part=nan
+[ref: + all 'Head' (audit M1)              ] n  95 | finished: news 18 (18.9%) | v2 20 | v1 22 | news-vs-v2 disagreements 2 | news finishers recognised in-game 0
+      disagreement: 2010_08_SEA_OAK SEA news_finished=N exited_v2=0 exited_v1=0 part=nan
+      disagreement: 2012_12_PIT_CLE CLE news_finished=N exited_v2=0 exited_v1=0 part=nan
+[ref: + all 'Head' + eval + bye            ] n  96 | finished: news 19 (19.8%) | v2 21 | v1 23 | news-vs-v2 disagreements 2 | news finishers recognised in-game 0
+      disagreement: 2010_08_SEA_OAK SEA news_finished=N exited_v2=0 exited_v1=0 part=nan
+      disagreement: 2012_12_PIT_CLE CLE news_finished=N exited_v2=0 exited_v1=0 part=nan
+reproduction check (a): 17/80 news, 17 v2, 19 v1: OK
+
+era split (news-finished):
+           set  n_0912  fin_0912  n_1323  fin_1323
+             a      17         4      63        13
+             b      31         5      63        13
+             c      31         5      64        13
+       b_fixes      31         5      64        14
+       c_fixes      31         5      65        14
+      head_all      31         5      64        13
+head_all_fixes      31         5      65        14
+
+The 15 'Head' games + 2 bye games + the dropped evaluation-only game:
+        game_id team     src          label_class news_finished news_injury_reported_in_game  exited_v1  exited_v2  v2_snaps_by_other_qb_after  exited_part      qb_last_snap
+2009_06_BUF_NYJ  BUF  head15 CONCUSSION_THIS_GAME             N                            Y          1          1                          35          NaN     Q2 13:45 pass
+2009_11_ARI_STL  ARI  head15 CONCUSSION_THIS_GAME             N                            Y          1          1                          16          NaN     Q2 03:12 pass
+ 2009_11_PIT_KC  PIT  head15 CONCUSSION_THIS_GAME             N                            Y          1          1                           2          NaN     Q5 12:53 pass
+2010_04_CHI_NYG  CHI  head15 CONCUSSION_THIS_GAME             N                            Y          1          1                          17          NaN     Q2 00:58 pass
+2010_07_ARI_SEA  ARI  head15 CONCUSSION_THIS_GAME             N                            Y          1          1                          17          NaN     Q3 14:13 pass
+2010_08_SEA_OAK  SEA  head15 CONCUSSION_THIS_GAME             N                            Y          0          0                           0          NaN     Q4 06:56 pass
+2010_13_STL_ARI  ARI  head15 CONCUSSION_THIS_GAME             N                            N          1          1                          12          NaN     Q3 06:46 pass
+2011_03_PIT_IND  IND  head15 CONCUSSION_THIS_GAME             N                            Y          1          1                          14          NaN     Q3 03:01 pass
+ 2011_14_SF_ARI  ARI  head15 CONCUSSION_THIS_GAME             N                            Y          1          1                          37          NaN     Q1 10:21 pass
+2011_14_PHI_MIA  MIA  head15 CONCUSSION_THIS_GAME             N                            Y          1          1                          18          NaN     Q3 01:52 pass
+2011_14_CLE_PIT  CLE  head15 CONCUSSION_THIS_GAME             Y                            N          0          0                           0          NaN     Q4 00:07 pass
+2012_05_ATL_WAS  WAS  head15 CONCUSSION_THIS_GAME             N                            Y          1          1                          10          NaN     Q3 06:22 pass
+ 2012_08_OAK_KC   KC  head15 CONCUSSION_THIS_GAME             N                            Y          1          1                          40          NaN     Q1 02:40 pass
+2012_12_PIT_CLE  CLE  head15 CONCUSSION_THIS_GAME             N                            Y          0          0                           0          NaN     Q4 05:24 pass
+ 2016_08_KC_IND   KC  head15              UNCLEAR             N                            Y          1          1                          18          1.0      Q3 11:10 run
+2017_10_PIT_IND  IND    bye2                  NaN             Y                            N          0          0                           0          0.0     Q4 04:08 pass
+2023_08_ATL_TEN  ATL paper80                  NaN             N                            Y          1          1                          25          1.0 Q2 00:28 qb_kneel
+ 2023_10_NO_MIN   NO    bye2                  NaN             N                            Y          1          1                          29          1.0     Q3 07:43 pass
+
+saved explore_headlabels/out/h5_exit_labels.csv, h5_finish.csv

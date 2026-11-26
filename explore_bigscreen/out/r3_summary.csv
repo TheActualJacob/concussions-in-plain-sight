@@ -1,0 +1,6 @@
+set,n,finished,unknown,no_note_own,no_note_any,finishers_noted_any,exits,exits_no_note_any
+a,80,17,0,59,44,0,63,27
+b_fixes,95,19,0,67,52,1,76,34
+m,96,19,0,67,52,1,77,34
+d,102,19,0,71,54,1,83,36
+d_fix,103,19,0,71,54,1,84,36

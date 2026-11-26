@@ -1,0 +1,25 @@
+=== R1: repeat-concussion splits (gap-2 pairs with a QB dropback in the week between), DEV 2009-2023 ===
+split keys, frozen 'oncussion' pattern (pre-registered fields, eval-only listing removed): 1
+split keys, 'Head' pattern (all four fields, eval-only listing removed): 1
+Head-only split keys: 0
+split keys added to (m): 1
+
+2023_13_DET_NO     NO   gsis 00-0031280 | source oncussion | listings wk 12 and wk 14, none in wk 13 (QB dropped back in wk 13) | in (b+fixes) False | in (d) True | added to (m) True
+ week team position report_primary_injury report_secondary_injury report_status practice_primary_injury practice_secondary_injury                practice_status
+   12   NO       QB                  None                    None          None              Concussion                      None Full Participation in Practice
+   14   NO       QB            Concussion     right Shoulder, rib  Questionable              Concussion       right Shoulder, rib Full Participation in Practice
+
+{'a': 80, 'b_fixes': 95, 'm': 96, 'd': 102, 'd_split': 102, 'e': 108}
+(d+split) == (d): True
+(m) - (b+fixes): ['2023_13_DET_NO']
+(d) - (m): ['2009_17_PIT_MIA', '2009_17_SF_STL', '2017_18_BUF_JAX', '2018_17_DET_GB', '2019_18_SEA_PHI', '2020_19_BAL_BUF']
+(m) - (d): []
+
+All gap-2 pairs in QB concussion listings (Head pattern, all fields, eval-only removed):
+  gsis 00-0023645 2018 team BUF: listed wk 10 and wk 12 -> team bye in week between
+  gsis 00-0023662 2012 team KC: listed wk 6 and wk 8 -> team bye in week between
+  gsis 00-0025479 2009 team BUF: listed wk 8 and wk 10 -> team bye in week between
+  gsis 00-0031280 2023 team NO: listed wk 12 and wk 14 -> SPLIT (QB dropped back in week between)
+  gsis 00-0033104 2016 team CLE: listed wk 12 and wk 14 -> team bye in week between
+  gsis 00-0034771 2019 team PIT: listed wk 6 and wk 8 -> team bye in week between
+gap-2 pairs: 6

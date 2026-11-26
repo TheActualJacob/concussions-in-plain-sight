@@ -1,0 +1,15 @@
+=== R4: CONFIRMED same-game QB concussions in the independent news enumeration: 99 ===
+(a) pre-registered                            contains 77 of 99
+(b+fixes) Head check                          contains 91 of 99
+(m) main = (b+fixes)+split                    contains 92 of 99
+(d) broader screen                            contains 97 of 99
+(d-fix) broader screen, retro filter fixed    contains 98 of 99
+
+CONFIRMED enumerated concussions not in (m):
+  2009_17_PIT_MIA MIA: week 17, team's last game week 17, season-final True
+  2017_18_BUF_JAX BUF: week 18, team's last game week 18, season-final True
+  2018_17_DET_GB GB: week 17, team's last game week 17, season-final True
+  2019_18_SEA_PHI PHI: week 18, team's last game week 18, season-final True
+  2020_19_BAL_BUF BAL: week 19, team's last game week 19, season-final True
+  2021_05_NO_WAS: no QB-game key (the QB had no dropback with an identified passer id)
+  2022_21_SF_PHI SF: week 21, team's last game week 21, season-final True

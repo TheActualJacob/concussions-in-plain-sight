@@ -1,0 +1,22 @@
+confidence                     CONFIRMED  PROBABLE  RETRACTED  All
+status                                                            
+in_a                                  77         2          0   79
+in_b_fixes_only                       14         1          0   15
+in_other_headlabel_set                 0         0          1    1
+new                                    3         2          0    5
+no_dropback_or_name                    1         0          0    1
+not_game                               0         0          1    1
+screened:CONCUSSION_THIS_GAME          4         1          0    5
+screened:UNCLEAR                       0         1          0    1
+All                                   99         7          2  108
+
+src                            enum_2009_2012  enum_2013_2016  enum_2017_2020  enum_2021_2023
+status                                                                                       
+in_a                                       16              24              14              25
+in_b_fixes_only                            13               0               1               1
+in_other_headlabel_set                      0               1               0               0
+new                                         1               0               1               3
+no_dropback_or_name                         0               0               0               1
+not_game                                    0               1               0               0
+screened:CONCUSSION_THIS_GAME               1               0               3               1
+screened:UNCLEAR                            0               0               0               1
