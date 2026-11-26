@@ -1,0 +1,40 @@
+=== A4: S1 exit detection from all identifiable QB snaps, DEV 2009-2023 ===
+diagnosed QB-games: 80
+S1 v1 (dropbacks only, prereg): finished 19/80 (23.8%)
+S1 v2 (all identifiable snaps): finished 17/80 (21.2%)
+
+2016-2023 subset (participation available): 47 games
+  finished v1 10 | v2 8 | participation 8
+  v2 vs participation agreement: 47 / 47
+  v1 vs participation agreement: 45 / 47
+
+games whose label changes (v1 vs v2 or participation): 2
+ season  week         game_id        qb  exited_v1  exited_v2  v2_snaps_by_other_qb_after  exited_part  part_offsnaps_after_last qb_last_snap other_qbs_after
+   2021     8 2021_08_CAR_ATL S.Darnold          0          1                           2          1.0                      10.0 Q4 07:37 run      6-P.Walker
+   2022     4 2022_04_CHI_NYG  T.Taylor          0          1                          11          1.0                      11.0 Q4 08:55 run        OTHER_QB
+
+T.Taylor 2022 W4 check: exited_v1=0 exited_v2=1 exited_part=1.0 -> FLIPS to exited
+
+finished games under v1, detail:
+        game_id           qb  exited_v2  v2_snaps_by_other_qb_after  exited_part  part_offsnaps_after_last      qb_last_snap other_qbs_after
+ 2010_05_GB_WAS    A.Rodgers          0                           0          NaN                       NaN     Q5 12:12 pass                
+ 2010_10_CAR_TB    J.Clausen          0                           0          NaN                       NaN      Q4 00:13 run                
+ 2011_02_DAL_SF      A.Smith          0                           0          NaN                       NaN     Q5 13:16 pass                
+ 2012_16_SD_NYJ    G.McElroy          0                           0          NaN                       NaN     Q4 02:00 pass                
+2013_07_MIN_NYG    J.Freeman          0                           0          NaN                       NaN     Q4 00:23 pass                
+2013_13_JAX_CLE     B.Weeden          0                           0          NaN                       NaN     Q4 00:03 pass                
+2014_16_DET_CHI    J.Clausen          0                           0          NaN                       NaN     Q4 02:02 pass                
+2015_11_STL_BAL     C.Keenum          0                           0          NaN                       NaN     Q4 01:00 pass                
+ 2015_16_CLE_KC    J.Manziel          0                           0          NaN                       NaN     Q4 00:15 pass                
+2016_11_TEN_IND       A.Luck          0                           0          0.0                       0.0 Q4 00:39 qb_kneel                
+2017_10_LAC_JAX     P.Rivers          0                           0          0.0                       0.0     Q5 05:31 pass                
+2021_08_CAR_ATL    S.Darnold          1                           2          1.0                      10.0      Q4 07:37 run      6-P.Walker
+2021_13_NYG_MIA    M.Glennon          0                           0          0.0                       0.0 Q4 00:15 qb_spike                
+2022_04_CHI_NYG     T.Taylor          1                          11          1.0                      11.0      Q4 08:55 run        OTHER_QB
+  2022_09_LA_TB   M.Stafford          0                           0          0.0                       0.0     Q4 00:09 pass                
+ 2022_16_GB_MIA T.Tagovailoa          0                           0          0.0                       0.0     Q4 01:34 pass                
+ 2023_03_PIT_LV  J.Garoppolo          0                           0          0.0                       0.0     Q4 00:12 pass                
+ 2023_07_SF_MIN      B.Purdy          0                           0          0.0                       0.0     Q4 00:34 pass                
+2023_15_BAL_JAX   T.Lawrence          0                           0          0.0                       0.0     Q4 03:24 pass                
+
+saved audit/out/a4_exit_allsnaps_dev.csv

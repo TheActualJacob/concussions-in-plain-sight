@@ -1,0 +1,72 @@
+== 1. Week alignment (max week per season) ==
+season  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023
+pbp     21.0  21.0  21.0  21.0  21.0  21.0  21.0  21.0  21.0  21.0  21.0  21.0  22.0  22.0  22.0
+inj_ep  18.0  20.0  20.0  19.0  20.0  19.0  19.0  21.0  21.0  19.0  19.0  21.0  21.0  19.0  19.0
+
+== 2. QB concussion episodes -> strict W-1 game match ==
+cat
+matched W-1                          80
+game at W-2 (bye?)                    4
+week-1 listing (preseason/camp)       4
+played SAME week as first listing     2
+no nearby dropback game               1
+
+== 3. Injury-note regex coverage (dropback desc only) ==
+dropbacks w/ 'injured' in desc: 5827; regex matches: 5687 (97.6%)
+by season, share matched:
+season
+2009    0.97
+2010    0.96
+2011    0.98
+2012    0.97
+2013    0.96
+2014    0.96
+2015    0.95
+2016    0.97
+2017    0.99
+2018    0.98
+2019    1.00
+2020    0.99
+2021    0.99
+2022    0.98
+2023    0.98
+examples NOT matched:
+   (11:07) (Shotgun) 13-S.Hill pass short left to 88-I.Bruce to ARI 29 for 13 yards (25-B.McFadden). ARI 22 injured on the play
+   (6:05) 17-J.Delhomme pass incomplete short middle to 45-B.Hoover [56-C.Okeafor]. Delhomme injured on the play, Moore at QB
+   (14:24) (Shotgun) 8-K.Orton pass incomplete short middle to 19-E.Royal [55-T.Suggs]. #74 Ryan Harris injured on the play
+   (7:03) (No Huddle, Shotgun) 5-J.Flacco pass short right to 15-K.Washington to DEN 21 for 10 yards (55-D.Williams). Renaldo Hill (#23) of DEN injured on play.
+   (9:02) 5-J.Flacco pass short right to 85-D.Mason to BAL 36 for 4 yards (24-I.Taylor). BAL #85 Injured on the play
+   (5:36) 5-J.Flacco pass deep left to 86-T.Heap to DET 12 for 31 yards (31-P.Buchanon). #86 Todd Heap injured on play.
+
+== 4. Violent-event components by season ==
+season       2009    2010    2011    2012    2013    2014    2015    2016    2017    2018    2019    2020    2021    2022    2023
+sack       1137.0  1184.0  1246.0  1207.0  1341.0  1261.0  1250.0  1172.0  1244.0  1321.0  1341.0  1186.0  1315.0  1356.0  1459.0
+rough_pen    76.0    92.0   106.0   111.0   141.0    89.0   107.0    92.0   105.0   126.0   121.0   128.0   125.0    88.0    97.0
+violent    1154.0  1204.0  1285.0  1239.0  1371.0  1294.0  1284.0  1204.0  1286.0  1371.0  1388.0  1235.0  1322.0  1358.0  1466.0
+penalty types caught: {'Unnecessary Roughness': 917, 'Roughing the Passer': 631, 'Lowering the Head to Initiate Contact': 52, 'Lowering the Head to Make Forcible Contact': 4}
+
+== 5. Non-QB passers (trick plays) in qb_games ==
+qb-games with <=2 dropbacks: 985 of 9866; exited among them: 76%
+
+== 6. Diagnosed 'finished' games for manual review ==
+diagnosed QB-games (dev): 80, finished: 19
+ season  week         game_id passer_player_name  n_db  n_violent  last_db  team_last_db
+   2010     5  2010_05_GB_WAS          A.Rodgers    49          4       48            48
+   2010    10  2010_10_CAR_TB          J.Clausen    31          2       30            30
+   2011     2  2011_02_DAL_SF            A.Smith    30          6       29            29
+   2012    16  2012_16_SD_NYJ          G.McElroy    35         11       35            35
+   2013     7 2013_07_MIN_NYG          J.Freeman    54          1       53            53
+   2013    13 2013_13_JAX_CLE           B.Weeden    43          3       42            42
+   2014    16 2014_16_DET_CHI          J.Clausen    41          2       40            40
+   2015    11 2015_11_STL_BAL           C.Keenum    27          1       26            26
+   2015    16  2015_16_CLE_KC          J.Manziel    31          0       30            30
+   2016    11 2016_11_TEN_IND             A.Luck    30          2       29            29
+   2017    10 2017_10_LAC_JAX           P.Rivers    37          0       36            36
+   2021     8 2021_08_CAR_ATL          S.Darnold    24          0       23            24
+   2021    13 2021_13_NYG_MIA          M.Glennon    45          3       44            44
+   2022     4 2022_04_CHI_NYG           T.Taylor     3          0       16            16
+   2022     9   2022_09_LA_TB         M.Stafford    31          4       30            30
+   2022    16  2022_16_GB_MIA       T.Tagovailoa    27          2       26            26
+   2023     3  2023_03_PIT_LV        J.Garoppolo    49          4       48            48
+   2023     7  2023_07_SF_MIN            B.Purdy    30          1       29            29
+   2023    15 2023_15_BAL_JAX         T.Lawrence    44          1       43            43

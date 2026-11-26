@@ -1,0 +1,29 @@
+=== C7: era split (DEV) ===
+listing rows with 'concussion' / exact 'Head' by season, all positions:
+season  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023
+conc      99   126   158   176   232   201   341   321   320   199   273   229   229   266   269
+head      64    85    90    92     4     3     4     4     0     4     7     0     3     2     0
+QB rows:
+season  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023
+conc       2    12     6    13    10     2    20    14    10     9     4     4    10    21    20
+head       7     7     8     5     0     0     0     2     0     0     0     0     0     0     0
+
+[prereg labels] diagnosed QB-games 2009-12: 17, 2013-23: 63
+   2009-2012: DiD +7.0 pp | indep p 0.552 | game-cl p 0.492 (G=17) | cells n/k DECIDED-V:9/1, DECIDED-Q:60/1, CLOSE-V:19/1, CLOSE-Q:175/5
+   2013-2023: DiD +19.4 pp | indep p 0.054 | game-cl p 0.049 (G=61) | cells n/k DECIDED-V:22/6, DECIDED-Q:251/9, CLOSE-V:62/4, CLOSE-Q:741/16
+   2009-2023: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+
+[+Head labels] diagnosed QB-games 2009-12: 31, 2013-23: 64
+   2009-2012: DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7
+   2013-2023: DiD +17.9 pp | indep p 0.079 | game-cl p 0.074 (G=62) | cells n/k DECIDED-V:22/6, DECIDED-Q:251/9, CLOSE-V:63/5, CLOSE-Q:759/16
+   2009-2023: DiD +9.5 pp | indep p 0.194 | game-cl p 0.176 (G=93) | cells n/k DECIDED-V:38/8, DECIDED-Q:345/12, CLOSE-V:108/11, CLOSE-Q:1101/23
+
+[HEAD + EVAL + BYE labels]
+   2009-2012: DiD -2.0 pp | indep p 0.842 | game-cl p 0.826 (G=31) | cells n/k DECIDED-V:16/2, DECIDED-Q:94/3, CLOSE-V:45/6, CLOSE-Q:342/7
+   2013-2023: DiD +12.0 pp | indep p 0.201 | game-cl p 0.183 (G=63) | cells n/k DECIDED-V:23/5, DECIDED-Q:263/10, CLOSE-V:62/5, CLOSE-Q:766/16
+   2009-2023: DiD +6.1 pp | indep p 0.376 | game-cl p 0.348 (G=94) | cells n/k DECIDED-V:39/7, DECIDED-Q:357/13, CLOSE-V:107/11, CLOSE-Q:1108/23
+
+[+Head listings with status Out/Doubtful/Questionable only] QB-games 93
+   2009-2012: DiD -7.5 pp | indep p 0.397 | game-cl p 0.365 (G=29) | cells n/k DECIDED-V:14/1, DECIDED-Q:93/3, CLOSE-V:44/6, CLOSE-Q:313/7
+   2013-2023: DiD +17.9 pp | indep p 0.079 | game-cl p 0.074 (G=62) | cells n/k DECIDED-V:22/6, DECIDED-Q:251/9, CLOSE-V:63/5, CLOSE-Q:759/16
+   2009-2023: DiD +7.8 pp | indep p 0.284 | game-cl p 0.262 (G=91) | cells n/k DECIDED-V:36/7, DECIDED-Q:344/12, CLOSE-V:107/11, CLOSE-Q:1072/23

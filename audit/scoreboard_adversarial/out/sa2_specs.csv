@@ -1,0 +1,17 @@
+check,did_pp,p_indep,p_cluster_game,cells
+S4 reproduction,15.484947990730172,0.054379066044342436,0.03733220378701092,"{('CLOSE', 0): (916, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (311, 10), ('DECIDED', 1): (31, 7)}"
+"A1 diagnosed, CLOSE vs TRAIL only",18.908407937006274,0.03419086501956805,0.02202461589330871,"{('CLOSE', 0): (916, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (255, 8), ('DECIDED', 1): (27, 7)}"
+"A2 diagnosed, CLOSE vs LEAD only",-7.451691658387436,0.042893591779413744,0.03318264352828248,"{('CLOSE', 0): (916, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (56, 2), ('DECIDED', 1): (4, 0)}"
+"A3 undiagnosed QB-games, all quarters, CLOSE vs TRAIL",0.8763183364206572,0.0012495617680718506,0.001483993769730799,"{('CLOSE', 0): (114807, 522), ('CLOSE', 1): (7645, 89), ('DECIDED', 0): (52520, 383), ('DECIDED', 1): (3974, 92)}"
+"A4 undiagnosed QB-games, all quarters, CLOSE vs LEAD",-0.7337380609474112,0.006725490368528932,0.007050038527803351,"{('CLOSE', 0): (114807, 522), ('CLOSE', 1): (7645, 89), ('DECIDED', 0): (28063, 270), ('DECIDED', 1): (1706, 16)}"
+"A5 undiagnosed QB-games, Q1-3, CLOSE vs TRAIL",0.4878703707976849,0.17470294394704083,0.17376682568687551,"{('CLOSE', 0): (100800, 473), ('CLOSE', 1): (6725, 82), ('DECIDED', 0): (22201, 178), ('DECIDED', 1): (1863, 38)}"
+"A6 all QB-games, all quarters (paper reports +0.45 pp)",0.44661972501068015,0.049093729796845224,0.05237979436612572,"{('CLOSE', 0): (115723, 543), ('CLOSE', 1): (7726, 94), ('DECIDED', 0): (80894, 663), ('DECIDED', 1): (5711, 115)}"
+C0 frozen outcome on the same rows (drops final-drive rows),11.826992398950122,0.15253356325569326,0.14680936482442838,"{('CLOSE', 0): (912, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (283, 10), ('DECIDED', 1): (26, 5)}"
+C1 per dropback: QB never drops back on a later drive,5.669138813782669,0.5724286184431158,0.4779657662232713,"{('CLOSE', 0): (912, 69), ('CLOSE', 1): (81, 9), ('DECIDED', 0): (283, 61), ('DECIDED', 1): (26, 8)}"
+C2 one row per QB-drive: drive is QB's last; violent = any violent dropback in drive,11.238633442580815,0.2992990896397182,0.2602029624052208,"{('CLOSE', 0): (288, 19), ('CLOSE', 1): (76, 9), ('DECIDED', 0): (63, 9), ('DECIDED', 1): (26, 8)}"
+"C3 all QB-games Q1-3, per-dropback drive-level outcome (null check)",-0.09562965463488747,0.7746246841911071,0.7646763700016799,"{('CLOSE', 0): (101661, 746), ('CLOSE', 1): (6804, 98), ('DECIDED', 0): (43209, 908), ('DECIDED', 1): (3097, 84)}"
+D1 drop last 5 min of regulation + OT,13.093032706579125,0.13724363514041174,0.13184804386082355,"{('CLOSE', 0): (898, 20), ('CLOSE', 1): (80, 5), ('DECIDED', 0): (269, 10), ('DECIDED', 1): (24, 5)}"
+F prior-hit adjusted LPM,15.668777354429517,,0.03358211732197424,
+"G1 drop ATL 2023 (cleared, held out) + BUF 2018 (arm injury, final 2:00)",10.316535909104775,0.18886696831993505,0.15398284247006055,"{('CLOSE', 0): (892, 21), ('CLOSE', 1): (77, 5), ('DECIDED', 0): (294, 10), ('DECIDED', 1): (28, 5)}"
+G2 G1 + drop final-drive rows (no later team drive),8.153886252399264,0.30518704575644423,0.290038480806796,"{('CLOSE', 0): (888, 21), ('CLOSE', 1): (77, 5), ('DECIDED', 0): (269, 10), ('DECIDED', 1): (25, 4)}"
+G3 drop last 5 min + ATL 2023,9.432577987612737,0.2660540193681244,0.2509766076748599,"{('CLOSE', 0): (888, 20), ('CLOSE', 1): (77, 5), ('DECIDED', 0): (269, 10), ('DECIDED', 1): (23, 4)}"

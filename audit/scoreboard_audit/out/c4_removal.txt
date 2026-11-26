@@ -1,0 +1,100 @@
+=== C4: removal definition (DEV) ===
+baseline S4: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+
+-- A. ordering: play_id vs order_sequence --
+  team-games with a dropback order inversion (order_sequence decreasing in play_id order): 163 of 8120; inversions 193
+  S4 ordering by order_sequence: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+
+-- B. end-of-game truncation (rows with < 2 later team dropbacks are dropped) --
+  truncated diagnosed rows by cell: {'DECIDED-Q': 16, 'CLOSE-Q': 5, 'CLOSE-V': 3, 'DECIDED-V': 2}
+  of truncated rows, QB has a later play of any kind (passer/rusher): {'CLOSE-Q': 3, 'CLOSE-V': 2, 'DECIDED-Q': 9, 'DECIDED-V': 1}
+    2010_05_GB_WAS CLOSE-Q qtr 5.0 gsr 732 wp 0.469 n_left 1 QB later dropback 1 later any 1
+    2010_05_GB_WAS CLOSE-Q qtr 5.0 gsr 732 wp 0.474 n_left 0 QB later dropback 0 later any 0
+    2010_10_CAR_TB DECIDED-Q qtr 4.0 gsr 50 wp 0.005 n_left 1 QB later dropback 1 later any 1
+    2010_10_CAR_TB DECIDED-Q qtr 4.0 gsr 46 wp 0.006 n_left 0 QB later dropback 0 later any 1
+    2011_02_DAL_SF CLOSE-V qtr 5.0 gsr 832 wp 0.626 n_left 1 QB later dropback 1 later any 1
+    2011_02_DAL_SF CLOSE-Q qtr 5.0 gsr 796 wp 0.448 n_left 0 QB later dropback 0 later any 0
+    2012_16_SD_NYJ DECIDED-V qtr 4.0 gsr 136 wp 0.025 n_left 1 QB later dropback 1 later any 1
+    2012_16_SD_NYJ DECIDED-V qtr 4.0 gsr 120 wp 0.011 n_left 0 QB later dropback 0 later any 0
+    2013_07_MIN_NYG DECIDED-Q qtr 4.0 gsr 28 wp 0.001 n_left 1 QB later dropback 1 later any 1
+    2013_07_MIN_NYG DECIDED-Q qtr 4.0 gsr 23 wp 0.001 n_left 0 QB later dropback 0 later any 0
+    2013_13_JAX_CLE DECIDED-Q qtr 4.0 gsr 3 wp 0.139 n_left 0 QB later dropback 0 later any 0
+    2014_16_DET_CHI DECIDED-Q qtr 4.0 gsr 126 wp 0.140 n_left 1 QB later dropback 1 later any 1
+    2014_16_DET_CHI DECIDED-Q qtr 4.0 gsr 122 wp 0.109 n_left 0 QB later dropback 0 later any 0
+    2015_11_STL_BAL CLOSE-Q qtr 4.0 gsr 64 wp 0.621 n_left 1 QB later dropback 1 later any 1
+    2015_11_STL_BAL CLOSE-V qtr 4.0 gsr 60 wp 0.584 n_left 0 QB later dropback 0 later any 0
+    2016_11_TEN_IND DECIDED-Q qtr 4.0 gsr 473 wp 0.907 n_left 1 QB later dropback 1 later any 1
+    2016_11_TEN_IND DECIDED-Q qtr 4.0 gsr 155 wp 0.929 n_left 0 QB later dropback 0 later any 1
+    2017_10_LAC_JAX CLOSE-Q qtr 5.0 gsr 337 wp 0.306 n_left 1 QB later dropback 1 later any 1
+    2021_13_NYG_MIA DECIDED-Q qtr 4.0 gsr 45 wp 0.014 n_left 1 QB later dropback 1 later any 1
+    2021_13_NYG_MIA DECIDED-Q qtr 4.0 gsr 29 wp 0.010 n_left 0 QB later dropback 0 later any 1
+    2022_09_LA_TB CLOSE-V qtr 4.0 gsr 393 wp 0.674 n_left 1 QB later dropback 1 later any 1
+    2022_09_LA_TB DECIDED-Q qtr 4.0 gsr 9 wp 0.070 n_left 0 QB later dropback 0 later any 0
+    2022_16_GB_MIA DECIDED-Q qtr 4.0 gsr 94 wp 0.137 n_left 0 QB later dropback 0 later any 0
+    2023_03_PIT_LV DECIDED-Q qtr 4.0 gsr 12 wp 0.054 n_left 0 QB later dropback 0 later any 0
+    2023_15_BAL_JAX DECIDED-Q qtr 4.0 gsr 209 wp 0.006 n_left 1 QB later dropback 1 later any 1
+    2023_15_BAL_JAX DECIDED-Q qtr 4.0 gsr 204 wp 0.005 n_left 0 QB later dropback 0 later any 0
+  S4 keeping rows with exactly 1 later dropback (miss = absent from it): DiD +15.0 pp | indep p 0.056 | game-cl p 0.041 (G=78) | cells n/k DECIDED-V:32/7, DECIDED-Q:317/10, CLOSE-V:83/5, CLOSE-Q:919/21
+  S4, removal = QB never again passer/rusher in game (all later team plays): DiD +12.3 pp | indep p 0.098 | game-cl p 0.071 (G=78) | cells n/k DECIDED-V:32/6, DECIDED-Q:321/6, CLOSE-V:83/5, CLOSE-Q:919/13
+
+-- C. removals (miss==1) by cell, and how many are temporary (QB has a later dropback) --
+  removals: {'CLOSE-Q': 21, 'DECIDED-Q': 10, 'DECIDED-V': 7, 'CLOSE-V': 5}
+  QB later dropback: {'CLOSE-Q': 0, 'CLOSE-V': 0, 'DECIDED-Q': 0, 'DECIDED-V': 0} | QB later any play: {'CLOSE-Q': 8, 'CLOSE-V': 0, 'DECIDED-Q': 5, 'DECIDED-V': 1}
+
+-- D. removals where the next team dropback is in a later half (removal spans halftime) --
+   {'CLOSE-Q': 4, 'CLOSE-V': 0, 'DECIDED-Q': 0, 'DECIDED-V': 1}
+
+-- E. removals where neither next passer is a regular passer (<=5 career dev dropbacks) --
+   {'CLOSE-Q': 0, 'CLOSE-V': 0, 'DECIDED-Q': 0, 'DECIDED-V': 0}
+
+-- F. on-field validation with NFL participation data (2016-2023 dev seasons) --
+  diagnosed non-MID rows 2016-23 with both flags: 721; agreement 0.982
+  crosstab dropback-miss (rows) x on-field-miss (cols):
+miss_onfield    0   1
+miss                 
+0             693   0
+1              13  15
+  by cell, dropback-miss=1 & on-field=0 (false removals): {'DECIDED-Q': 6, 'CLOSE-Q': 5, 'CLOSE-V': 1, 'DECIDED-V': 1}
+  by cell, dropback-miss=0 & on-field=1: {}
+  S4 2016-23, dropback removal: DiD +24.8 pp | indep p 0.067 | game-cl p 0.067 (G=45) | cells n/k DECIDED-V:14/5, DECIDED-Q:179/8, CLOSE-V:46/4, CLOSE-Q:482/11
+  S4 2016-23, on-field removal (absent from next 2 offensive snaps): DiD +22.2 pp | indep p 0.079 | game-cl p 0.074 (G=45) | cells n/k DECIDED-V:14/4, DECIDED-Q:179/2, CLOSE-V:46/3, CLOSE-Q:482/6
+    disagree: 2016_04_CAR_ATL DECIDED-Q qtr 4.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 1)
+    disagree: 2016_15_LA_SEA DECIDED-Q qtr 4.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 0)
+    disagree: 2017_08_MIA_BAL DECIDED-Q qtr 2.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 1)
+    disagree: 2017_11_TB_MIA CLOSE-Q qtr 2.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 1)
+    disagree: 2018_03_TEN_JAX CLOSE-V qtr 1.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 0)
+    disagree: 2020_07_DAL_WAS DECIDED-Q qtr 3.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 1)
+    disagree: 2020_19_CLE_KC DECIDED-Q qtr 3.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 1)
+    disagree: 2021_05_NYG_DAL CLOSE-Q qtr 2.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 1)
+    disagree: 2021_15_CIN_DEN CLOSE-Q qtr 3.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 1)
+    disagree: 2022_14_KC_DEN DECIDED-Q qtr 4.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 1)
+    disagree: 2022_15_ARI_DEN CLOSE-Q qtr 3.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 1)
+    disagree: 2023_08_ATL_TEN DECIDED-V qtr 2.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 1)
+    disagree: 2023_09_MIN_ATL CLOSE-Q qtr 1.0 miss_db 1 miss_onfield 0 (QB later passer/rusher in pbp: 1)
+  dropback removals 2016-23 by cell: QB on field for ANY later offensive snap / during next 2 dropbacks:
+          on_field_later       on_field_next2_dropbacks      
+                     sum count                      sum count
+cell                                                         
+CLOSE-Q                5    11                        0    11
+CLOSE-V                1     4                        0     4
+DECIDED-Q              6     8                        0     8
+DECIDED-V              1     5                        0     5
+
+-- G. violent DECIDED removals (the 7) --
+  2010_01_CAR_NYG qb 00-0025708 qtr 4.0 clock 02:38 wp 0.0091 score_diff -13 QB later any play 0
+  2015_14_NE_HOU qb 00-0026625 qtr 4.0 clock 09:24 wp 0.0062 score_diff -21 QB later any play 0
+  2016_11_PIT_CLE qb 00-0033104 qtr 3.0 clock 00:03 wp 0.0749 score_diff -14 QB later any play 0
+  2017_16_PIT_HOU qb 00-0031800 qtr 3.0 clock 09:56 wp 0.0542 score_diff -20 QB later any play 0
+  2018_03_NYJ_CLE qb 00-0028118 qtr 2.0 clock 03:01 wp 0.1434 score_diff -14 QB later any play 0
+  2018_08_NE_BUF qb 00-0023645 qtr 4.0 clock 02:00 wp 0.0006 score_diff -19 QB later any play 0
+  2023_08_ATL_TEN qb 00-0038122 qtr 2.0 clock 01:33 wp 0.1496 score_diff -11 QB later any play 1
+  exact wp of DECIDED-V removals: [0.0006, 0.0062, 0.0091, 0.0542, 0.0749, 0.1434, 0.1496]
+  min |wp-0.5| - 0.35 among them: 0.0004
+
+-- H. DECIDED cells split by leading (wp>0.85) vs trailing (wp<0.15) --
+  leading: violent 4/0 removed; quiet 56/2 removed
+    S4 using only leading DECIDED rows: DiD -7.5 pp | indep p 0.043 | game-cl p 0.033 (G=77) | cells n/k DECIDED-V:4/0, DECIDED-Q:56/2, CLOSE-V:81/5, CLOSE-Q:916/21
+  trailing: violent 27/7 removed; quiet 255/8 removed
+    S4 using only trailing DECIDED rows: DiD +18.9 pp | indep p 0.034 | game-cl p 0.022 (G=78) | cells n/k DECIDED-V:27/7, DECIDED-Q:255/8, CLOSE-V:81/5, CLOSE-Q:916/21
+
+saved out/c4_diag_rows.csv (diagnosed dropbacks with removal context; ids only)

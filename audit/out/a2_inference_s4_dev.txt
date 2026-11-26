@@ -1,0 +1,43 @@
+=== A2: S4 inference check, DEV 2009-2023 (frozen tables) ===
+
+--- DIAG all quarters (S4 spec) ---
+  cells n: {('CLOSE', 0): 916, ('CLOSE', 1): 81, ('DECIDED', 0): 311, ('DECIDED', 1): 31}
+  rates:   ('CLOSE', 0)=0.023, ('CLOSE', 1)=0.062, ('DECIDED', 0)=0.032, ('DECIDED', 1)=0.226
+  (i)   independent plays: DiD +0.1548  se 0.0805  z 1.92  p 0.0544
+  (ii)  cluster by game:   b +0.1548  se 0.0744  z 2.08  p 0.0373  (G=78)
+  (iii) cluster by QB:     b +0.1548  se 0.0738  z 2.10  p 0.0358  (G=63)
+  violent-DECIDED plays come from 21 games (7 misses); violent-CLOSE from 46 games (5 misses)
+  (v)   wild cluster bootstrap-t (game, 9,999): t 2.08  p 0.0493
+  (vi)  pairs cluster bootstrap 95% CI: [+0.0059, +0.3116]  (5000 valid draws)
+        permutation null: mean +0.0708  sd 0.0649  5/50/95% -0.0325 / +0.0685 / +0.1813
+        centered two-sided p (|sim-mean| >= |obs-mean|): 0.1962
+  (iv)  band-path permutation (5,000): obs +0.1548  two-sided p 0.1014  one-sided p 0.1014  (5000 valid)
+
+--- DIAG Q1-3 (quarter-matched to S4-null) ---
+  cells n: {('CLOSE', 0): 869, ('CLOSE', 1): 79, ('DECIDED', 0): 161, ('DECIDED', 1): 16}
+  rates:   ('CLOSE', 0)=0.022, ('CLOSE', 1)=0.063, ('DECIDED', 0)=0.025, ('DECIDED', 1)=0.250
+  (i)   independent plays: DiD +0.1837  se 0.1124  z 1.63  p 0.1023
+  (ii)  cluster by game:   b +0.1837  se 0.1191  z 1.54  p 0.1229  (G=78)
+  (iii) cluster by QB:     b +0.1837  se 0.1220  z 1.51  p 0.1320  (G=63)
+  violent-DECIDED plays come from 14 games (4 misses); violent-CLOSE from 45 games (5 misses)
+  (v)   wild cluster bootstrap-t (game, 9,999): t 1.54  p 0.1397
+  (vi)  pairs cluster bootstrap 95% CI: [-0.0378, +0.4490]  (5000 valid draws)
+        permutation null: mean +0.0325  sd 0.0809  5/50/95% -0.0995 / +0.0294 / +0.1715
+        centered two-sided p (|sim-mean| >= |obs-mean|): 0.0626
+  (iv)  band-path permutation (5,000): obs +0.1837  two-sided p 0.0382  one-sided p 0.0382  (5000 valid)
+
+--- ALL games Q1-3 (S4-null spec) ---
+  cells n: {('CLOSE', 0): 101669, ('CLOSE', 1): 6804, ('DECIDED', 0): 43342, ('DECIDED', 1): 3100}
+  rates:   ('CLOSE', 0)=0.005, ('CLOSE', 1)=0.013, ('DECIDED', 0)=0.008, ('DECIDED', 1)=0.016
+  (i)   independent plays: DiD +0.0001  se 0.0027  z 0.05  p 0.9611
+  (ii)  cluster by game:   b +0.0001  se 0.0027  z 0.05  p 0.9614  (G=4060)
+  (iii) cluster by QB:     b +0.0001  se 0.0026  z 0.05  p 0.9604  (G=433)
+
+--- ALL games all quarters (quarter-matched to S4) ---
+  cells n: {('CLOSE', 0): 115723, ('CLOSE', 1): 7726, ('DECIDED', 0): 80893, ('DECIDED', 1): 5711}
+  rates:   ('CLOSE', 0)=0.005, ('CLOSE', 1)=0.012, ('DECIDED', 0)=0.008, ('DECIDED', 1)=0.020
+  (i)   independent plays: DiD +0.0045  se 0.0023  z 1.97  p 0.0491
+  (ii)  cluster by game:   b +0.0045  se 0.0023  z 1.94  p 0.0524  (G=4060)
+  (iii) cluster by QB:     b +0.0045  se 0.0022  z 2.06  p 0.0396  (G=475)
+
+saved audit/out/a2_inference_s4_dev.csv

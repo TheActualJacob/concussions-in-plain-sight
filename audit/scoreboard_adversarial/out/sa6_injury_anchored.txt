@@ -1,0 +1,17 @@
+CLOSE: violent dropbacks 81; identified violent injury plays 10 (f = 0.123); removed within 2 dropbacks 5/10; gone by end of drive 8/10
+DECIDED: violent dropbacks 31; identified violent injury plays 6 (f = 0.194); removed within 2 dropbacks 6/6; gone by end of drive 6/6
+(DECIDED excludes the 2023 ATL game, whose injury play is unidentified; counting its credited sack would give f = 7/31.)
+one-sided Fisher, removed within 2 dropbacks, DECIDED 6/6 vs CLOSE 5/10: p = 0.058
+one-sided Fisher, gone by end of drive, DECIDED 6/6 vs CLOSE 8/10: p = 0.375
+
+Tier-A finisher injury plays (never removed), state at the injury play:
+        game_id  qtr  game_seconds_remaining    wp    band  final_snap
+ 2010_05_GB_WAS  5.0                   732.0 0.474   CLOSE       False
+ 2010_10_CAR_TB  4.0                    13.0 0.003 DECIDED        True
+2014_16_DET_CHI  4.0                   146.0 0.162     MID       False
+2015_11_STL_BAL  4.0                    70.0 0.604   CLOSE       False
+2016_11_TEN_IND  4.0                   706.0 0.830     MID       False
+ 2022_16_GB_MIA  2.0                  1960.0 0.853 DECIDED       False
+ 2023_03_PIT_LV  4.0                   438.0 0.053 DECIDED       False
+ 2023_07_SF_MIN  4.0                   423.0 0.244     MID       False
+2023_15_BAL_JAX  4.0                   300.0 0.016 DECIDED       False

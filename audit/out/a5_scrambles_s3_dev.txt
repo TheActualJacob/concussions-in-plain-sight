@@ -1,0 +1,64 @@
+scrambles added: 11936; scramble plays newly violent in U2: 201
+=== A5: S3 with scrambles + lower-body control (DEV 2009-2023) ===
+
+--- U0 prereg dropbacks | LOWER attribution strict W-1 ---
+       size    mean     sem
+group                      
+DIAG     35 -0.4346  0.1052
+LOWER   124 -0.1671  0.0604
+STAY   5561 -0.1007  0.0090
+  DIAG-STAY  -0.3339 (n=35)  z -3.16  p 0.0016
+  LOWER-STAY -0.0664 (n=124)  z -1.09  p 0.2767
+  DIAG-LOWER -0.2675               z -2.20  p 0.0275
+
+--- U0 prereg dropbacks | LOWER attribution W/W-1 (e3) ---
+       size    mean     sem
+group                      
+DIAG     35 -0.4346  0.1052
+LOWER   198 -0.1350  0.0463
+STAY   5487 -0.1010  0.0090
+  DIAG-STAY  -0.3337 (n=35)  z -3.16  p 0.0016
+  LOWER-STAY -0.0340 (n=198)  z -0.72  p 0.4705
+  DIAG-LOWER -0.2996               z -2.61  p 0.0092
+
+--- U1 +scrambles (EPA) | LOWER attribution strict W-1 ---
+       size    mean     sem
+group                      
+DIAG     35 -0.4207  0.1010
+LOWER   125 -0.1811  0.0569
+STAY   5620 -0.0977  0.0087
+  DIAG-STAY  -0.3230 (n=35)  z -3.19  p 0.0014
+  LOWER-STAY -0.0834 (n=125)  z -1.45  p 0.1472
+  DIAG-LOWER -0.2395               z -2.07  p 0.0387
+
+--- U1 +scrambles (EPA) | LOWER attribution W/W-1 (e3) ---
+       size    mean     sem
+group                      
+DIAG     35 -0.4207  0.1010
+LOWER   200 -0.1429  0.0450
+STAY   5545 -0.0980  0.0088
+  DIAG-STAY  -0.3227 (n=35)  z -3.18  p 0.0014
+  LOWER-STAY -0.0449 (n=200)  z -0.98  p 0.3268
+  DIAG-LOWER -0.2778               z -2.51  p 0.0119
+
+--- U2 +scrambles (EPA + flagged scramble hits violent) | LOWER attribution strict W-1 ---
+       size    mean     sem
+group                      
+DIAG     36 -0.4034  0.0996
+LOWER   125 -0.1809  0.0568
+STAY   5630 -0.0956  0.0087
+  DIAG-STAY  -0.3078 (n=36)  z -3.08  p 0.0021
+  LOWER-STAY -0.0853 (n=125)  z -1.48  p 0.1378
+  DIAG-LOWER -0.2225               z -1.94  p 0.0524
+
+--- U2 +scrambles (EPA + flagged scramble hits violent) | LOWER attribution W/W-1 (e3) ---
+       size    mean     sem
+group                      
+DIAG     36 -0.4034  0.0996
+LOWER   200 -0.1427  0.0449
+STAY   5555 -0.0958  0.0088
+  DIAG-STAY  -0.3076 (n=36)  z -3.08  p 0.0021
+  LOWER-STAY -0.0470 (n=200)  z -1.03  p 0.3051
+  DIAG-LOWER -0.2606               z -2.39  p 0.0171
+
+saved audit/out/a5_scrambles_s3_dev.csv

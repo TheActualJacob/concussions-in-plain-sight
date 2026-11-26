@@ -1,0 +1,5 @@
+Sealed S4 (committed output): DiD +0.1771, z 0.95, cells n: C0 101, C1 7, D0 19, D1 5
+Removal counts (C0, C1, D0, D1) consistent with the committed DiD and z: [(3, 0, 1, 1)]
+null (no score effect; violent-DECIDED rate 0.071): P(sealed DiD > 0) = 0.50; P(not 'inconsistent', DiD >= -0.05) = 0.67; P(>=1 removal among 5 violent DECIDED snaps) = 0.31
+DEV estimate true (violent-DECIDED rate 0.226): P(sealed DiD > 0) = 0.77; P(not 'inconsistent', DiD >= -0.05) = 0.84; P(>=1 removal among 5 violent DECIDED snaps) = 0.72
+Likelihood ratio of 'consistent' (DEV-true vs null) = 1.54

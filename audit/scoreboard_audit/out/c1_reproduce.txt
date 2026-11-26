@@ -1,0 +1,28 @@
+=== C1: independent reproduction, DEV 2009-2023 ===
+pbp rows 718,593 | dropbacks (qb_dropback==1 & passer id) 299,607 | violent 19,461
+concussion episodes (all positions) 1,994 | QB episodes (first-row position) 91
+diagnosed QB-games with >=1 dropback: 80 in 79 games
+
+S4 (diagnosed, all quarters): DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+   clustered by QB: p 0.0358 (G=63)
+   raw: did 0.154849 se_indep 0.080491 p_indep 0.0544 se_cl 0.074371 p_cl 0.0373
+   rates (DV, DQ, CV, CQ): 0.2258, 0.0322, 0.0617, 0.0229
+   matches paper cells: True
+
+All-QB check, quarters 1-3: DiD +0.0 pp | indep p 0.961 | game-cl p 0.961 (G=4060) | cells n/k DECIDED-V:3100/49, DECIDED-Q:43342/335, CLOSE-V:6804/87, CLOSE-Q:101669/492
+All-QB, all quarters: DiD +0.4 pp | indep p 0.049 | game-cl p 0.052 (G=4060) | cells n/k DECIDED-V:5711/115, DECIDED-Q:80894/663, CLOSE-V:7726/94, CLOSE-Q:115723/543
+
+Diagnosed-game dropbacks by band (incl. MID and truncated rows):
+miss             removed  stay  truncated(<2 left)
+band    violent                                   
+CLOSE   0             21   895                   5
+        1              5    76                   3
+DECIDED 0             10   301                  16
+        1              7    24                   2
+MID     0             13   425                  11
+        1              5    38                   0
+
+wp NaN among diagnosed dropbacks: 0 | among all dropbacks: 1
+duplicate (game_id, play_id) in pbp: 0
+duplicate (game_id, play_id) in dropbacks: 0
+games in pbp: 4060 | duplicate game_id across seasons: 0

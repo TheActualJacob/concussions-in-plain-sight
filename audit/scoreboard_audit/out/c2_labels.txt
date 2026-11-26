@@ -1,0 +1,110 @@
+=== C2: concussion labels (DEV 2009-2023) ===
+injury rows 78,469; seasons 2009-2023
+
+-- 1. text coverage --
+  report_primary_injury        'oncussion'  2638 | case-insens 'concuss'  2638 | exact 'Head'  324
+  report_secondary_injury      'oncussion'    57 | case-insens 'concuss'    57 | exact 'Head'   18
+  practice_primary_injury      'oncussion'  3372 | case-insens 'concuss'  3372 | exact 'Head'  341
+  practice_secondary_injury    'oncussion'    65 | case-insens 'concuss'    65 | exact 'Head'   18
+  QB rows report_primary_injury        concussion  119 | Head  27
+  QB rows report_secondary_injury      concussion    3 | Head   0
+  QB rows practice_primary_injury      concussion  154 | Head  29
+  QB rows practice_secondary_injury    concussion    3 | Head   0
+
+prereg episodes (dev): 1994; QB (first-row position) 91; strict keys matching a QB-game with dropbacks: 80
+  [PREREG] QB-games with dropbacks 80: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21 
+
+-- 2. label variants: QB-games added/removed vs prereg, and S4 --
+
+ add practice_secondary_injury: +0 / -0 QB-games
+  [add practice_secondary_injury] QB-games with dropbacks 80: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21 
+
+ position = QB on ANY listing row: +0 / -0 QB-games
+  [position = QB on ANY listing row] QB-games with dropbacks 80: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21 
+
+ add 'Head'/'Headache' listings (all 4 fields): +15 / -0 QB-games
+     + 00-0003292 2011_03_PIT_IND n_db=29
+     + 00-0007091 2010_08_SEA_OAK n_db=40
+     + 00-0017200 2009_11_ARI_STL n_db=20
+     + 00-0022924 2009_11_PIT_KC n_db=45
+     + 00-0023436 2016_08_KC_IND n_db=20
+     + 00-0023645 2010_13_STL_ARI n_db=21
+     + 00-0024226 2010_04_CHI_NYG n_db=20
+     + 00-0025409 2012_08_OAK_KC n_db=5
+     + 00-0025423 2011_14_SF_ARI n_db=2
+     + 00-0025479 2009_06_BUF_NYJ n_db=6
+     + 00-0025708 2011_14_PHI_MIA n_db=23
+     + 00-0027347 2010_07_ARI_SEA n_db=18
+     + 00-0027688 2011_14_CLE_PIT n_db=38
+     + 00-0029665 2012_05_ATL_WAS n_db=17
+     + 00-0029677 2012_12_PIT_CLE n_db=30
+  [add 'Head'/'Headache' listings (all 4 fields)] QB-games with dropbacks 95: DiD +9.5 pp | indep p 0.194 | game-cl p 0.176 (G=93) | cells n/k DECIDED-V:38/8, DECIDED-Q:345/12, CLOSE-V:108/11, CLOSE-Q:1101/23 
+
+ gap rule > 1 week starts new episode: +1 / -0 QB-games
+     + 00-0031280 2023_13_DET_NO n_db=24
+  [gap rule > 1 week starts new episode] QB-games with dropbacks 81: DiD +14.0 pp | indep p 0.069 | game-cl p 0.053 (G=79) | cells n/k DECIDED-V:33/7, DECIDED-Q:327/11, CLOSE-V:81/5, CLOSE-Q:917/21 
+
+ gap rule > 4 weeks starts new episode: +0 / -2 QB-games
+     - 00-0026625 2015_14_NE_HOU n_db=27
+     - 00-0033104 2016_11_PIT_CLE n_db=18
+  [gap rule > 4 weeks starts new episode] QB-games with dropbacks 78: DiD +11.7 pp | indep p 0.158 | game-cl p 0.144 (G=76) | cells n/k DECIDED-V:26/5, DECIDED-Q:298/10, CLOSE-V:77/5, CLOSE-Q:900/21 
+
+ one episode per player-season (first listing only): +0 / -6 QB-games
+     - 00-0023459 2010_14_GB_DET n_db=13
+     - 00-0026625 2015_14_NE_HOU n_db=27
+     - 00-0031237 2021_15_CIN_DEN n_db=24
+     - 00-0033104 2016_11_PIT_CLE n_db=18
+     - 00-0036212 2022_16_GB_MIA n_db=27
+     - 00-0038102 2022_14_BAL_PIT n_db=2
+  [one episode per player-season (first listing only)] QB-games with dropbacks 74: DiD +11.0 pp | indep p 0.187 | game-cl p 0.172 (G=73) | cells n/k DECIDED-V:26/5, DECIDED-Q:297/10, CLOSE-V:72/5, CLOSE-Q:847/18 
+
+-- 3. 'Head' listings for QBs immediately before a concussion episode start (start would move) --
+  00-0003292 season 2011 conc start wk 5; Head listed wk [4]; prereg-attributed QB-game exists: False
+
+-- 4. W-1 mapping of the dev QB episodes --
+  QB episodes 91 | with a W-1 QB-game (diagnosed) 80
+  no W-1 QB-game: 11; of these team had no game in W-1 (bye/edge) 9, and the QB had a W-2 game in that case 2
+  start_week == 1 (no W-1 game possible): 5
+  episode start listing game_type: {'REG': 88, 'WC': 2, 'CON': 1}
+  diagnosed (W-1 game exists) by start listing game_type: {'REG': 78, 'WC': 1, 'CON': 1}
+  diagnosed QB-games where the QB also has dropbacks in the listing week W: 23
+     00-0023502: diagnosed game 2009_15_OAK_DEN (n_db 17); played listing-week game 2009_16_OAK_CLE (n_db 49)
+     00-0025708: diagnosed game 2010_01_CAR_NYG (n_db 37); played listing-week game 2010_02_TB_CAR (n_db 20)
+     00-0023459: diagnosed game 2010_05_GB_WAS (n_db 49); played listing-week game 2010_06_MIA_GB (n_db 38)
+     00-0020245: diagnosed game 2011_02_PHI_ATL (n_db 28); played listing-week game 2011_03_NYG_PHI (n_db 24)
+     00-0023436: diagnosed game 2011_02_DAL_SF (n_db 30); played listing-week game 2011_03_SF_CIN (n_db 35)
+     00-0027950: diagnosed game 2011_16_MIN_WAS (n_db 14); played listing-week game 2011_17_CHI_MIN (n_db 11)
+     00-0031237: diagnosed game 2015_09_STL_MIN (n_db 21); played listing-week game 2015_10_MIN_OAK (n_db 26)
+     00-0022924: diagnosed game 2015_12_PIT_SEA (n_db 59); played listing-week game 2015_13_IND_PIT (n_db 39)
+     00-0033106: diagnosed game 2016_15_LA_SEA (n_db 29); played listing-week game 2016_16_SF_LA (n_db 28)
+     00-0029665: diagnosed game 2016_16_SD_CLE (n_db 32); played listing-week game 2016_17_CLE_PIT (n_db 44)
+     00-0026158: diagnosed game 2017_08_MIA_BAL (n_db 15); played listing-week game 2017_09_BAL_TEN (n_db 54)
+     00-0022942: diagnosed game 2017_10_LAC_JAX (n_db 37); played listing-week game 2017_11_BUF_LAC (n_db 32)
+     00-0034857: diagnosed game 2019_04_NE_BUF (n_db 31); played listing-week game 2019_05_BUF_TEN (n_db 36)
+     00-0033873: diagnosed game 2020_19_CLE_KC (n_db 29); played listing-week game 2020_20_BUF_KC (n_db 39)
+     00-0031237: diagnosed game 2021_04_BAL_DEN (n_db 18); played listing-week game 2021_05_DEN_PIT (n_db 41)
+     00-0035710: diagnosed game 2021_05_NYG_DAL (n_db 13); played listing-week game 2021_06_LA_NYG (n_db 56)
+     00-0034869: diagnosed game 2021_08_CAR_ATL (n_db 24); played listing-week game 2021_09_NE_CAR (n_db 34)
+     00-0030520: diagnosed game 2021_13_NYG_MIA (n_db 45); played listing-week game 2021_14_NYG_LAC (n_db 38)
+     00-0031237: diagnosed game 2022_05_MIA_NYJ (n_db 1); played listing-week game 2022_06_MIN_MIA (n_db 40)
+     00-0038102: diagnosed game 2022_06_TB_PIT (n_db 19); played listing-week game 2022_07_PIT_MIA (n_db 45)
+     00-0035993: diagnosed game 2022_14_BAL_PIT (n_db 13); played listing-week game 2022_15_BAL_CLE (n_db 33)
+     00-0037834: diagnosed game 2023_07_SF_MIN (n_db 30); played listing-week game 2023_08_CIN_SF (n_db 33)
+     00-0036971: diagnosed game 2023_15_BAL_JAX (n_db 44); played listing-week game 2023_16_JAX_TB (n_db 33)
+
+-- 5. injury-report coverage of postseason weeks (game_type x season present) --
+  2009:CON,DIV,REG,SB,WC; 2010:CON,DIV,REG,SB,WC; 2011:CON,DIV,REG,SB,WC; 2012:CON,DIV,REG,SB,WC; 2013:CON,DIV,REG,WC; 2014:CON,DIV,REG,SB,WC; 2015:CON,DIV,REG,SB,WC; 2016:CON,DIV,REG,SB,WC; 2017:CON,DIV,REG,SB,WC; 2018:CON,DIV,REG,SB,WC; 2019:CON,DIV,REG,SB,WC; 2020:CON,DIV,REG,SB,WC; 2021:CON,DIV,REG,SB,WC; 2022:CON,DIV,REG,SB,WC; 2023:REG,WC
+  -> a concussion in a team's last game of a season, in the 2013 conference title games, or in 2023 WC/DIV/CON games can never be labelled (no next report).
+
+-- 6. concussion listings with >1 team in the same week: 0
+   QB player-seasons with concussion listings for >1 team: 0
+   team mismatch: 00-0022164 listing team STL vs game 2009_05_MIN_STL posteam LA
+   team mismatch: 00-0023502 listing team OAK vs game 2009_15_OAK_DEN posteam LV
+   team mismatch: 00-0028825 listing team OAK vs game 2013_03_OAK_DEN posteam LV
+   team mismatch: 00-0028986 listing team STL vs game 2015_11_STL_BAL posteam LA
+
+-- 7. non-QB-position episodes whose player has W-1 dropbacks as passer: 2
+   00-0028091 pos=WR 2013_01_TB_NYJ n_db=1
+   00-0031136 pos=K 2021_08_PIT_CLE n_db=1
+
+saved out/c2_label_variants_s4.csv, out/c2_qb_episode_mapping.csv

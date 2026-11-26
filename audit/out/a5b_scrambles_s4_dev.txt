@@ -1,0 +1,7 @@
+=== A5b: S4 with scrambles (DEV diagnosed) ===
+  U0 prereg                                     all   DiD +0.1548  p_indep 0.0544  p_cluster 0.0373  cells {('CLOSE', 0): 916, ('CLOSE', 1): 81, ('DECIDED', 0): 311, ('DECIDED', 1): 31}
+  U0 prereg                                     Q1-3  DiD +0.1837  p_indep 0.1023  p_cluster 0.1229  cells {('CLOSE', 0): 869, ('CLOSE', 1): 79, ('DECIDED', 0): 161, ('DECIDED', 1): 16}
+  U1 +scrambles                                 all   DiD +0.1526  p_indep 0.0577  p_cluster 0.0396  cells {('CLOSE', 0): 968, ('CLOSE', 1): 81, ('DECIDED', 0): 332, ('DECIDED', 1): 31}
+  U1 +scrambles                                 Q1-3  DiD +0.1811  p_indep 0.1068  p_cluster 0.1279  cells {('CLOSE', 0): 918, ('CLOSE', 1): 79, ('DECIDED', 0): 174, ('DECIDED', 1): 16}
+  U2 +scrambles, flagged scramble hits violent  all   DiD +0.1804  p_indep 0.0270  p_cluster 0.0178  cells {('CLOSE', 0): 967, ('CLOSE', 1): 82, ('DECIDED', 0): 331, ('DECIDED', 1): 32}
+  U2 +scrambles, flagged scramble hits violent  Q1-3  DiD +0.2317  p_indep 0.0426  p_cluster 0.0573  cells {('CLOSE', 0): 917, ('CLOSE', 1): 80, ('DECIDED', 0): 173, ('DECIDED', 1): 17}

@@ -1,0 +1,9 @@
+diag QB-games: 79
+S4 dev reproduction: DiD +15.5pp z=1.92 p=0.054 cells(n,miss)={('CLOSE', 0): (916, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (311, 10), ('DECIDED', 1): (31, 7)}
+S4 | next dropback on new drive: DiD +23.6pp z=1.81 p=0.070 cells(n,miss)={('CLOSE', 0): (289, 19), ('CLOSE', 1): (43, 2), ('DECIDED', 0): (58, 4), ('DECIDED', 1): (14, 4)}
+ALL (reproduction): DiD +15.5pp z=1.92 p=0.054 cells(n,miss)={('CLOSE', 0): (916, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (311, 10), ('DECIDED', 1): (31, 7)}
+drop Ridder game (concussion doubtful): DiD +12.7pp z=1.61 p=0.108 cells(n,miss)={('CLOSE', 0): (906, 21), ('CLOSE', 1): (78, 5), ('DECIDED', 0): (311, 10), ('DECIDED', 1): (30, 6)}
+drop Anderson game (exit for apparent arm injury): DiD +13.4pp z=1.65 p=0.098 cells(n,miss)={('CLOSE', 0): (902, 21), ('CLOSE', 1): (80, 5), ('DECIDED', 0): (294, 10), ('DECIDED', 1): (29, 6)}
+drop both: DiD +10.3pp z=1.31 p=0.189 cells(n,miss)={('CLOSE', 0): (892, 21), ('CLOSE', 1): (77, 5), ('DECIDED', 0): (294, 10), ('DECIDED', 1): (28, 5)}
+drop snaps within 0.02 of either band cutoff: DiD +11.1pp z=1.42 p=0.156 cells(n,miss)={('CLOSE', 0): (826, 20), ('CLOSE', 1): (74, 4), ('DECIDED', 0): (264, 10), ('DECIDED', 1): (28, 5)}
+quarters 1-3 only: DiD +18.4pp z=1.63 p=0.102 cells(n,miss)={('CLOSE', 0): (869, 19), ('CLOSE', 1): (79, 5), ('DECIDED', 0): (161, 4), ('DECIDED', 1): (16, 4)}

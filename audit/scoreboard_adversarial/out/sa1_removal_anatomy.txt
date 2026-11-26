@@ -1,0 +1,28 @@
+SA1  Anatomy of the 43 S4 removals (diagnosed QB-games, DEV 2009-2023)
+Reproduction: DiD +15.5 pp, cells (n, removals) {('CLOSE', 0): (916, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (311, 10), ('DECIDED', 1): (31, 7)}
+
+Where the injury play was, by S4 cell (counts of removals):
+code             CRED_Q  CRED_V  EARLY_O  EARLY_V  LATER_ND  UNK
+band    violent                                                 
+CLOSE   0             5       0        4        5         7    0
+        1             0       5        0        0         0    0
+DECIDED 0             3       0        1        0         6    0
+        1             0       6        0        0         0    1
+
+DECIDED rows by side (TRAIL = wp < 0.15, LEAD = wp > 0.85):
+side             CLOSE  LEAD  TRAIL
+band    violent                    
+CLOSE   0           21     0      0
+        1            5     0      0
+DECIDED 0            0     2      8
+        1            0     0      7
+
+Counterfactual re-crediting (sensitivity analyses):
+  as frozen: DiD +15.5 pp (indep p 0.054; game-clustered p 0.037); cells {('CLOSE', 0): (916, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (311, 10), ('DECIDED', 1): (31, 7)}
+  CF1: removals caused by a later non-dropback play are not credited to the preceding dropback: DiD +16.7 pp (indep p 0.038; game-clustered p 0.025); cells {('CLOSE', 0): (916, 14), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (311, 4), ('DECIDED', 1): (31, 7)}
+  CF2: 5 delayed removals re-credited to the earlier violent injury dropback: DiD +8.8 pp (indep p 0.298; game-clustered p 0.267); cells {('CLOSE', 0): (916, 16), ('CLOSE', 1): (81, 10), ('DECIDED', 0): (311, 10), ('DECIDED', 1): (31, 7)}
+  CF1+CF2: DiD +9.9 pp (indep p 0.236; game-clustered p 0.207); cells {('CLOSE', 0): (916, 9), ('CLOSE', 1): (81, 10), ('DECIDED', 0): (311, 4), ('DECIDED', 1): (31, 7)}
+
+Arithmetic: each extra quiet-cell removal moves the DiD by +1/916 = +0.11 pp (CLOSE) or -1/311 = -0.32 pp
+(DECIDED); each extra violent-cell removal moves it by -1/81 = -1.23 pp (CLOSE) or +1/31 = +3.23 pp (DECIDED).
+Non-dropback injuries credited to quiet dropbacks: CLOSE 7, DECIDED 6 -> net effect on DiD -1.17 pp (i.e. they bias the frozen DiD slightly DOWN, not up).

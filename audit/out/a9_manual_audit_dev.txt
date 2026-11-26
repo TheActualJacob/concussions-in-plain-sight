@@ -1,0 +1,14 @@
+=== A9: manual label audit, DEV diagnosed QB-games ===
+QB-games: 80; news check resolved finished/exited for 80
+
+exited_v1: news disagrees on 2 of 80
+  2021_08_CAR_ATL S.Darnold: exited_v1=0 news_finished=N | LEFT GAME (injury). Taken to locker room after Hubbard TD; ruled out for rest of game with concussion; P.J. Walker played the remainder. Also had shoulder injur
+  2022_04_CHI_NYG T.Taylor: exited_v1=0 news_finished=N | LEFT GAME (injury). Taylor had entered after Jones' ankle injury (Robert Quinn sack, late 3Q); threw INT on first series. After Taylor's exit, Giants ran Wildca
+
+exited_v2: news disagrees on 0 of 80
+
+finished per news: 17/80  | v1 finished 19 | v2 finished 17
+news-finished games: injury known in-game?  {'N': 17}
+all games: when identified  {'in-game': 62, 'postgame': 11, 'later in week': 4, 'next day': 3}
+
+saved audit/out/manual_audit_dev.csv

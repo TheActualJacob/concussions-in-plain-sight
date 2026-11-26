@@ -1,0 +1,40 @@
+=== C5: bands, attribution, inference (DEV) ===
+baseline S4: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+
+-- 1. which wp --
+  max |wp - home_wp| when posteam is home: 0.00e+00; max |wp - away_wp| when away: 5.55e-17
+  -> wp is the possession team's pre-snap win probability (nflverse definition: at the start of the play).
+  NaN wp: all dropbacks 1, diagnosed 0 (NaN falls in MID by construction)
+  diagnosed analysed rows in OT: 4 (bands: {'CLOSE': 4})
+  MID rows dropped from diagnosed games: 481 (removals 18)
+
+-- 2. local cut-off grid: S4 (pp) and game-clustered p; CLOSE |wp-.5|<=c, DECIDED |wp-.5|>e --
+  c=0.18: e=0.33: +13.9 (0.04) 7/35 | e=0.34: +14.9 (0.04) 7/33 | e=0.35: +16.4 (0.03) 7/31 | e=0.36: +11.4 (0.10) 5/28 | e=0.37: +11.1 (0.11) 5/28
+  c=0.19: e=0.33: +14.2 (0.04) 7/35 | e=0.34: +15.2 (0.03) 7/33 | e=0.35: +16.6 (0.02) 7/31 | e=0.36: +11.7 (0.09) 5/28 | e=0.37: +11.4 (0.10) 5/28
+  c=0.20: e=0.33: +13.0 (0.06) 7/35 | e=0.34: +14.0 (0.05) 7/33 | e=0.35: +15.5 (0.04) 7/31 | e=0.36: +10.5 (0.13) 5/28 | e=0.37: +10.2 (0.14) 5/28
+  c=0.21: e=0.33: +13.2 (0.06) 7/35 | e=0.34: +14.2 (0.05) 7/33 | e=0.35: +15.7 (0.03) 7/31 | e=0.36: +10.7 (0.12) 5/28 | e=0.37: +10.4 (0.13) 5/28
+  c=0.22: e=0.33: +12.4 (0.08) 7/35 | e=0.34: +13.4 (0.07) 7/33 | e=0.35: +14.9 (0.05) 7/31 | e=0.36:  +9.9 (0.16) 5/28 | e=0.37:  +9.6 (0.17) 5/28
+  grid of 25: median +13.2 pp, range [+9.6, +16.6], p_cl<0.05 in 10/25
+
+-- 3. attribution-window variants (QB episodes as prereg) --
+  [strict W-1 (prereg)] QB-games 80: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+  [W only] QB-games 28: DiD +4.2 pp | indep p 0.368 | game-cl p 0.387 (G=27) | cells n/k DECIDED-V:21/1, DECIDED-Q:243/2, CLOSE-V:35/0, CLOSE-Q:356/1
+  [W or W-1 (pre-freeze 'diagnosed')] QB-games 108: DiD +10.6 pp | indep p 0.049 | game-cl p 0.042 (G=105) | cells n/k DECIDED-V:52/8, DECIDED-Q:554/12, CLOSE-V:116/5, CLOSE-Q:1272/22
+  [W-1, or W-2 across a team bye (= a8)] QB-games 82: DiD +14.0 pp | indep p 0.067 | game-cl p 0.049 (G=80) | cells n/k DECIDED-V:33/7, DECIDED-Q:323/11, CLOSE-V:83/5, CLOSE-Q:933/21
+  bye-added QB-games: [('00-0031280', 2023, 10), ('00-0033119', 2017, 10)]
+
+-- 4. timing --
+  mean game minute violent 26.0 (n 112) vs quiet 24.4 (n 1227)  [OT elapsed assumes a 10-min OT here]
+  1st half: DiD +21.7 pp | indep p 0.214 | cells n/k DECIDED-V:7/2, DECIDED-Q:90/2, CLOSE-V:61/4, CLOSE-Q:745/14
+  2nd half+OT: DiD +16.3 pp | indep p 0.097 | cells n/k DECIDED-V:24/5, DECIDED-Q:221/8, CLOSE-V:20/1, CLOSE-Q:171/7
+  saturated LPM (check = DiD): +15.5 pp, CR1 game p 0.037
+  linear clock LPM miss ~ v*d + v*t + d*t (all 1339 rows): +16.9 pp, CR1 game p 0.060
+
+-- 5. time-aligned band-path permutation (independent code, B=2000, seed 7) --
+  pool 80 QB-games; self-aligned stat +0.1548 (observed +0.1548)
+  null mean +0.0722 sd 0.0640; P(sim >= obs) 0.108; centred two-sided 0.206; valid 2000
+
+-- 6. same-clock check re-implemented (5-min regulation bins + OT bin) --
+  bins kept [3, 4, 5, 6, 7, 8, 10]; rows kept 735 of 1339; unadjusted DiD on kept rows +19.8 pp
+  stratified (weights = violent rows per bin): +17.3 pp
+  regression miss ~ v*d + bin*v + bin*d: +21.7 pp, CR1 game p 0.040

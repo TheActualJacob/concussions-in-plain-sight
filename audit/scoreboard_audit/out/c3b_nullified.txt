@@ -1,0 +1,15 @@
+=== C3b: penalty-nullified dropbacks (DEV) ===
+nullified pass/sack snaps with an identified passer: 16,257
+  of which nullified sacks: 900; defensive RTP/UR/LTH foul (penalty_type): 1,244 (RTP 935; RTP anywhere in desc 1,009)
+for comparison, RTP fouls inside the frozen universe: 631 (counted violent only if qb_hit==1: 390)
+  -> share of all RTP-flagged dropback snaps that the frozen universe never sees: 59.7%
+passer_id == passer_player_id where both present: 1.0000
+
+diagnosed QBs' nullified snaps: 109; nullified sacks 8; with def RTP/UR/LTH foul 15
+
+baseline S4: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+[add nullified snaps; violent += nullified sacks & nullified RTP] DiD +15.1 pp | indep p 0.047 | game-cl p 0.033 (G=78) | cells n/k DECIDED-V:33/7, DECIDED-Q:327/10, CLOSE-V:93/5, CLOSE-Q:967/22
+    all-QB Q1-3 check under same rule: DiD +0.1 pp | indep p 0.653 | game-cl p 0.654 (G=4060) | cells n/k DECIDED-V:3397/55, DECIDED-Q:45643/338, CLOSE-V:7406/91, CLOSE-Q:106820/497
+[add nullified snaps; violent += nullified sacks & nullified RTP/UR/LTH] DiD +15.2 pp | indep p 0.045 | game-cl p 0.031 (G=78) | cells n/k DECIDED-V:33/7, DECIDED-Q:327/10, CLOSE-V:95/5, CLOSE-Q:965/22
+    all-QB Q1-3 check under same rule: DiD +0.1 pp | indep p 0.666 | game-cl p 0.667 (G=4060) | cells n/k DECIDED-V:3446/55, DECIDED-Q:45594/338, CLOSE-V:7511/91, CLOSE-Q:106715/497
+saved out/c3b_nullified_s4.csv

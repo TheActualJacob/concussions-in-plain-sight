@@ -1,0 +1,35 @@
+=== C3: dropback universe & violent definition (DEV) ===
+baseline S4: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+
+qb_dropback==1 rows 311,529; with passer_player_id 299,607; without 11,922
+  play_type of qb_dropback rows WITHOUT passer id: {'run': 11922}
+  qb_scramble among rows without passer id: 11922 | scrambles with passer id: 14
+  -> scrambles are NOT in the dropback universe (paper Sec. 2 says the 339,347 dropbacks include scrambles).
+  play_type of the analysed universe: {'pass': 299607}
+  spikes in universe: 0 | kneels: 0 | two-point tries: 1045 | aborted plays: 167
+  no_play rows in universe: 0; sack==1 among them: 0; violent among them: 0; with def rough penalty: 0
+  two-point tries: wp NaN 0 of 1045
+
+-- violent definition --
+  sacks 19,020; violent 19,461; violent non-sack (flagged hit) 441
+  def rough/UR/LTH penalty (penalty_type, on defteam): 1,604; of which qb_hit==1: 513; qb_hit==0 (NOT counted violent unless sack): 1,083
+  Roughing-the-Passer on defense: 631; with qb_hit==1 390
+  desc mentions such a foul but penalty_type does not (multi-penalty plays): 68
+  'Unnecessary Roughness' on defense with qb_hit==1 counted violent: 122
+  diagnosed games: violent 160 (sacks 157, flagged hits 3); def-rough plays w/o qb_hit 2; desc-only rough fouls 1
+
+-- S4 under dropback/violent variants --
+  [baseline] DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+  [violent = sack OR def rough foul (no qb_hit requirement; matches paper text)] DiD +14.8 pp | indep p 0.059 | game-cl p 0.043 (G=78) | cells n/k DECIDED-V:32/7, DECIDED-Q:310/10, CLOSE-V:82/5, CLOSE-Q:915/21
+  [rough foul also read from desc (multi-penalty plays)] DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+  [drop penalty-nullified (no_play) dropbacks] DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+  [drop spikes] DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21
+  [drop two-point tries] DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:310/10, CLOSE-V:81/5, CLOSE-Q:913/21
+  [scrambles included as dropbacks (scrambler = rusher id)] DiD +15.3 pp | indep p 0.058 | game-cl p 0.040 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:332/10, CLOSE-V:81/5, CLOSE-Q:968/18
+
+-- passer identity --
+  (game, team, passer name) with >1 passer id: 0
+  (game, passer id) with >1 name spelling: 7
+  passers with <=5 dev dropbacks (likely non-QB trick passers): 268; their dropbacks 457
+
+saved out/c3_dropback_variants_s4.csv

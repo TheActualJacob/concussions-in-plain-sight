@@ -1,0 +1,25 @@
+== dropbacks / violent events: frozen tables vs re-fetched raw (DEV) ==
+        tab_db  tab_viol  raw_db  raw_viol  d_db  d_viol
+season                                                  
+2009     18873      1154   18873      1154     0       0
+2010     19159      1204   19159      1204     0       0
+2011     19441      1285   19441      1285     0       0
+2012     19744      1239   19744      1239     0       0
+2013     20195      1371   20195      1371     0       0
+2014     19897      1294   19897      1294     0       0
+2015     20376      1284   20376      1284     0       0
+2016     20294      1204   20294      1204     0       0
+2017     19584      1286   19584      1286     0       0
+2018     19828      1371   19828      1371     0       0
+2019     19905      1388   19905      1388     0       0
+2020     20184      1235   20185      1235     1       0
+2021     21010      1322   21010      1322     0       0
+2022     20393      1358   20393      1358     0       0
+2023     20723      1466   20723      1466     0       0
+
+plays in tables not in raw: 0;  in raw not in tables: 1
+matched plays: 299606; passer id differs: 0; violent differs: 0; |qb_epa diff|>1e-6: 3; |wp diff|>1e-6: 0
+
+raw concussion listings (DEV): 3431; QB listings: 156
+episodes from raw: 1994 (tables: 1994); QB episodes raw 91 vs tables 91
+diagnosed QB-games (tables, strict): 80

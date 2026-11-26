@@ -1,0 +1,16 @@
+=== A10: leave-one-diagnosed-game-out (DEV) ===
+S3 base -0.3325 p 0.0016 | LOO range [-0.3642, -0.2902] | max LOO p 0.0037
+S4 base +0.1548 p 0.0544 | LOO range [+0.1265, +0.1804] | max LOO p 0.1089
+
+most influential games for S4 (largest drop when removed):
+        game_id       name       s4     s4_p
+2016_11_PIT_CLE  C.Kessler 0.126532 0.108896
+2023_08_ATL_TEN   D.Ridder 0.126922 0.107760
+2018_03_NYJ_CLE   T.Taylor 0.127263 0.106360
+2017_16_PIT_HOU T.Heinicke 0.128939 0.100789
+ 2018_08_NE_BUF D.Anderson 0.133665 0.098049
+  S4 dropping top-1 influential games: +0.1265 p 0.1089
+  S4 dropping top-2 influential games: +0.0966 p 0.2075
+  S4 dropping top-3 influential games: +0.0650 p 0.3751
+
+drop Ridder 2023_08 (possible false positive): S3 -0.3325 p 0.0016 (n=35) | S4 +0.1269 p 0.1078

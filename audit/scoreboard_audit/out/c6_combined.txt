@@ -1,0 +1,14 @@
+=== C6: S4 under label corrections (DEV) ===
+[prereg] QB-games 80: DiD +15.5 pp | indep p 0.054 | game-cl p 0.037 (G=78) | cells n/k DECIDED-V:31/7, DECIDED-Q:311/10, CLOSE-V:81/5, CLOSE-Q:916/21 | QB-cl p 0.036
+      ratio-of-odds-ratios 3.13 (p 0.124); ratio-of-risk-ratios 2.61 (p 0.149)
+[HEAD] QB-games 95: DiD +9.5 pp | indep p 0.194 | game-cl p 0.176 (G=93) | cells n/k DECIDED-V:38/8, DECIDED-Q:345/12, CLOSE-V:108/11, CLOSE-Q:1101/23 | QB-cl p 0.164
+      ratio-of-odds-ratios 1.39 (p 0.596); ratio-of-risk-ratios 1.24 (p 0.695)
+[EVAL] QB-games 79: DiD +12.7 pp | indep p 0.108 | game-cl p 0.077 (G=77) | cells n/k DECIDED-V:30/6, DECIDED-Q:311/10, CLOSE-V:78/5, CLOSE-Q:906/21 | QB-cl p 0.072
+      ratio-of-odds-ratios 2.61 (p 0.206); ratio-of-risk-ratios 2.25 (p 0.234)
+[BYE] QB-games 82: DiD +14.0 pp | indep p 0.067 | game-cl p 0.049 (G=80) | cells n/k DECIDED-V:33/7, DECIDED-Q:323/11, CLOSE-V:83/5, CLOSE-Q:933/21 | QB-cl p 0.046
+      ratio-of-odds-ratios 2.74 (p 0.168); ratio-of-risk-ratios 2.33 (p 0.200)
+[HEAD+EVAL] QB-games 94: DiD +7.1 pp | indep p 0.325 | game-cl p 0.295 (G=92) | cells n/k DECIDED-V:37/7, DECIDED-Q:345/12, CLOSE-V:105/11, CLOSE-Q:1091/23 | QB-cl p 0.278
+      ratio-of-odds-ratios 1.19 (p 0.784); ratio-of-risk-ratios 1.09 (p 0.873)
+[HEAD+EVAL+BYE] QB-games 96: DiD +6.1 pp | indep p 0.376 | game-cl p 0.348 (G=94) | cells n/k DECIDED-V:39/7, DECIDED-Q:357/13, CLOSE-V:107/11, CLOSE-Q:1108/23 | QB-cl p 0.330
+      ratio-of-odds-ratios 1.07 (p 0.914); ratio-of-risk-ratios 1.00 (p 0.993)
+saved out/c6_combined_s4.csv

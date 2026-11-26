@@ -1,0 +1,6 @@
+frozen (sack or flagged hit): DiD +15.5 pp | indep p 0.054 | game-clustered p 0.037 | cells {('CLOSE', 0): (916, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (311, 10), ('DECIDED', 1): (31, 7)}
+broad: any recorded hit (sack, qb_hit, or defensive RTP/UR/LTH foul): DiD +5.8 pp | indep p 0.192 | game-clustered p 0.190 | cells {('CLOSE', 0): (822, 16), ('CLOSE', 1): (175, 10), ('DECIDED', 0): (270, 8), ('DECIDED', 1): (72, 9)}
+frozen violent vs quiet with unflagged hits removed from the baseline: DiD +15.4 pp | indep p 0.056 | game-clustered p 0.039 | cells {('CLOSE', 0): (822, 16), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (270, 8), ('DECIDED', 1): (31, 7)}
+unflagged hits only vs no-hit dropbacks (sacks/flagged hits removed): DiD -1.5 pp | indep p 0.731 | game-clustered p 0.732 | cells {('CLOSE', 0): (822, 16), ('CLOSE', 1): (94, 5), ('DECIDED', 0): (270, 8), ('DECIDED', 1): (41, 2)}
+All QB-games Q1-3 (null check) under the broad definition:
+  DiD +0.02 pp, p 0.897

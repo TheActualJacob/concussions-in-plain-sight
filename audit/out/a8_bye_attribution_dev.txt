@@ -1,0 +1,18 @@
+=== A8: bye-week attribution extension (DEV 2009-2023) ===
+episodes gaining a W-2 game via a team bye in W-1: 2
+  2023_10_NO_MIN D.Carr n_db=20 exited_v1=1
+  2017_10_PIT_IND J.Brissett n_db=27 exited_v1=0
+
+--- strict W-1 (prereg) ---
+  S1 diagnosed 80 | finished 19 (23.8%)
+  S2 (v1 method) no mention 59/80 (73.8%)
+  S3 DIAG-STAY -0.3325 (n=35) p 0.0016
+  S4 DiD +0.1548 p_indep 0.0544 | clustered p 0.0373
+
+--- strict + bye-week W-2 ---
+  S1 diagnosed 82 | finished 20 (24.4%)
+  S2 (v1 method) no mention 60/82 (73.2%)
+  S3 DIAG-STAY -0.3254 (n=37) p 0.0015
+  S4 DiD +0.1403 p_indep 0.0671 | clustered p 0.0485
+
+saved audit/out/a8_bye_attribution_dev.csv

@@ -1,0 +1,55 @@
+=== A6: S4 specification curve, DEV diagnosed games ===
+      window       wp quarters             bands     est   se_cl    p_cl  p_indep  n_viol_decided  n_viol_close  G  prereg
+       next2 vegas_wp     Q1-3             25/30 -0.0025 +0.0496 +0.9599  +0.9592              47            67 78       0
+rest_of_game vegas_wp     Q1-3             25/30 -0.0025 +0.0496 +0.9599  +0.9592              47            67 78       0
+       next3 vegas_wp     Q1-3             25/30 -0.0025 +0.0496 +0.9599  +0.9592              47            67 78       0
+       next3 vegas_wp      all             25/30 -0.0022 +0.0477 +0.9639  +0.9646              62            70 78       0
+rest_of_game vegas_wp     Q1-3             20/35 +0.0125 +0.0518 +0.8097  +0.8097              33            57 76       0
+       next3 vegas_wp     Q1-3             20/35 +0.0125 +0.0518 +0.8097  +0.8097              33            57 76       0
+       next2 vegas_wp     Q1-3             20/35 +0.0125 +0.0518 +0.8097  +0.8097              33            57 76       0
+       next3 vegas_wp      all             20/35 +0.0192 +0.0514 +0.7092  +0.7209              46            59 76       0
+rest_of_game vegas_wp      all             25/30 +0.0232 +0.0487 +0.6343  +0.6515              65            71 79       0
+       next2 vegas_wp      all             25/30 +0.0232 +0.0487 +0.6343  +0.6515              65            71 79       0
+       next3       wp      all             25/30 +0.0349 +0.0589 +0.5533  +0.5559              41            95 78       0
+       next3 vegas_wp      all continuous(x0.34) +0.0415 +0.0486 +0.3934      NaN             NaN           NaN 78       0
+       next3 vegas_wp      all             15/40 +0.0442 +0.0574 +0.4410  +0.4692              32            45 72       0
+rest_of_game vegas_wp      all             20/35 +0.0520 +0.0538 +0.3341  +0.3667              49            60 76       0
+       next2 vegas_wp      all             20/35 +0.0520 +0.0538 +0.3341  +0.3667              49            60 76       0
+       next3 vegas_wp     Q1-3 continuous(x0.32) +0.0566 +0.0530 +0.2851      NaN             NaN           NaN 78       0
+rest_of_game vegas_wp     Q1-3 continuous(x0.32) +0.0566 +0.0530 +0.2851      NaN             NaN           NaN 78       0
+       next2 vegas_wp     Q1-3 continuous(x0.32) +0.0566 +0.0530 +0.2851      NaN             NaN           NaN 78       0
+       next3       wp      all             15/40 +0.0598 +0.0771 +0.4380  +0.4592              22            62 78       0
+       next3       wp      all continuous(x0.33) +0.0640 +0.0599 +0.2852      NaN             NaN           NaN 78       0
+rest_of_game       wp     Q1-3             25/30 +0.0640 +0.0754 +0.3956  +0.3780              28            91 78       0
+       next3       wp     Q1-3             25/30 +0.0640 +0.0754 +0.3956  +0.3780              28            91 78       0
+       next2       wp     Q1-3             25/30 +0.0640 +0.0754 +0.3956  +0.3780              28            91 78       0
+rest_of_game       wp      all             25/30 +0.0710 +0.0589 +0.2278  +0.2575              44            96 78       0
+       next2       wp      all             25/30 +0.0710 +0.0589 +0.2278  +0.2575              44            96 78       0
+       next2 vegas_wp     Q1-3             15/40 +0.0716 +0.0695 +0.3033  +0.3011              21            43 72       0
+rest_of_game vegas_wp     Q1-3             15/40 +0.0716 +0.0695 +0.3033  +0.3011              21            43 72       0
+       next3 vegas_wp     Q1-3             15/40 +0.0716 +0.0695 +0.3033  +0.3011              21            43 72       0
+rest_of_game       wp     Q1-3 continuous(x0.31) +0.0737 +0.0718 +0.3047      NaN             NaN           NaN 78       0
+       next3       wp     Q1-3 continuous(x0.31) +0.0737 +0.0718 +0.3047      NaN             NaN           NaN 78       0
+       next2       wp     Q1-3 continuous(x0.31) +0.0737 +0.0718 +0.3047      NaN             NaN           NaN 78       0
+rest_of_game vegas_wp      all continuous(x0.34) +0.0776 +0.0508 +0.1265      NaN             NaN           NaN 79       0
+       next2 vegas_wp      all continuous(x0.34) +0.0776 +0.0508 +0.1265      NaN             NaN           NaN 79       0
+       next2 vegas_wp      all             15/40 +0.0918 +0.0614 +0.1348  +0.1731              35            46 72       0
+rest_of_game vegas_wp      all             15/40 +0.0918 +0.0614 +0.1348  +0.1731              35            46 72       0
+       next2       wp     Q1-3             15/40 +0.1050 +0.1251 +0.4015  +0.3906              11            62 77       0
+       next3       wp     Q1-3             15/40 +0.1050 +0.1251 +0.4015  +0.3906              11            62 77       0
+rest_of_game       wp     Q1-3             15/40 +0.1050 +0.1251 +0.4015  +0.3906              11            62 77       0
+rest_of_game       wp      all continuous(x0.34) +0.1061 +0.0600 +0.0770      NaN             NaN           NaN 79       0
+       next2       wp      all continuous(x0.34) +0.1061 +0.0600 +0.0770      NaN             NaN           NaN 79       0
+       next3       wp      all             20/35 +0.1096 +0.0764 +0.1512  +0.1602              28            80 78       0
+rest_of_game       wp      all             15/40 +0.1206 +0.0784 +0.1238  +0.1655              25            63 78       0
+       next2       wp      all             15/40 +0.1206 +0.0784 +0.1238  +0.1655              25            63 78       0
+rest_of_game       wp      all             20/35 +0.1548 +0.0744 +0.0373  +0.0544              31            81 78       0
+       next2       wp      all             20/35 +0.1548 +0.0744 +0.0373  +0.0544              31            81 78       1
+rest_of_game       wp     Q1-3             20/35 +0.1837 +0.1191 +0.1229  +0.1023              16            79 78       0
+       next3       wp     Q1-3             20/35 +0.1837 +0.1191 +0.1229  +0.1023              16            79 78       0
+       next2       wp     Q1-3             20/35 +0.1837 +0.1191 +0.1229  +0.1023              16            79 78       0
+
+[all] specs: 24 | positive: 23 | p_cl<0.05: 2 | p_cl<0.10: 4 | median est +0.0710 | range [-0.0022, +0.1548]
+
+[Q1-3] specs: 24 | positive: 21 | p_cl<0.05: 0 | p_cl<0.10: 0 | median est +0.0678 | range [-0.0025, +0.1837]
+saved audit/out/spec_curve_s4.png

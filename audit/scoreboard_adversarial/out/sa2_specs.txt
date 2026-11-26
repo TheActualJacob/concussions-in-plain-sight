@@ -1,0 +1,79 @@
+SA2  Adversarial specification checks of S4 (DEV 2009-2023; diagnosed QB-games unless stated)
+S4 reproduction: DiD +15.5 pp | indep p 0.054 | game-clustered p 0.037 | cells(n,removals) {('CLOSE', 0): (916, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (311, 10), ('DECIDED', 1): (31, 7)}
+
+A. Which 'decided'? TRAIL (wp<.15) vs LEAD (wp>.85)
+               size  sum      mean
+side  violent                     
+LEAD  0          56    2  0.035714
+      1           4    0  0.000000
+TRAIL 0         255    8  0.031373
+      1          27    7  0.259259
+A1 diagnosed, CLOSE vs TRAIL only: DiD +18.9 pp | indep p 0.034 | game-clustered p 0.022 | cells(n,removals) {('CLOSE', 0): (916, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (255, 8), ('DECIDED', 1): (27, 7)}
+A2 diagnosed, CLOSE vs LEAD only: DiD -7.5 pp | indep p 0.043 | game-clustered p 0.033 | cells(n,removals) {('CLOSE', 0): (916, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (56, 2), ('DECIDED', 1): (4, 0)}
+A3 undiagnosed QB-games, all quarters, CLOSE vs TRAIL: DiD +0.9 pp | indep p 0.001 | game-clustered p 0.001 | cells(n,removals) {('CLOSE', 0): (114807, 522), ('CLOSE', 1): (7645, 89), ('DECIDED', 0): (52520, 383), ('DECIDED', 1): (3974, 92)}
+A4 undiagnosed QB-games, all quarters, CLOSE vs LEAD: DiD -0.7 pp | indep p 0.007 | game-clustered p 0.007 | cells(n,removals) {('CLOSE', 0): (114807, 522), ('CLOSE', 1): (7645, 89), ('DECIDED', 0): (28063, 270), ('DECIDED', 1): (1706, 16)}
+A5 undiagnosed QB-games, Q1-3, CLOSE vs TRAIL: DiD +0.5 pp | indep p 0.175 | game-clustered p 0.174 | cells(n,removals) {('CLOSE', 0): (100800, 473), ('CLOSE', 1): (6725, 82), ('DECIDED', 0): (22201, 178), ('DECIDED', 1): (1863, 38)}
+A6 all QB-games, all quarters (paper reports +0.45 pp): DiD +0.4 pp | indep p 0.049 | game-clustered p 0.052 | cells(n,removals) {('CLOSE', 0): (115723, 543), ('CLOSE', 1): (7726, 94), ('DECIDED', 0): (80894, 663), ('DECIDED', 1): (5711, 115)}
+
+B. Window geometry of 'absent from the next 2 team dropbacks' (diagnosed rows)
+                 n_team_plays  n_runs  n_kneel    secs  drive_end
+band    violent                                                  
+CLOSE   0                3.98    1.64     0.01  219.40       0.32
+        1                3.86    1.60     0.00  275.37       0.53
+DECIDED 0                3.12    0.91     0.01  135.25       0.19
+        1                2.84    0.61     0.03  161.94       0.45
+               n_team_plays  n_runs    secs
+side  violent                              
+CLOSE 0                3.98    1.64  219.40
+      1                3.86    1.60  275.37
+LEAD  0                3.73    1.48  184.68
+      1                2.25    0.25  115.50
+TRAIL 0                2.98    0.78  124.40
+      1                2.93    0.67  168.81
+
+C. Drive-level removal outcomes (rows with a later team drive)
+C0 frozen outcome on the same rows (drops final-drive rows): DiD +11.8 pp | indep p 0.153 | game-clustered p 0.147 | cells(n,removals) {('CLOSE', 0): (912, 21), ('CLOSE', 1): (81, 5), ('DECIDED', 0): (283, 10), ('DECIDED', 1): (26, 5)}
+C1 per dropback: QB never drops back on a later drive: DiD +5.7 pp | indep p 0.572 | game-clustered p 0.478 | cells(n,removals) {('CLOSE', 0): (912, 69), ('CLOSE', 1): (81, 9), ('DECIDED', 0): (283, 61), ('DECIDED', 1): (26, 8)}
+                 size  sum      mean
+band    violent                     
+CLOSE   0         912   69  0.075658
+        1          81    9  0.111111
+DECIDED 0         283   61  0.215548
+        1          26    8  0.307692
+C2 one row per QB-drive: drive is QB's last; violent = any violent dropback in drive: DiD +11.2 pp | indep p 0.299 | game-clustered p 0.260 | cells(n,removals) {('CLOSE', 0): (288, 19), ('CLOSE', 1): (76, 9), ('DECIDED', 0): (63, 9), ('DECIDED', 1): (26, 8)}
+                 size  sum      mean
+band    violent                     
+CLOSE   0         288   19  0.065972
+        1          76    9  0.118421
+DECIDED 0          63    9  0.142857
+        1          26    8  0.307692
+C3 all QB-games Q1-3, per-dropback drive-level outcome (null check): DiD -0.1 pp | indep p 0.775 | game-clustered p 0.765 | cells(n,removals) {('CLOSE', 0): (101661, 746), ('CLOSE', 1): (6804, 98), ('DECIDED', 0): (43209, 908), ('DECIDED', 1): (3097, 84)}
+
+D. End-of-game substitutions
+D1 drop last 5 min of regulation + OT: DiD +13.1 pp | indep p 0.137 | game-clustered p 0.132 | cells(n,removals) {('CLOSE', 0): (898, 20), ('CLOSE', 1): (80, 5), ('DECIDED', 0): (269, 10), ('DECIDED', 1): (24, 5)}
+   violent DECIDED removals in the last 5 min: 2010_01_CAR_NYG, 2018_08_NE_BUF
+   undiagnosed, last 5 min, TRAIL: removal after violent 0.010 (n 788) vs quiet 0.004 (n 13015)
+   undiagnosed, last 5 min, CLOSE: removal after violent 0.004 (n 272) vs quiet 0.002 (n 4691)
+
+E. Scale of the interaction (independent-play cells) and violent-cell-only exact test
+   ratio of odds ratios 3.13 (log 1.14, se 0.74, p 0.124)
+   ratio of risk ratios 2.61 (log 0.96, se 0.66, p 0.149)
+   game-cluster pairs bootstrap (1989 valid of 2000 draws with every cell > 0):
+     log RRR 95% CI [-0.34, 2.67], share <= 0: 0.066
+     DiD    95% CI [+0.7, +31.4] pp, share <= 0: 0.021
+   violent cells only, Fisher exact 7/31 vs 5/81: one-sided p 0.019, two-sided p 0.019
+
+F. Cumulative exposure (number of prior violent hits in the QB-game)
+      size           sum        
+band CLOSE DECIDED CLOSE DECIDED
+pv                              
+0       43       5     3       1
+1       23       7     2       0
+2        6       8     0       2
+3        9      11     0       4
+   LPM with prior_viol and violent x prior_viol: violent x decided +15.7 pp, game-clustered p 0.034
+
+G. Removing cases that are not protocol removals of a concussion, or are end-of-game substitutions
+G1 drop ATL 2023 (cleared, held out) + BUF 2018 (arm injury, final 2:00): DiD +10.3 pp | indep p 0.189 | game-clustered p 0.154 | cells(n,removals) {('CLOSE', 0): (892, 21), ('CLOSE', 1): (77, 5), ('DECIDED', 0): (294, 10), ('DECIDED', 1): (28, 5)}
+G2 G1 + drop final-drive rows (no later team drive): DiD +8.2 pp | indep p 0.305 | game-clustered p 0.290 | cells(n,removals) {('CLOSE', 0): (888, 21), ('CLOSE', 1): (77, 5), ('DECIDED', 0): (269, 10), ('DECIDED', 1): (25, 4)}
+G3 drop last 5 min + ATL 2023: DiD +9.4 pp | indep p 0.266 | game-clustered p 0.251 | cells(n,removals) {('CLOSE', 0): (888, 20), ('CLOSE', 1): (77, 5), ('DECIDED', 0): (269, 10), ('DECIDED', 1): (23, 4)}

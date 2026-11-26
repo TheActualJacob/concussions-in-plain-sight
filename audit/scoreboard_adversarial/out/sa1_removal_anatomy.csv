@@ -1,0 +1,44 @@
+game_id,season,week,posteam,play_id,band,side,violent,quiet_hit,drive_end,qtr,game_seconds_remaining,wp,score_differential,code,basis
+2009_15_OAK_DEN,2009,15,LV,3154.0,CLOSE,CLOSE,0,1,0,4.0,664.0,0.4262005388736725,-3.0,CRED_Q,unflagged hit + injury note on credited pass
+2010_01_GB_PHI,2010,1,PHI,1837.0,CLOSE,CLOSE,0,0,1,2.0,1870.0,0.34267306327819824,-7.0,EARLY_O,"scramble/fumble hit Q2 7:42 (CLOSE); sideline check, returned for last series of half"
+2010_14_GB_DET,2010,14,GB,1605.0,CLOSE,CLOSE,0,0,1,2.0,1917.0,0.46645307540893555,0.0,EARLY_V,"hit on scramble then sack Q2 2:43 (CLOSE, violent); one more dropback, left at change of possession"
+2011_16_MIN_WAS,2011,16,MIN,2133.0,CLOSE,CLOSE,0,0,1,3.0,1716.0,0.40107461810112,0.0,EARLY_V,"sack with injury note Q3 14:13 (CLOSE, violent); one more dropback (3rd down), then left"
+2012_10_DAL_PHI,2012,10,PHI,1051.0,CLOSE,CLOSE,0,0,1,2.0,2513.0,0.5370233654975891,0.0,CRED_Q,injury note on credited pass; mechanism unclear in sources
+2013_13_CHI_MIN,2013,13,MIN,1815.0,CLOSE,CLOSE,0,1,1,2.0,1878.0,0.5688502192497253,1.0,CRED_Q,unflagged head hit on credited 3rd-down pass
+2015_01_CLE_NYJ,2015,1,CLE,612.0,CLOSE,CLOSE,0,0,1,1.0,2812.0,0.6039003729820251,0.0,LATER_ND,scramble/dive at goal line after credited pass
+2015_09_STL_MIN,2015,9,MIN,2874.0,CLOSE,CLOSE,0,1,1,3.0,1176.0,0.6820372939109802,3.0,LATER_ND,scramble with UR flag on a later drive (Q4)
+2015_10_HOU_CIN,2015,10,HOU,2551.0,CLOSE,CLOSE,0,0,1,3.0,1333.0,0.4144051671028137,-3.0,EARLY_V,"snippet-sourced: sack Q3 13:49 (CLOSE, violent); played rest of drive + one more series"
+2015_12_PIT_SEA,2015,12,PIT,4040.0,CLOSE,CLOSE,0,0,1,4.0,227.0,0.4505278170108795,-5.0,EARLY_O,snippet-sourced hits ~Q4 8:00-6:30 in MID band; self-reported later
+2016_07_CLE_CIN,2016,7,CLE,1340.0,CLOSE,CLOSE,0,1,1,2.0,2259.0,0.48268094658851624,-4.0,CRED_Q,unflagged hit + injury note on credited pass
+2017_11_TB_MIA,2017,11,MIA,1820.0,CLOSE,CLOSE,0,0,1,2.0,1914.0,0.3687029480934143,-6.0,LATER_ND,scramble on last snap of half after credited pass
+2017_14_SF_HOU,2017,14,HOU,1547.0,CLOSE,CLOSE,0,0,1,2.0,2151.0,0.5534185171127319,0.0,EARLY_O,"unflagged hit Q2 9:18 (CLOSE, quiet); tent-cleared, returned one series"
+2019_08_WAS_MIN,2019,8,WAS,1390.0,CLOSE,CLOSE,0,0,1,2.0,1925.0,0.49221745133399963,-3.0,EARLY_V,"strip-sack Q2 2:53 (CLOSE, violent); one more dropback, then FG and out"
+2021_05_NYG_DAL,2021,5,NYG,1778.0,CLOSE,CLOSE,0,0,1,2.0,2090.0,0.34905481338500977,-7.0,LATER_ND,"designed QB run at goal line, injury note"
+2021_15_CIN_DEN,2021,15,DEN,2151.0,CLOSE,CLOSE,0,0,1,3.0,1640.0,0.36964914202690125,-3.0,LATER_ND,"scramble on the next drive, injury note"
+2022_05_MIA_NYJ,2022,5,MIA,172.0,CLOSE,CLOSE,0,1,1,1.0,3468.0,0.47149690985679626,0.0,CRED_Q,unflagged hit on credited pass (grounding safety)
+2022_14_BAL_PIT,2022,14,PIT,642.0,CLOSE,CLOSE,0,0,1,1.0,2910.0,0.49530065059661865,-3.0,EARLY_V,"sack Q1 11:04 (CLOSE, violent); returned one series. NB manual_audit news text for this game describes a different play"
+2022_15_ARI_DEN,2022,15,ARI,2081.0,CLOSE,CLOSE,0,0,0,3.0,1777.0,0.5789737105369568,3.0,LATER_ND,"designed QB run, injury note"
+2023_02_IND_HOU,2023,2,IND,1193.0,CLOSE,CLOSE,0,0,1,2.0,2664.0,0.6152976751327515,7.0,EARLY_O,"rushing TD Q1, two drives earlier; self-reported"
+2023_09_MIN_ATL,2023,9,MIN,658.0,CLOSE,CLOSE,0,0,1,1.0,2875.0,0.5477298498153687,-3.0,LATER_ND,"scramble, injury note"
+2010_15_CHI_MIN,2010,15,MIN,1226.0,CLOSE,CLOSE,1,0,1,2.0,2492.0,0.44811370968818665,-3.0,CRED_V,sack named in news
+2018_03_TEN_JAX,2018,3,TEN,522.0,CLOSE,CLOSE,1,0,0,1.0,3148.0,0.5168501734733582,0.0,CRED_V,"news names the NEXT play, a penalty-nullified sack; credited row is the sack one play earlier"
+2019_05_BAL_PIT,2019,5,PIT,2631.0,CLOSE,CLOSE,1,0,0,3.0,1359.0,0.3096531331539154,-4.0,CRED_V,"roughing hit named in news, injury note"
+2022_04_MIA_CIN,2022,4,MIA,1561.0,CLOSE,CLOSE,1,0,0,2.0,2157.0,0.5590479969978333,-1.0,CRED_V,"sack named in news, injury note"
+2022_04_NE_GB,2022,4,NE,490.0,CLOSE,CLOSE,1,0,1,1.0,3046.0,0.5741223096847534,3.0,CRED_V,sack named in news
+2009_05_MIN_STL,2009,5,LA,2734.0,DECIDED,TRAIL,0,1,1,4.0,896.0,0.021227842196822166,-21.0,CRED_Q,"unflagged head hit on credited interception, injury note"
+2013_03_OAK_DEN,2013,3,LV,3668.0,DECIDED,TRAIL,0,0,1,4.0,333.0,0.002597554586827755,-23.0,EARLY_O,QB run tackled Q4 6:26 (DECIDED); sent back for two dropbacks
+2016_04_CAR_ATL,2016,4,CAR,3027.0,DECIDED,TRAIL,0,0,1,4.0,707.0,0.003486029105260968,-24.0,LATER_ND,2-point conversion run after credited TD pass
+2016_15_LA_SEA,2016,15,LA,3355.0,DECIDED,TRAIL,0,0,0,4.0,555.0,0.009105884470045567,-21.0,LATER_ND,"scramble (no-play) after credited pass, injury note"
+2017_08_MIA_BAL,2017,8,BAL,1702.0,DECIDED,LEAD,0,0,0,2.0,2039.0,0.9457195401191711,13.0,LATER_ND,"scramble with UR flag, injury note"
+2020_07_DAL_WAS,2020,7,DAL,2705.0,DECIDED,TRAIL,0,0,0,3.0,1295.0,0.02739841677248478,-19.0,LATER_ND,"scramble, flagged hit (ejection), injury note"
+2020_19_CLE_KC,2020,19,KC,2590.0,DECIDED,LEAD,0,0,0,3.0,1440.0,0.8883261680603027,9.0,LATER_ND,"designed QB run, injury note"
+2022_14_KC_DEN,2022,14,DEN,3406.0,DECIDED,TRAIL,0,0,0,4.0,781.0,0.09251004457473755,-13.0,LATER_ND,"scramble, injury note"
+2023_14_HOU_NYJ,2023,14,HOU,3616.0,DECIDED,TRAIL,0,1,0,4.0,403.0,0.0074203647673130035,-18.0,CRED_Q,"unflagged hit on credited pass, injury note"
+2023_15_NYJ_MIA,2023,15,NYJ,1501.0,DECIDED,TRAIL,0,0,1,2.0,2143.0,0.08719076216220856,-17.0,CRED_Q,injury note on credited pass; mechanism unclear
+2010_01_CAR_NYG,2010,1,CAR,4108.0,DECIDED,TRAIL,1,0,0,4.0,158.0,0.009056204929947853,-13.0,CRED_V,strip-sack named in news; final 2:38 of Q4
+2015_14_NE_HOU,2015,14,HOU,3362.0,DECIDED,TRAIL,1,0,1,4.0,564.0,0.0062313624657690525,-21.0,CRED_V,sack with injury note; news non-specific
+2016_11_PIT_CLE,2016,11,CLE,2685.0,DECIDED,TRAIL,1,0,0,3.0,903.0,0.0749225839972496,-14.0,CRED_V,UR hit named in news
+2017_16_PIT_HOU,2017,16,HOU,2145.0,DECIDED,TRAIL,1,0,1,3.0,1496.0,0.054197654128074646,-20.0,CRED_V,sack on relief QB's only series
+2018_03_NYJ_CLE,2018,3,CLE,1674.0,DECIDED,TRAIL,1,0,1,2.0,1981.0,0.14340749382972717,-14.0,CRED_V,sack named in news
+2018_08_NE_BUF,2018,8,BUF,4848.0,DECIDED,TRAIL,1,0,0,4.0,120.0,0.0005980212590657175,-19.0,CRED_V,sack named in news; reported in-game as arm injury; final 2:00 of Q4
+2023_08_ATL_TEN,2023,8,ATL,1973.0,DECIDED,TRAIL,1,0,1,2.0,1893.0,0.14956098794937134,-11.0,UNK,no play identified; cleared in-game but held out; listing was a game-day evaluation designation
