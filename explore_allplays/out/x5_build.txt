@@ -1,0 +1,4 @@
+          n  has_text  has_A
+league                      
+cfb     119       119    117
+nfl      78        66     65

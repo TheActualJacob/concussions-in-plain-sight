@@ -1,0 +1,3 @@
+cfb: 119 requests | mean counted input 4003 tok (+700 schema allowance) | output allowance 800 | projected batch cost $2.07
+nfl: 66 requests | mean counted input 4616 tok (+700 schema allowance) | output allowance 800 | projected batch cost $1.23
+TOTAL projected $3.30 vs hard cap $30.00 -> OK

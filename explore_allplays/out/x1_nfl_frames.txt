@@ -1,0 +1,9 @@
+frozen dropbacks 2009-2023: 299,606 | raw plays: 718,593 | seasons 2009-2023
+players with >=1 dropback: 1,608 player-team-seasons | QB-seasons: 1,250 | dropped (trick passers etc.): 358
+scrambles: 11,922 | designed QB runs: 9,837 (of 199,777 non-scramble, non-kneel runs)
+perf rows 321,365 (dropbacks 299,606 = frozen 299,606; scrambles 11,922; designed runs 9,837) | removal rows 328,626 (+6,158 kneels, +1,103 spikes)
+  violent_frozen  events: 19,461 (on runs 0)
+  violent_P       events: 19,724 (on runs 263)
+  violent_S1      events: 19,762 (on runs 301)
+  violent_S2      events: 20,926 (on runs 1,465)
+QB-games: 10,112 | diag 81 | lower 196

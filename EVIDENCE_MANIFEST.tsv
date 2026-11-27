@@ -1,8 +1,11 @@
 # Files behind the audit, label-correction, expected-play and appendix checks.
 # modified_utc is each file's last-modified time on the author's computer when this manifest was written
-# (2026-11-26). It is self-reported: git records commit dates, not file times.
-# in_branch = withheld marks files kept out of this branch: news files (text and links) and folders that
-# their own .gitignore marks private. Hashes are listed so they can be checked if shared later.
+# (2026-11-26 for the first ten folders, 2026-11-27 for explore_allplays and explore_injuryplay). It is
+# self-reported: git records commit dates, not file times.
+# in_branch = withheld marks files kept out of this branch: news files (text and links), folders that their
+# own .gitignore marks private, and logs that carry API batch identifiers. Hashes are listed so they can be
+# checked if shared later. Large intermediate tables that the folders' own .gitignore files exclude, and the
+# plans that were committed earlier, are not listed.
 path	bytes	sha256	modified_utc	in_branch
 audit/ROBUSTNESS_RESULTS.md	19046	c84a68c8af971208f15f7457ba313b76a6d549bdff842580285b37742c130796	2026-11-01T19:47:48Z	yes
 audit/a0_label_audit_dev.py	2895	b679ad084a6af62ad04c23498be9a8f258fb5ef5a4539fc525ff028c19411200	2026-11-01T11:30:32Z	yes
@@ -99,6 +102,41 @@ audit/scoreboard_audit/out/c6_combined_s4.csv	1291	3e6c4f0c1d1493544a2e5e9831a4c
 audit/scoreboard_audit/out/c7_era.txt	2615	90f159be3513d53773fbc6462c5edf34e8dea57e27a9d9697ebd1693a1b1f1ec	2026-11-04T18:57:27Z	yes
 audit/scoreboard_audit/run_all.sh	1213	44aa5ea3926f07a0458bdc5dec79b6ccf0bb67652fce70953461130bc29c74e3	2026-11-04T18:56:27Z	yes
 audit/scoreboard_audit/sb_common.py	9334	3331169a5c6373f008e64307996d3bda1cb698c592ed99551e6fb180447cde5c	2026-11-04T18:43:41Z	yes
+explore_allplays/.gitignore	49	f22132e0a4a4d4ef1449a4ced5792298877c68d947c64de50e8f88ba2a575f42	2026-11-02T05:55:13Z	yes
+explore_allplays/RESULTS.md	18911	b86c47ed4c124d331aa4d8a6345343f532a9a4e0b19e4891cdfcc2f3f8a3b7b4	2026-11-02T05:55:00Z	yes
+explore_allplays/out/x1_nfl_frames.txt	647	f5b6c86a700b6ae9938ef9124292c815e521b8a4a41bc65b960c45146d8de23b	2026-11-02T05:39:21Z	yes
+explore_allplays/out/x2_nfl_stats.csv	3093	889ff26ddf998ceca741820a7bdd17de926d66ee65cf7858c6c34d0bea39a26b	2026-11-02T05:43:14Z	yes
+explore_allplays/out/x2_nfl_stats.txt	3697	a81db671c126569ffd444979b70720e099aaa19c322a1d145dcdb271ae69038f	2026-11-02T05:43:14Z	yes
+explore_allplays/out/x3_cfb_frames.txt	2708	80ba4db65db8da8494cfe37fafb79007131359a0e549d41eef879297c2bcf361	2026-11-02T05:43:08Z	yes
+explore_allplays/out/x4_cfb_stats.csv	4456	57cc4c7ddb047b70b5c192781bb91e90bb4509371c3da010be64fff6c126f327	2026-11-02T05:46:10Z	yes
+explore_allplays/out/x4_cfb_stats.txt	4719	b9e23d79ce5d41e0f726345dc1cff8787ab2738fcb11a8a070d95c180d80e459	2026-11-02T05:46:10Z	yes
+explore_allplays/out/x5_build.txt	116	1b253f9a7b7f6144d374460aed48525d9cfa5905e0e5ab7e9aab7d3858439bef	2026-11-02T05:44:59Z	yes
+explore_allplays/out/x5_collect_cfb.txt	350	2966f9ee31b31ee5d227eda46496885c54269a19785d8a2b244091f93c6702b0	2026-11-02T05:49:37Z	yes
+explore_allplays/out/x5_collect_nfl.txt	275	f71c4ac3160b9824d83c9ad9f60b4bbfcf87e8052a9ee7666bb43ff615050934	2026-11-02T05:46:27Z	yes
+explore_allplays/out/x5_estimate.txt	294	9d7e9ee5a9fbd515fe6e4fc7bf5647888385c83bcdc2c82d5a4fcace97f7bc4e	2026-11-02T05:45:14Z	yes
+explore_allplays/out/x5_extract_cfb.jsonl	70433	bba634bc162f21cd107a2e508daaf64e202190a083f83205b14c27d7791a4667	2026-11-02T05:49:37Z	withheld
+explore_allplays/out/x5_extract_nfl.jsonl	40888	1bc6f822a6abb5fdbaf7e12327e728d791e6aafe28583acee782c1a3fe3d798c	2026-11-02T05:46:27Z	withheld
+explore_allplays/out/x5_state.json	745	200e3e3030fe72b55bd59c2295bae7974c2db8e7ec64dde7e85e4693339fcdb6	2026-11-02T05:49:37Z	withheld
+explore_allplays/out/x5_submit_cfb.txt	106	fe5fd777c8c0359cc23091f67e2d80eec7c9a5131b74a49f226edf706122428d	2026-11-02T05:48:04Z	withheld
+explore_allplays/out/x5_submit_nfl.txt	105	5abead52909a375e8c6da7accc5e95d46d2fe46a2abcfc79aff37be89cd64a5b	2026-11-02T05:45:20Z	withheld
+explore_allplays/out/x6_coverage_both.csv	341	2508fcbe87fad1469cf9b3a17cf730abee899f7bfbdc8909c1a86bbf02957316	2026-11-02T05:51:18Z	yes
+explore_allplays/out/x6_coverage_nfl.csv	270	c688ccda10350c0de16e310b62d80c735a533baf335893770bf94974c697b9f0	2026-11-02T05:47:37Z	yes
+explore_allplays/out/x6_eventstudy_both.csv	1836	1782f102d0c57efe99d9f7c577cb676f0b9cc23abc705cb5959cdec57cc01d89	2026-11-02T05:51:18Z	yes
+explore_allplays/out/x6_eventstudy_nfl.csv	818	226c00cbb95750f682b8d8d5f2530df1fdc23e028878c7b6b8cccf24f9b0db89	2026-11-02T05:47:37Z	yes
+explore_allplays/out/x6_match_both.txt	3805	ca1fa04e7b36214db084432accf7cce4eeec9848e18c9a77dde8c3c0d1d4c733	2026-11-02T05:51:18Z	withheld
+explore_allplays/out/x6_match_nfl.txt	2020	7dbb65d22257a8c1c15e490c6f5631232e8d5cf6a14a2f7e5eb93593817e723c	2026-11-02T05:47:37Z	withheld
+explore_allplays/out/x6_matches_cfb.csv	56226	fa17d29405ce7b53baad1ff0a8d4fa0a010da3a1539ecf08d31ffcf9f83ef3e5	2026-11-02T05:50:04Z	withheld
+explore_allplays/out/x6_matches_nfl.csv	38831	7c5093e01e3519f9e15c11c2a9d908dd9b6e806b0aca1081ac7a30567341713b	2026-11-02T05:49:43Z	withheld
+explore_allplays/out/x7_summary.txt	3392	7b62600fb1e355971b4d2471eacce256597ba59f0a3c33cc28b220433e54b256	2026-11-02T05:52:11Z	yes
+explore_allplays/out/x7_table.md	1985	022c390829f1b34e08bba918b2c26a542322cef041f091bcc677b2546cd4bf9d	2026-11-02T05:52:11Z	yes
+explore_allplays/x1_nfl_frames.py	7034	0a55d2c77a63f520818d17dcbfc57879675cf313c987a10c3b078c46aea3e90f	2026-11-02T05:39:20Z	yes
+explore_allplays/x2_nfl_stats.py	5851	8694e299bfe7f9bda325d31fa93e5b4e20b2049920165aedfbb8b798cc52166d	2026-11-02T05:40:04Z	yes
+explore_allplays/x3_cfb_frames.py	10055	7375c6bd58ff7eaebd85ac6271e2ba0c4fbf02ce9a7af3cc1eac1828e0871bf1	2026-11-02T05:43:04Z	yes
+explore_allplays/x4_cfb_stats.py	6051	8589307d2d7a6e9cbb1fa0e8e2abc9d627f588b78b20e3631ec1fd0739dcbb93	2026-11-02T05:43:43Z	yes
+explore_allplays/x5_extract.py	13896	6c1f11b6bd650d822b7525ef1d89e355f19298ae61462624fc4aaa41e35e39db	2026-11-02T05:44:56Z	yes
+explore_allplays/x6_match.py	15041	ff54b8bd6af88fad4db8d30651eb5b7343d9fa07046ba3d1957be396abc6f8e7	2026-11-02T05:47:16Z	yes
+explore_allplays/x7_summary.py	6300	559d75f02cfde31d7da6ab24200165795244ab026f1a7e726dc5a8f710118a47	2026-11-02T05:52:08Z	yes
+explore_allplays/xcommon.py	11669	b5f86830151e4ea383a6307f1572451bca9e8db1d3a84d49e2a73f0b453f58a8	2026-11-02T05:38:26Z	yes
 explore_bigscreen/RULE.md	4575	43b0c58823e254ac136d8face57de7f3fb884b62c2f0c68c09ab3be63be15d3e	2026-11-05T10:29:47Z	yes
 explore_bigscreen/RULE_S3_ROBUSTNESS.md	10890	85d16caa20c4faa488be1c2b9488e111d38bbc1b8932d4793f572f5f75cff5bf	2026-11-05T11:25:07Z	yes
 explore_bigscreen/b1_recompute.py	6985	18eb2088074b308a01024c7417001faa195ee0bfdc6e26d2d88ed7fe681ec87e	2026-11-05T11:02:50Z	yes
@@ -240,6 +278,13 @@ explore_injmoment/out/private/check_conc_returners.py	827	78f1812d7468174ab35edf
 explore_injmoment/out/private/check_conc_returners_names.csv	10165	1d53ea2a115ca4b0906cf01664ab99148fdce1b5cbd29311b8cf85603fc0425a	2026-11-02T18:14:07Z	withheld
 explore_injmoment/out/work/notes.parquet	210186	f7eaaf353f1bf6a8d51f2483221114a9b0452570d1536b3033cde9f10c8e6595	2026-11-02T18:12:53Z	withheld
 explore_injmoment/out/work/notes_out.parquet	267838	bde81be20c83a7228bfa31b57b029f4451ef0ad2128bf9f7c973a658778e3041	2026-11-02T18:12:59Z	withheld
+explore_injuryplay/RESULTS.md	20714	0045f0f927e214aa39e28817d2f3ff6466748bc7d04090ceef4af3961b8f1a8f	2026-11-02T06:18:39Z	withheld
+explore_injuryplay/ip1_evidence.py	16594	ca7d3e703a205391d6cc56d6ca85ddf51479ccc72f2ea8a8d689509783bf83f9	2026-11-02T06:15:21Z	withheld
+explore_injuryplay/ip2_beforeafter.py	10353	39c356f6d60d4fb34da5d1ff2374af98a563105f86992755e6beb57b55edcf4c	2026-11-02T06:16:53Z	yes
+explore_injuryplay/out/beforeafter.csv	4488	95ed3d311938315fbf6e5000a90ce21e29cb099c3fe589471a8e40266b4712ac	2026-11-02T06:16:54Z	withheld
+explore_injuryplay/out/comparators.csv	151	ecf40ee5a218177b3255158e54a550029fc6b15570680f495c36ab1a5c571bf9	2026-11-02T06:16:54Z	yes
+explore_injuryplay/out/evidence.csv	13996	7939475bc6bde450e26790104bd74d2d525fbd80884b27217cf5f35cb4fc62d7	2026-11-02T06:15:31Z	withheld
+explore_injuryplay/out/ip2_beforeafter.txt	8315	69ea4064c068d211f3eff34d00286527794d5b20c0f01e873813af21779a2599	2026-11-02T06:16:54Z	withheld
 explore_mlbaseline/01_reproduce.py	7920	9483d5f9cc943fc7a12b14efe1519679c7c944d55d6680faa39ff7ef154498a2	2026-11-17T17:13:20Z	yes
 explore_mlbaseline/02_features.py	10516	8d769dbc0a60325598475d8ebb4ec9f690425d4b500de98eb7fde2a1625ffd5a	2026-11-17T17:14:58Z	yes
 explore_mlbaseline/03_models.py	12448	4178ad9a411584e7b39b1fd2d72a75b96804e7c409c05805ab2d085dc128255c	2026-11-17T17:20:05Z	yes

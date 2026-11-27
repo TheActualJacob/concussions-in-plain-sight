@@ -1,0 +1,44 @@
+=== N0 pipeline check (frozen tables, 2009-2023) ===
+N0       S3 frozen pass-only                              -0.3325 (n_diag=35)  z=-3.15  p~0.0016 
+N0       S4 diag DiD frozen                               +0.1548  z=1.92  p~0.0544  cells={('CLOSE', 0): 916, ('CLOSE', 1): 81, ('DECIDED', 0): 311, ('DECIDED', 1): 31} 
+N0       S4-null Q1-3 frozen                              +0.0001  z=0.05  p~0.9611  cells={('CLOSE', 0): 101669, ('CLOSE', 1): 6804, ('DECIDED', 0): 43342, ('DECIDED', 1): 3100} 
+N0       lower-body LOWER-STAY frozen (strict W-1)        -0.0664 (n_diag=124)  z=-1.09  p~0.2767 
+N0       DIAG-LOWER frozen (strict W-1)                   -0.2675 (n_diag=35)  z=-2.20  p~0.0275 
+N0       DDD diag-undiag frozen                           +0.1510  z=1.88  p~0.0607  cells={} undiag DiD +0.0038
+rebuilt dropback-only frame reproduces frozen S3 exactly: -0.3325
+
+=== N1 S3 all plays ===
+N1       S3 all-plays violent=P                           -0.3308 (n_diag=36)  z=-3.47  p~0.0005 
+N1       S3 all-plays violent=S1                          -0.3310 (n_diag=36)  z=-3.48  p~0.0005 
+N1       S3 all-plays violent=S2                          -0.2952 (n_diag=38)  z=-2.87  p~0.0041 
+
+=== N1c components (all-plays P anchor) ===
+N1c      S3 pass component min3                           -0.3067 (n_diag=36)  z=-2.90  p~0.0038 
+N1c      S3 pass component min1                           -0.3592 (n_diag=48)  z=-3.06  p~0.0022 
+N1c      S3 run component min3                            +nan (n_diag=0)  z=nan  p~nan 
+N1c      S3 run component min1                            +0.3927 (n_diag=16)  z=0.73  p~0.4653 
+
+=== N2 lower-body control (all plays P, strict W-1) ===
+N2       LOWER-STAY all-plays P                           -0.0724 (n_diag=126)  z=-1.24  p~0.2150 
+N2       DIAG-LOWER all-plays P                           -0.2600 (n_diag=36)  z=-2.34  p~0.0192 
+
+=== N3/N4/N5 removal (all-snaps frame) ===
+N3       S4 diag DiD all-snaps violent=P                  +0.1311  z=1.65  p~0.0980  cells={('CLOSE', 0): 1024, ('CLOSE', 1): 82, ('DECIDED', 0): 353, ('DECIDED', 1): 32} 
+N4       S4-null Q1-3 all-snaps violent=P                 +0.0008  z=0.29  p~0.7707  cells={('CLOSE', 0): 110147, ('CLOSE', 1): 6907, ('DECIDED', 0): 47252, ('DECIDED', 1): 3146} 
+N3       S4 diag DiD all-snaps violent=S1                 +0.1311  z=1.65  p~0.0980  cells={('CLOSE', 0): 1024, ('CLOSE', 1): 82, ('DECIDED', 0): 353, ('DECIDED', 1): 32} 
+N4       S4-null Q1-3 all-snaps violent=S1                +0.0008  z=0.29  p~0.7706  cells={('CLOSE', 0): 110133, ('CLOSE', 1): 6921, ('DECIDED', 0): 47247, ('DECIDED', 1): 3151} 
+N3       S4 diag DiD all-snaps violent=S2                 +0.1135  z=1.50  p~0.1328  cells={('CLOSE', 0): 1015, ('CLOSE', 1): 91, ('DECIDED', 0): 351, ('DECIDED', 1): 34} 
+N4       S4-null Q1-3 all-snaps violent=S2                +0.0023  z=0.87  p~0.3856  cells={('CLOSE', 0): 109758, ('CLOSE', 1): 7296, ('DECIDED', 0): 47087, ('DECIDED', 1): 3311} 
+N5       DDD diag-undiag all-snaps P                      +0.1271  z=1.60  p~0.1089  cells={} undiag DiD +0.0040
+
+=== N6 descriptives ===
+  diagnosed QB-games with >=1 violent event [violent_frozen]: 58/81
+  diagnosed QB-games with >=1 violent event [violent_P]: 60/81
+  diagnosed QB-games with >=1 violent event [violent_S1]: 60/81
+  diagnosed QB-games with >=1 violent event [violent_S2]: 64/81
+  (frozen tables: 58/80 diagnosed QB-games have a violent dropback)
+  diagnosed games whose first P-violent event is a QB run: 3/60
+  diagnosed-game QB plays: 2,051 of which runs 194 (9.5%); league-wide run share 6.8%
+  finished share (reused audit a4 exited_v2, all identifiable snaps): 17/80
+
+saved out/x2_nfl_stats.csv

@@ -1,0 +1,41 @@
+2014: dropbacks 54,751 (== frozen) | QB rushes 11,365 | kneels 79 | run violent P/S1/S2 6/114/1379
+2015: dropbacks 54,611 (== frozen) | QB rushes 11,724 | kneels 26 | run violent P/S1/S2 7/138/1494
+2016: dropbacks 53,899 (== frozen) | QB rushes 11,688 | kneels 444 | run violent P/S1/S2 8/97/1361
+   note 2017: dtype qtr rebuilt int64 vs frozen float64 (values identical)
+2017: dropbacks 54,276 (== frozen) | QB rushes 11,669 | kneels 444 | run violent P/S1/S2 5/105/1439
+   note 2018: dtype qtr rebuilt int64 vs frozen float64 (values identical)
+2018: dropbacks 54,663 (== frozen) | QB rushes 12,158 | kneels 410 | run violent P/S1/S2 8/126/1448
+   note 2019: dtype qtr rebuilt int64 vs frozen float64 (values identical)
+2019: dropbacks 54,902 (== frozen) | QB rushes 12,254 | kneels 434 | run violent P/S1/S2 15/137/1417
+   note 2020: dtype qtr rebuilt int64 vs frozen float64 (values identical)
+2020: dropbacks 28,782 (== frozen) | QB rushes 6,318 | kneels 219 | run violent P/S1/S2 14/74/809
+   note 2021: dtype qtr rebuilt int64 vs frozen float64 (values identical)
+2021: dropbacks 52,020 (== frozen) | QB rushes 10,074 | kneels 235 | run violent P/S1/S2 23/86/873
+   note 2022: dtype qtr rebuilt int64 vs frozen float64 (values identical)
+2022: dropbacks 53,484 (== frozen) | QB rushes 9,858 | kneels 298 | run violent P/S1/S2 13/78/826
+   note 2023: dtype qtr rebuilt int64 vs frozen float64 (values identical)
+2023: dropbacks 54,714 (== frozen) | QB rushes 11,634 | kneels 303 | run violent P/S1/S2 24/76/918
+   note 2024: dtype qtr rebuilt int64 vs frozen float64 (values identical)
+2024: dropbacks 56,105 (== frozen) | QB rushes 11,915 | kneels 253 | run violent P/S1/S2 18/59/967
+   note 2025: dtype qtr rebuilt int64 vs frozen float64 (values identical)
+2025: dropbacks 57,249 (== frozen) | QB rushes 13,192 | kneels 713 | run violent P/S1/S2 24/102/1214
+ season  players  qb_seasons
+   2014      506         380
+   2015      523         367
+   2016      568         405
+   2017      584         405
+   2018      597         433
+   2019      608         449
+   2020      342         271
+   2021      622         491
+   2022      620         487
+   2023      647         525
+   2024      585         465
+   2025      606         453
+perf rows 763,305 (dropbacks 629,456 = frozen 629,456; QB rushes 133,849) | removal rows 767,163
+  violent_frozen  events: 38,989 (on runs 0)
+  violent_P       events: 39,154 (on runs 165)
+  violent_S1      events: 40,181 (on runs 1,192)
+  violent_S2      events: 53,134 (on runs 14,145)
+QB-games: 32,292 | broad 119 | strict 50 | lower 320
+limitation: 177 UR/Targeting dropbacks not counted violent by the frozen CFB rule (side missing or offense) vs 114 counted

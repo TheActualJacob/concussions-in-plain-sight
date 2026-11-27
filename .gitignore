@@ -6,7 +6,7 @@ __pycache__
 .env
 cfb_extension/cache/
 
-# Withheld from the public branch: news files (text and links) and private check folders.
+# Withheld from the public branch: news files (text and links), private check folders and API batch logs.
 # See EVIDENCE_MANIFEST.tsv for their hashes.
 /audit/news/news_exited_2009_2016.csv
 /audit/news/news_exited_2017_2023.csv
@@ -15,6 +15,15 @@ cfb_extension/cache/
 /audit/out/manual_audit_dev.csv
 /audit/out/manual_audit_sealed.csv
 /audit/out/sealed_labels_for_handcheck.csv
+/explore_allplays/out/x5_extract_cfb.jsonl
+/explore_allplays/out/x5_extract_nfl.jsonl
+/explore_allplays/out/x5_state.json
+/explore_allplays/out/x5_submit_cfb.txt
+/explore_allplays/out/x5_submit_nfl.txt
+/explore_allplays/out/x6_match_both.txt
+/explore_allplays/out/x6_match_nfl.txt
+/explore_allplays/out/x6_matches_cfb.csv
+/explore_allplays/out/x6_matches_nfl.csv
 /explore_bigscreen/enum/enum_2009_2012.csv
 /explore_bigscreen/enum/enum_2013_2016.csv
 /explore_bigscreen/enum/enum_2017_2020.csv
@@ -30,6 +39,11 @@ cfb_extension/cache/
 /explore_injmoment/out/private/check_conc_returners_names.csv
 /explore_injmoment/out/work/notes.parquet
 /explore_injmoment/out/work/notes_out.parquet
+/explore_injuryplay/RESULTS.md
+/explore_injuryplay/ip1_evidence.py
+/explore_injuryplay/out/beforeafter.csv
+/explore_injuryplay/out/evidence.csv
+/explore_injuryplay/out/ip2_beforeafter.txt
 /explore_stars/out/private/s1_concussed_star_check.csv
 /explore_stars/out/private/s1_top_paid_check.csv
 __pycache__/

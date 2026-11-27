@@ -1,0 +1,50 @@
+=== C0 pipeline check (frozen CFB inputs) ===
+C0    C3 broad frozen                                      +0.0833 (n_diag=61)  z=0.67  p~0.5000 
+C0    C3 strict frozen                                     +0.0430 (n_diag=28)  z=0.24  p~0.8137 
+C0    C3-FE broad frozen                                   +0.0786 (n_diag=61)  z=0.64  p~0.5206 
+C0    C3-NEG frozen                                        -0.1034 (n_diag=148)  z=-1.63  p~0.1024 
+C0    C4 broad frozen                                      +0.0490  z=0.96  p~0.3366  cells={('CLOSE', 0): 711, ('CLOSE', 1): 64, ('DECIDED', 0): 978, ('DECIDED', 1): 86} 
+C0    C4 strict frozen                                     +0.1010  z=1.96  p~0.0503  cells={('CLOSE', 0): 246, ('CLOSE', 1): 21, ('DECIDED', 0): 443, ('DECIDED', 1): 42} 
+C0    C4-DDD broad frozen                                  +0.0384  z=0.75  p~0.4516  cells={} undiag DiD +0.0106
+C0    C4-NULL Q1-3 frozen                                  +0.0068  z=2.65  p~0.0081  cells={('CLOSE', 0): 124046, ('CLOSE', 1): 7848, ('DECIDED', 0): 216873, ('DECIDED', 1): 13835} 
+rebuilt dropback-only frame reproduces frozen C3 exactly: +0.0833
+
+=== C1 C3 all plays ===
+C1    C3 broad all-plays violent=P                         +0.0432 (n_diag=62)  z=0.41  p~0.6800 
+C1    C3 strict all-plays violent=P                        +0.0219 (n_diag=29)  z=0.14  p~0.8860 
+C1    C3-FE broad all-plays violent=P                      +0.0390 (n_diag=62)  z=0.38  p~0.7073 
+C1    C3 broad all-plays violent=S1                        +0.0404 (n_diag=64)  z=0.40  p~0.6910 
+C1    C3 strict all-plays violent=S1                       +0.0202 (n_diag=29)  z=0.13  p~0.8947 
+C1    C3 broad all-plays violent=S2                        +0.1076 (n_diag=71)  z=1.00  p~0.3158 
+C1    C3 strict all-plays violent=S2                       +0.1303 (n_diag=34)  z=0.74  p~0.4598 
+
+=== C1c components, broad (all-plays P anchor) ===
+C1c   C3 broad pass component min3                         +0.0839 (n_diag=61)  z=0.68  p~0.4969 
+C1c   C3 broad pass component min1                         -0.0054 (n_diag=74)  z=-0.04  p~0.9663 
+C1c   C3 broad run component min3                          -0.0730 (n_diag=11)  z=-0.23  p~0.8167 
+C1c   C3 broad run component min1                          +0.1386 (n_diag=39)  z=0.89  p~0.3740 
+
+=== C2 C3-NEG all plays P ===
+C2    C3-NEG LOWER-STAY all-plays P                        -0.0649 (n_diag=155)  z=-1.18  p~0.2397 
+
+=== C3x/C4x/C5 removal (all-snaps frame) ===
+C3x   C4 broad diag DiD all-snaps violent=P                +0.0872  z=1.76  p~0.0786  cells={('CLOSE', 0): 914, ('CLOSE', 1): 64, ('DECIDED', 0): 1221, ('DECIDED', 1): 89} 
+C3x   C4 strict diag DiD all-snaps violent=P               +0.0729  z=1.57  p~0.1169  cells={('CLOSE', 0): 294, ('CLOSE', 1): 21, ('DECIDED', 0): 556, ('DECIDED', 1): 42} 
+C4x   C4-DDD broad all-snaps violent=P                     +0.0783  z=1.58  p~0.1146  cells={} undiag DiD +0.0089
+C5    C4-NULL Q1-3 all-snaps violent=P                     +0.0053  z=2.09  p~0.0369  cells={('CLOSE', 0): 153607, ('CLOSE', 1): 7893, ('DECIDED', 0): 264573, ('DECIDED', 1): 13961} 
+C3x   C4 broad diag DiD all-snaps violent=S1               +0.0690  z=1.28  p~0.2010  cells={('CLOSE', 0): 909, ('CLOSE', 1): 69, ('DECIDED', 0): 1215, ('DECIDED', 1): 95} 
+C4x   C4-DDD broad all-snaps violent=S1                    +0.0602  z=1.11  p~0.2651  cells={} undiag DiD +0.0088
+C5    C4-NULL Q1-3 all-snaps violent=S1                    +0.0049  z=1.94  p~0.0526  cells={('CLOSE', 0): 153378, ('CLOSE', 1): 8122, ('DECIDED', 0): 264231, ('DECIDED', 1): 14303} 
+C3x   C4 broad diag DiD all-snaps violent=S2               +0.0592  z=1.34  p~0.1792  cells={('CLOSE', 0): 885, ('CLOSE', 1): 93, ('DECIDED', 0): 1186, ('DECIDED', 1): 124} 
+C4x   C4-DDD broad all-snaps violent=S2                    +0.0493  z=1.12  p~0.2631  cells={} undiag DiD +0.0098
+C5    C4-NULL Q1-3 all-snaps violent=S2                    +0.0072  z=3.20  p~0.0014  cells={('CLOSE', 0): 150655, ('CLOSE', 1): 10845, ('DECIDED', 0): 259861, ('DECIDED', 1): 18673} 
+
+=== C6 descriptives ===
+  [diag_broad] labeled QB-games 119 | with >=1 violent event frozen/P/S1/S2: 90/91/95/106 | first P event is a QB rush: 1/91; first S1 event is a QB rush: 7/95
+     QB plays in labeled games: 3,044, runs 583 (19.2%); league run share 17.5%
+     finished share: frozen exit 20/119 | all-snap exit 16/119
+  [diag_strict] labeled QB-games 50 | with >=1 violent event frozen/P/S1/S2: 36/36/36/42 | first P event is a QB rush: 0/36; first S1 event is a QB rush: 0/36
+     QB plays in labeled games: 1,310, runs 226 (17.3%); league run share 17.5%
+     finished share: frozen exit 9/50 | all-snap exit 7/50
+
+saved out/x4_cfb_stats.csv
