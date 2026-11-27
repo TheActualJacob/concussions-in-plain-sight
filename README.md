@@ -26,10 +26,10 @@ studies that game.
   0.35; 43 games). This comparison was chosen after the pre-registered one proved
   sensitive to single games, and it cannot separate impairment from the kind of
   game in which concussions happen.
-- **Removal and the scoreboard (exploratory).** With the pre-registered labels,
-  removal after a violent hit was 15.5 percentage points more likely in decided
-  games than in close ones (p = 0.037). With corrected labels the difference is
-  7.0 points (95% CI −5.7 to +19.6).
+- **Removal and the scoreboard (exploratory).** With the pre-registered labels, a
+  violent hit raised the chance of removal by 15.5 percentage points more in
+  decided games than in close ones (p = 0.037). With corrected labels the
+  difference is 7.0 points (95% CI −5.7 to +19.6).
 - **Other positions.** In an extension to non-quarterbacks (2016–2023), 19% of 326
   concussed starters finished the game. Their removal showed no clear dependence
   on the score once game timing was accounted for.
